@@ -9,6 +9,7 @@ import re
 import shutil
 import stat
 import sys
+import time
 from contextlib import contextmanager
 
 
@@ -128,6 +129,19 @@ def locked(dest):
         yield
 
 
+def rename_staged(source, target):
+    # Windows can briefly deny a rename immediately after files are closed.
+    for delay in (0.05, 0.1, 0.2, 0.4, None):
+        try:
+            source.rename(target)
+            return
+        except OSError as exc:
+            if (delay is None or getattr(exc, "winerror", None) not in {5, 32, 33}
+                    or kind(target) != "missing"):
+                raise
+            time.sleep(delay)
+
+
 def finish_transaction(dest):
     txn = dest / TRANSACTION
     if kind(txn) == "missing":
@@ -153,14 +167,14 @@ def finish_transaction(dest):
               f"preserved previous copy for inspection: {old}")
         if after and kind(target) == "missing":
             # Interrupted between the two directory renames. Restore old data.
-            old.rename(target)
+            rename_staged(old, target)
         else:
             if after:
                 state, current = installed_state(target, name)
                 check(state == "managed" and current == after,
                       f"destination changed during update; previous copy preserved in {old}")
             check(kind(discard) == "missing", f"unexpected cleanup directory: {discard}")
-            old.rename(discard)
+            rename_staged(old, discard)
     for path in (new, discard):
         if kind(path) != "missing":
             check(kind(path) == "dir", f"invalid transaction data: {path}")
@@ -183,17 +197,17 @@ def replace(dest, name, before, after):
             check(digest_tree(new) == after, f"source changed while copying {name}")
             write_json(new / RECEIPT, dict(name=name, sha256=after))
         if before:
-            target.rename(old)
+            rename_staged(target, old)
             try:
                 current, actual = installed_state(old, name)
                 check(current == "managed" and actual == before,
                       f"{name} changed during operation; preserved")
             except (PackError, OSError, ValueError):
-                old.rename(target)
+                rename_staged(old, target)
                 raise
         if after:
             check(kind(target) == "missing", f"destination occupied: {target}")
-            new.rename(target)
+            rename_staged(new, target)
     finally:
         finish_transaction(dest)
 

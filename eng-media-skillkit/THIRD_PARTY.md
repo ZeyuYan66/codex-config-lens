@@ -2,7 +2,7 @@
 
 简体中文 · [English](THIRD_PARTY.en.md)
 
-此表列出本包从上游收录的 33 个技能。每个技能目录都附有适用许可证。补充收录的来源和许可证见 [补充来源](docs/ADDITIONAL-SOURCES.md)。机器可读清单记录每个版本、依赖和适配说明。[bundled.json](catalog/bundled.json)
+此表列出本包从上游收录的 34 个核心技能。每个技能目录都附有适用许可证。补充收录的来源和许可证见 [补充来源](docs/ADDITIONAL-SOURCES.md)。机器可读清单记录每个版本、依赖和适配说明。[bundled.json](catalog/bundled.json)
 
 FFmpeg 两个指南以 AGPL-3.0 原始文本源文件随包提供，具体条款见各自 LICENSE。OpenMotion 指南使用 Apache-2.0，配套的 OpenMotion 工具单独配置。GSAP 条目分发动画编写指南，运行代码时需另行配置 GSAP。KiCad PCB 指南的 LICENSE 同时保留 KiStack 的归属说明。
 
@@ -13,6 +13,7 @@ FFmpeg 两个指南以 AGPL-3.0 原始文本源文件随包提供，具体条款
 | [fea](skills/fea/SKILL.md) | 为给定材料、约束和负载建立线弹性静力模型，核对网格、位移和应力。 | text-to-cad、Netgen、CalculiX | [上游 1e3bd9fc](https://github.com/earthtojake/text-to-cad/tree/1e3bd9fc8b20724e40468c0da24d4a8ba14af366/skills/fea) · [MIT](skills/fea/LICENSE) |
 | [print3d](skills/print3d/SKILL.md) | 按打印机与喷嘴配置切片，核对板面和切片预览，交付 G-code。 | text-to-cad、OrcaSlicer；设备交接取决于打印机 | [上游 1e3bd9fc](https://github.com/earthtojake/text-to-cad/tree/1e3bd9fc8b20724e40468c0da24d4a8ba14af366/skills/print3d) · [MIT](skills/print3d/LICENSE) |
 | [render](skills/render/SKILL.md) | 给 STEP 或参数化模型设置材质、灯光和相机，生成产品图与转台视频。 | text-to-cad、Blender | [上游 1e3bd9fc](https://github.com/earthtojake/text-to-cad/tree/1e3bd9fc8b20724e40468c0da24d4a8ba14af366/skills/render) · [MIT](skills/render/LICENSE) |
+| [drawio-skill](skills/drawio-skill/SKILL.md) | 制作和校验可编辑的实验流程图与工程框图。 | Python 3 离线校验。预览和导出使用 draw.io 或 diagrams.net。 | [上游 8cc0921c](https://github.com/Agents365-ai/drawio-skill/tree/8cc0921caf00a9412b33cce6840c19dafae059bd/skills/drawio-skill) · [MIT](skills/drawio-skill/LICENSE) |
 | [easyeda-format-skill](skills/easyeda-format-skill/SKILL.md) | 查阅嘉立创 EDA 专业版图元格式，生成数据并按文档类型校验。 | Node.js；在技能目录运行 npm ci --ignore-scripts 以安装锁定的 AJV 依赖 | [上游 4fcab174](https://github.com/easyeda/easyeda-pro-format-skill/tree/4fcab1747d47b2ae01d7f93a485859970c5cf933) · [MIT](skills/easyeda-format-skill/LICENSE) |
 | [embedded-systems](skills/embedded-systems/SKILL.md) | 按芯片规格和实时约束设计固件，覆盖中断、DMA、RTOS 与功耗。 | 目标板 SDK、交叉编译器；板级验证需硬件 | [上游 078a25cc](https://github.com/Jeffallan/claude-skills/tree/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/embedded-systems) · [MIT](skills/embedded-systems/LICENSE) |
 | [pcb](skills/pcb/SKILL.md) | 规划 KiCad 原理图与 PCB 布局，检查网络、设计规则和制造输出。 | KiCad、text-to-cad 的 PCB 支持 | [上游 1e3bd9fc](https://github.com/earthtojake/text-to-cad/tree/1e3bd9fc8b20724e40468c0da24d4a8ba14af366/skills/pcb) · [MIT](skills/pcb/LICENSE) |

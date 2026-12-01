@@ -2,6 +2,12 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.1.0 · 2026-12-01
+
+更新技能盘点和固定上游版本。新增 `drawio-skill`，附双语用法、可编辑实验流程图和离线结构校验，安装包现含 71 个技能。来源索引同步了 5 个个人入口和 6 个领域模块的新版本，插件目录新增 Figma Weave 工作流。[v1.0.1 ZIP](../downloads/eng-media-skillkit-v1.0.1.zip)
+
+Windows 暂时拒绝重命名时，安装器会短暂重试。若目标已存在或错误持续出现，安装器仍报告错误并保护原有内容。
+
 ## v1.0.1 · 2026-11-24
 
 补齐英文安装指南、完整目录、来源、授权与维护说明。两个原创工作流增加英文指引和字幕示例，中英文共用一个安装包。可按原路径下载 [v1.0.0](../downloads/eng-media-skillkit-v1.0.0.zip)。
@@ -22,10 +28,10 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.0.1 --output downloads
+python tools/build_release.py 1.1.0 --output downloads
 ```
 
-发布 ZIP 包含完整技能源码、资源、脚本和许可证。要核对 SHA-256，在 Windows 可运行 `Get-FileHash eng-media-skillkit-v1.0.1.zip -Algorithm SHA256`，在 macOS 或 Linux 可运行 `shasum -a 256 eng-media-skillkit-v1.0.1.zip`，将结果对照下载页旁的校验文件。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。要核对 SHA-256，在 Windows 可运行 `Get-FileHash eng-media-skillkit-v1.1.0.zip -Algorithm SHA256`，在 macOS 或 Linux 可运行 `shasum -a 256 eng-media-skillkit-v1.1.0.zip`，将结果对照下载页旁的校验文件。
 
 ## 处理安装冲突
 

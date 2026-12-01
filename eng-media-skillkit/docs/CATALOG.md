@@ -2,15 +2,15 @@
 
 简体中文 · [English](CATALOG.en.md)
 
-本目录整理自 2026-11-24 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。安装包实际提供的内容、命令和外部软件要求见[安装说明](../README.md)。
+本目录整理自 2026-12-01 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。安装包实际提供的内容、命令和外部软件要求见[安装说明](../README.md)。
 
 | 来源 | 盘点结果 | 如何理解 |
 | --- | --- | --- |
 | 个人技能目录 | 98 个顶层条目 | 74 个未关闭独立入口，24 个由 7 个工作台调用。发布时会话列出了其中 72 个入口。 |
 | 系统技能 | 6 个磁盘条目 | 当次会话列出 4 个，随 Codex 提供。 |
-| 会话中的插件技能 | 100 个 | 来自 21 个插件；启用状态、版本及账号条件由宿主管理。 |
+| 会话中的插件技能 | 101 个 | 来自 21 个插件；启用状态、版本及账号条件由宿主管理。 |
 | 其他插件缓存 | 53 条 | 当前会话未列出该来源与版本，其中可含同名技能。 |
-| 本地参考库 | 21 个集合 | 共 2,020 份 SKILL.md 文件，含源码副本和历史快照。 |
+| 本地参考库 | 21 个集合 | 共 2,058 份 SKILL.md 文件，含源码副本和历史快照。 |
 
 个人目录按每个顶层入口计一次，目录链接与它的目标只计一个入口。插件按来源、包、版本和技能目录计数。参考库统计排除了 Git 对象和目录链接，保留实际存在的副本。上述行各有用途，直接相加会重复计算。
 
@@ -206,7 +206,7 @@
 </details>
 
 <details>
-<summary>computer-use · 26.1120.41243（1 项）</summary>
+<summary>computer-use · 26.1120.50957（1 项）</summary>
 
 插件来源 `openai-bundled`。
 
@@ -217,7 +217,7 @@
 </details>
 
 <details>
-<summary>documents · 26.1123.11515（1 项）</summary>
+<summary>documents · 26.1130.11929（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -228,7 +228,7 @@
 </details>
 
 <details>
-<summary>figma · 20.0.0（17 项）</summary>
+<summary>figma · 22.0.0（18 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -251,6 +251,7 @@
 | `figma-use-figjam` | 编辑 FigJam 白板。 |
 | `figma-use-motion` | 操作 Figma 动画和动态设计。 |
 | `figma-use-slides` | 编辑 Figma Slides 演示。 |
+| `figma-weave-workflows` | 在 Figma Weave 中设计和编辑多步骤 AI 工作流。 |
 
 </details>
 
@@ -312,7 +313,7 @@
 </details>
 
 <details>
-<summary>pdf · 26.1123.11515（1 项）</summary>
+<summary>pdf · 26.1130.11929（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -334,7 +335,7 @@
 </details>
 
 <details>
-<summary>presentations · 26.1123.11515（1 项）</summary>
+<summary>presentations · 26.1130.11929（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -367,7 +368,7 @@
 </details>
 
 <details>
-<summary>sites · 1.2.1-followup（2 项）</summary>
+<summary>sites · 1.1.7（2 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -379,7 +380,7 @@
 </details>
 
 <details>
-<summary>spreadsheets · 26.1123.11515（2 项）</summary>
+<summary>spreadsheets · 26.1130.11929（2 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -416,7 +417,7 @@
 </details>
 
 <details>
-<summary>template-creator · 26.1123.11515（1 项）</summary>
+<summary>template-creator · 26.1130.11929（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -576,10 +577,10 @@
 | `humanizer` | 1 | 自然语言润色与写作。 |
 | `imagegen-skills` | 4 | 图像生成与设计工作流。 |
 | `last30days` | 1 | 近期跨平台研究。 |
-| `lemo-opuscar` | 3 | 代码短片制作与视觉风格素材。 |
+| `lemo-opuscar` | 0 | 代码短片制作与视觉风格素材。 |
 | `mattpocock-skills` | 39 | 软件工程、测试与代码审查。 |
 | `pixelfx` | 1 | 像素动画与特效。 |
-| `skill-management` | 745 | 历史管理快照和备份，含重复文件。 |
+| `skill-management` | 786 | 历史管理快照和备份，含重复文件。 |
 | `taste-skill` | 1 | 网页视觉设计。 |
 | `taste-skill-classics` | 7 | 视觉设计的扩展工作流。 |
 | `thinkrail-workbench` | 13 | 需求、规格及工程协作。 |

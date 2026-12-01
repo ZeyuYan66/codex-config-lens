@@ -2,6 +2,12 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.1.0 · 2026-12-01
+
+Refreshed the installation snapshot and pinned revisions for five personal entries and six domain modules. The pack now installs 71 skills, including `drawio-skill` with a bilingual guide, an editable lab workflow, and offline validation. The plugin catalog includes Figma Weave workflows. [v1.0.1 ZIP](../downloads/eng-media-skillkit-v1.0.1.zip)
+
+The installer now retries brief Windows rename failures. It reports an error if the destination is occupied or the failure persists, preserving existing content.
+
 ## v1.0.1 · 2026-11-24
 
 Added English installation, catalog, source, licensing, and maintenance pages, plus English guides and a subtitle sample for the original workflows. Both languages use the same offline package. [v1.0.0 ZIP](../downloads/eng-media-skillkit-v1.0.0.zip)
@@ -22,10 +28,10 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.0.1 --output downloads
+python tools/build_release.py 1.1.0 --output downloads
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.0.1.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.0.1.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](../downloads/SHA256SUMS.txt).
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](../downloads/SHA256SUMS.txt).
 
 ## Resolve installation conflicts
 

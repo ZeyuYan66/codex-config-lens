@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-11-24",
+  "snapshot_date": "2026-12-01",
   "personal": [
     {
       "id": "3d-printing",
@@ -862,7 +862,7 @@
     {
       "provider": "openai-bundled",
       "plugin": "computer-use",
-      "version": "26.1120.41243",
+      "version": "26.1120.50957",
       "id": "computer-use",
       "name": "computer-use",
       "summary_zh": "操作 Windows 应用完成界面任务。",
@@ -1096,7 +1096,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-3d-transforms",
       "name": "figma-3d-transforms",
       "summary_zh": "在 Figma 中调整图层的三维变换效果。",
@@ -1105,7 +1105,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-code-connect",
       "name": "figma-code-connect",
       "summary_zh": "对齐设计组件与代码组件的映射。",
@@ -1114,7 +1114,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-code-workflows",
       "name": "figma-code-workflows",
       "summary_zh": "将本地页面或代码产物导入设计文件。",
@@ -1123,7 +1123,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-create-new-file",
       "name": "figma-create-new-file",
       "summary_zh": "新建设计文件并整理起始结构。",
@@ -1132,7 +1132,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-design-to-code",
       "name": "figma-design-to-code",
       "summary_zh": "根据设计文件实现页面或组件。",
@@ -1141,7 +1141,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-generate-design",
       "name": "figma-generate-design",
       "summary_zh": "在 Figma 中生成和调整界面设计。",
@@ -1150,7 +1150,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-generate-diagram",
       "name": "figma-generate-diagram",
       "summary_zh": "用图表说明结构、关系和流程。",
@@ -1159,7 +1159,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-generate-library",
       "name": "figma-generate-library",
       "summary_zh": "构建设计系统与可复用组件库。",
@@ -1168,7 +1168,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-generative-plugins",
       "name": "figma-generative-plugins",
       "summary_zh": "使用 Figma 的生成式插件能力。",
@@ -1177,7 +1177,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-implement-motion",
       "name": "figma-implement-motion",
       "summary_zh": "将设计动效转化为可实现的动画。",
@@ -1186,7 +1186,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-shaders",
       "name": "figma-shaders",
       "summary_zh": "为设计元素处理着色器效果。",
@@ -1195,7 +1195,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-spec",
       "name": "figma-spec",
       "summary_zh": "编写和审阅设计规格。",
@@ -1204,7 +1204,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-swiftui",
       "name": "figma-swiftui",
       "summary_zh": "处理 SwiftUI 与 Figma 设计之间的转换。",
@@ -1213,7 +1213,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-use",
       "name": "figma-use",
       "summary_zh": "在 Figma 设计文件中执行编辑。",
@@ -1222,7 +1222,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-use-figjam",
       "name": "figma-use-figjam",
       "summary_zh": "编辑 FigJam 白板。",
@@ -1231,7 +1231,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-use-motion",
       "name": "figma-use-motion",
       "summary_zh": "操作 Figma 动画和动态设计。",
@@ -1240,10 +1240,19 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "figma",
-      "version": "20.0.0",
+      "version": "22.0.0",
       "id": "figma-use-slides",
       "name": "figma-use-slides",
       "summary_zh": "编辑 Figma Slides 演示。",
+      "listed_in_session": true
+    },
+    {
+      "provider": "openai-curated-remote",
+      "plugin": "figma",
+      "version": "22.0.0",
+      "id": "figma-weave-workflows",
+      "name": "figma-weave-workflows",
+      "summary_zh": "在 Figma Weave 中设计和编辑多步骤 AI 工作流。",
       "listed_in_session": true
     },
     {
@@ -1690,7 +1699,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "sites",
-      "version": "1.2.1-followup",
+      "version": "1.1.7",
       "id": "sites",
       "name": "sites",
       "summary_zh": "制作站点、作品集和仪表盘。",
@@ -1699,7 +1708,7 @@
     {
       "provider": "openai-curated-remote",
       "plugin": "sites",
-      "version": "1.2.1-followup",
+      "version": "1.1.7",
       "id": "sites-remix",
       "name": "sites-remix",
       "summary_zh": "基于已有站点制作新版本。",
@@ -1888,7 +1897,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "documents",
-      "version": "26.1123.11515",
+      "version": "26.1130.11929",
       "id": "documents",
       "name": "documents",
       "summary_zh": "创建和修改 Word 文档、批注和修订。",
@@ -1897,7 +1906,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "pdf",
-      "version": "26.1123.11515",
+      "version": "26.1130.11929",
       "id": "pdf",
       "name": "pdf",
       "summary_zh": "生成、读取、渲染并核对 PDF 文件。",
@@ -1906,7 +1915,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "presentations",
-      "version": "26.1123.11515",
+      "version": "26.1130.11929",
       "id": "presentations",
       "name": "Presentations",
       "summary_zh": "创建、阅读和编辑演示文稿。",
@@ -1915,7 +1924,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "spreadsheets",
-      "version": "26.1123.11515",
+      "version": "26.1130.11929",
       "id": "excel-live-control",
       "name": "excel-live-control",
       "summary_zh": "操作已打开的 Microsoft Excel 工作簿。",
@@ -1924,7 +1933,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "spreadsheets",
-      "version": "26.1123.11515",
+      "version": "26.1130.11929",
       "id": "spreadsheets",
       "name": "Spreadsheets",
       "summary_zh": "创建、分析或修改电子表格。",
@@ -1933,7 +1942,7 @@
     {
       "provider": "openai-primary-runtime",
       "plugin": "template-creator",
-      "version": "26.1123.11515",
+      "version": "26.1130.11929",
       "id": "template-creator",
       "name": "template-creator",
       "summary_zh": "从现有样式和内容创建可复用的办公文档模板。",
@@ -2291,7 +2300,7 @@
     },
     {
       "id": "lemo-opuscar",
-      "skill_files": 3,
+      "skill_files": 0,
       "summary_zh": "代码短片制作与视觉风格素材。"
     },
     {
@@ -2306,7 +2315,7 @@
     },
     {
       "id": "skill-management",
-      "skill_files": 745,
+      "skill_files": 786,
       "summary_zh": "历史管理快照和备份，含重复文件。"
     },
     {

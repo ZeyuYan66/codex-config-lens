@@ -50,6 +50,18 @@
       "packaging_zh": "采用本机已安装文本及其记录的上游版本。"
     },
     {
+      "name": "drawio-skill",
+      "path": "skills/drawio-skill",
+      "license": "MIT",
+      "license_file": "skills/drawio-skill/LICENSE",
+      "source": "https://github.com/Agents365-ai/drawio-skill/tree/8cc0921caf00a9412b33cce6840c19dafae059bd/skills/drawio-skill",
+      "revision": "8cc0921caf00a9412b33cce6840c19dafae059bd",
+      "category_zh": "课程设计",
+      "description_zh": "制作和校验可编辑的实验流程图与工程框图。",
+      "requires_zh": "结构校验使用 Python 3。预览或导出使用 draw.io 或 diagrams.net。",
+      "packaging_zh": "收录上游 MIT 许可与原版 Python 校验脚本，配套本包的双语工作流和示例图。全量工具由上游提供。"
+    },
+    {
       "name": "easyeda-format-skill",
       "path": "skills/easyeda-format-skill",
       "license": "MIT",

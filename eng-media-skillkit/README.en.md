@@ -6,7 +6,7 @@ An offline skill pack for engineering coursework, hardware prototypes, lab repor
 
 ## Download and install
 
-1. Download [eng-media-skillkit-v1.0.1.zip](downloads/eng-media-skillkit-v1.0.1.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
+1. Download [eng-media-skillkit-v1.1.0.zip](downloads/eng-media-skillkit-v1.1.0.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
 2. Run `python install.py` with Python 3.10 or newer. Use `py install.py` on Windows or `python3 install.py` on macOS and Linux if that is how Python is installed.
 3. In a new Codex chat, type `$engineering-media-studio` or `$lab-demo-edit`. Restart Codex if the skills menu has yet to refresh.
 
@@ -28,6 +28,7 @@ After extracting a new version, run `update` from its folder and use the same de
 | --- | --- | --- |
 | CAD and 3D printing | “Use `$engineering-media-studio` to model an enclosure from this dimension sheet, export STEP and STL, and check the mounting holes.” | `cadquery-llm`, `cad`, `engineering-drawing`, `print3d`. Use CadQuery or build123d for modeling and a slicer profile for your printer. |
 | PCB, firmware, and robotics | “Use this I/O table to check the sensor wiring, sampling rate, and serial output.” | `embedded-systems`, `pcb`, `easyeda-format-skill`, `ros2`, `tf2-transforms`. Board verification needs the relevant software and hardware. |
+| Editable lab diagrams | “Use `$drawio-skill` to diagram the sensor setup, sampling, and data checks as an editable draw.io file.” | `drawio-skill` includes an [editable example](skills/drawio-skill/assets/lab-workflow.drawio) and an offline Python validator. |
 | Lab figures and presentations | “Use `$academic-plotting` to turn this CSV into a report figure with units, sample counts, and a script I can rerun.” | `academic-plotting`, `literature-review`, `scientific-critical-thinking`, `presenting-conference-talks`. |
 | Short demo videos | “Use `$lab-demo-edit` to pick the shots from setup through the final reading and create an SRT I can import into CapCut.” | `lab-demo-edit`, `ffmpeg`, `video-edit`, `capcut-edit`. Export with FFmpeg or a video editor. Draft editing requires a compatible editor version and the CapCut CLI. |
 
@@ -39,7 +40,7 @@ python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shot
 
 ## Catalog, licenses, and maintenance
 
-The download installs **70 skills**, including two original workflows with Chinese and English guides. The installation snapshot covers 98 personal skill entries, six system entries, 100 skills listed by plugins in the session, 53 other cached plugin entries, and 21 reference collections. The catalog describes the rest and identifies their host or source where known. System skills and plugin features come through their respective hosts. MATLAB, Simulink, and similar tools use their own licenses.
+The download installs **71 skills**. The December 1, 2026 snapshot covers 98 personal skill entries, six system entries, 101 skills listed by plugins in the session, 53 other cached plugin entries, and 21 reference collections. System skills and plugin features come through their respective hosts. MATLAB, Simulink, and similar tools use their own licenses.
 
 - Find a skill by purpose and see how it was available at the time of the snapshot. [Complete catalog](docs/CATALOG.en.md)
 - Find pinned upstream revisions and requirements for tools such as MATLAB and Simulink. [Source index](docs/SOURCES.en.md)

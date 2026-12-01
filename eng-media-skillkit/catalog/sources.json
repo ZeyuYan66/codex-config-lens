@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-11-24",
+  "snapshot_date": "2026-12-01",
   "personal": [
     {
       "id": "3d-printing",
@@ -20,7 +20,7 @@
       "status": "pinned",
       "source": {
         "repository": "vercel-labs/agent-browser",
-        "commit": "0a923358ea989d7602f0d06507ad3447c62ffe9b",
+        "commit": "f0a98351ec920bd826b22c98dacf8414f04b9832",
         "path": "skills/agent-browser",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -114,7 +114,7 @@
       "status": "pinned",
       "source": {
         "repository": "matlab/simulink-agentic-toolkit",
-        "commit": "632f560f34259cad5ef9a6f523c29b0ac3caa588",
+        "commit": "441926593b33547ecc43d09c21dbff73eefda7cb",
         "path": "skills-catalog/model-based-design-core/building-simulink-models",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -481,7 +481,7 @@
       "status": "pinned",
       "source": {
         "repository": "Graphify-Labs/graphify",
-        "commit": "013a6461c31da6e003c0dea191aca84c94cb8d47",
+        "commit": "d249de367088771edfe9acbc9613583899cafc89",
         "path": "graphify",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -589,7 +589,7 @@
       "status": "pinned",
       "source": {
         "repository": "pbakaus/impeccable",
-        "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+        "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
         "path": ".agents/skills/impeccable",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -911,7 +911,7 @@
       "status": "pinned",
       "source": {
         "repository": "Leonxlnx/taste-skill",
-        "commit": "6c0b5c78f5d31776e2210305abaa210cdc0030bf",
+        "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
         "path": "skills/taste-skill",
         "kind": "entry",
         "evidence": "参考库安装收据"
@@ -1224,7 +1224,7 @@
       "name": "drawio-skill",
       "source": {
         "repository": "Agents365-ai/drawio-skill",
-        "commit": "e0ac39c43e1b2b84e68dd25bb5c504e790448f16",
+        "commit": "8cc0921caf00a9412b33cce6840c19dafae059bd",
         "path": "skills/drawio-skill/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1500,7 +1500,7 @@
       "name": "academic-paper-reviewer",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
         "path": "academic-paper-reviewer/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1512,7 +1512,7 @@
       "name": "academic-paper",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
         "path": "academic-paper/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1524,19 +1524,19 @@
       "name": "academic-pipeline",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
         "path": "academic-pipeline/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "cca9a5d29e1a0825e008bdf609c2230e9fcc8c87891681eeb77bfba32b247cf6"
+      "upstream_receipt_sha256": "5ac4493f5e7cadc42748cfa3f016aa7ff6a35ebd736d2b4f817a9269efe4ed47"
     },
     {
       "workbench": "study-research-workbench",
       "name": "deep-research",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
         "path": "deep-research/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1548,7 +1548,7 @@
       "name": "sr-screener",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "1d42587c373890394edf0d0f9976069e13804b34",
+        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
         "path": "sr-screener/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"

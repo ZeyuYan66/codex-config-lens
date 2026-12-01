@@ -2,15 +2,15 @@
 
 [简体中文](CATALOG.md) · English
 
-Snapshot from 2026-11-24. Browse personal skills by task and extensions by plugin. See the [installation guide](../README.en.md) for the contents of the downloadable pack.
+Snapshot from 2026-12-01. Browse personal skills by task and extensions by plugin. See the [installation guide](../README.en.md) for the contents of the downloadable pack.
 
 | Source | Count | Scope |
 | --- | --- | --- |
 | Personal skill directory | 98 entries | 74 individually enabled and 24 routed through 7 workbenches. 72 appeared in the session. |
 | System | 6 entries | 4 appeared in the session. |
-| Plugin skills in session | 100 | Provided by 21 plugins. |
+| Plugin skills in session | 101 | Provided by 21 plugins. |
 | Other plugin cache entries | 53 | May include another version of a skill listed elsewhere. |
-| Local reference library | 21 collections | 2,020 SKILL.md files including snapshots and copies. |
+| Local reference library | 21 collections | 2,058 SKILL.md files including snapshots and copies. |
 
 Personal entries count once at the top level. Plugin entries are counted by provider, plugin, version, and skill directory. Reference counts exclude Git objects and directory links. Some entries overlap across rows.
 
@@ -204,7 +204,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>computer-use · 26.1120.41243 (1 entries)</summary>
+<summary>computer-use · 26.1120.50957 (1 entries)</summary>
 
 Provider `openai-bundled`.
 
@@ -215,7 +215,7 @@ Provider `openai-bundled`.
 </details>
 
 <details>
-<summary>documents · 26.1123.11515 (1 entries)</summary>
+<summary>documents · 26.1130.11929 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -226,7 +226,7 @@ Provider `openai-primary-runtime`.
 </details>
 
 <details>
-<summary>figma · 20.0.0 (17 entries)</summary>
+<summary>figma · 22.0.0 (18 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -249,6 +249,7 @@ Provider `openai-curated-remote`.
 | `figma-use-figjam` | Edit FigJam boards. |
 | `figma-use-motion` | Work with animated and dynamic Figma designs. |
 | `figma-use-slides` | Edit Figma Slides decks. |
+| `figma-weave-workflows` | Design and edit multi-step AI workflows in Figma Weave. |
 
 </details>
 
@@ -310,7 +311,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>pdf · 26.1123.11515 (1 entries)</summary>
+<summary>pdf · 26.1130.11929 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -332,7 +333,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>presentations · 26.1123.11515 (1 entries)</summary>
+<summary>presentations · 26.1130.11929 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -365,7 +366,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>sites · 1.2.1-followup (2 entries)</summary>
+<summary>sites · 1.1.7 (2 entries)</summary>
 
 Provider `openai-curated-remote`.
 
@@ -377,7 +378,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>spreadsheets · 26.1123.11515 (2 entries)</summary>
+<summary>spreadsheets · 26.1130.11929 (2 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -414,7 +415,7 @@ Provider `openai-curated-remote`.
 </details>
 
 <details>
-<summary>template-creator · 26.1123.11515 (1 entries)</summary>
+<summary>template-creator · 26.1130.11929 (1 entries)</summary>
 
 Provider `openai-primary-runtime`.
 
@@ -572,10 +573,10 @@ Provider `openai-bundled`.
 | `humanizer` | 1 | Writing and natural-language editing. |
 | `imagegen-skills` | 4 | Image generation and design. |
 | `last30days` | 1 | Recent research across platforms. |
-| `lemo-opuscar` | 3 | Code-based short-film production and visual references. |
+| `lemo-opuscar` | 0 | Code-based short-film production and visual references. |
 | `mattpocock-skills` | 39 | Software engineering, testing, and review. |
 | `pixelfx` | 1 | Pixel animation and effects. |
-| `skill-management` | 745 | Historical snapshots and backups, including duplicates. |
+| `skill-management` | 786 | Historical snapshots and backups, including duplicates. |
 | `taste-skill` | 1 | Visual design for websites. |
 | `taste-skill-classics` | 7 | Additional visual design workflows. |
 | `thinkrail-workbench` | 13 | Requirements, specifications, and engineering collaboration. |

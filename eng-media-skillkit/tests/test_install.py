@@ -113,6 +113,49 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse((self.dest / installer.TRANSACTION).exists())
         self.assertEqual(installer.installed_state(target, "robot-demo"), ("managed", before))
 
+    def test_transient_windows_rename_error_is_retried(self):
+        self.dest.mkdir(parents=True)
+        target = self.dest / "robot-demo"
+        available = installer.digest_tree(self.skills / "robot-demo")
+        original = Path.rename
+        rename_attempts = []
+
+        def temporarily_locked(source, destination):
+            if destination == target:
+                rename_attempts.append(destination)
+                if len(rename_attempts) == 1:
+                    error = PermissionError("transient Windows rename failure")
+                    error.winerror = 5
+                    raise error
+            return original(source, destination)
+
+        with mock.patch.object(installer, "SOURCE", self.skills), \
+                mock.patch.object(Path, "rename", autospec=True, side_effect=temporarily_locked):
+            installer.replace(self.dest, "robot-demo", None, available)
+        self.assertEqual(rename_attempts, [target, target])
+        self.assertEqual(installer.installed_state(target, "robot-demo"), ("managed", available))
+        self.assertFalse((self.dest / installer.TRANSACTION).exists())
+
+    def test_windows_rename_error_with_occupied_destination_is_not_retried(self):
+        self.dest.mkdir(parents=True)
+        target = self.dest / "robot-demo"
+        available = installer.digest_tree(self.skills / "robot-demo")
+
+        def occupied(source, destination):
+            destination.mkdir()
+            (destination / "SKILL.md").write_bytes(b"external content\n")
+            error = PermissionError("destination occupied")
+            error.winerror = 5
+            raise error
+
+        with mock.patch.object(installer, "SOURCE", self.skills), \
+                mock.patch.object(Path, "rename", autospec=True, side_effect=occupied) as rename:
+            with self.assertRaisesRegex(PermissionError, "destination occupied"):
+                installer.replace(self.dest, "robot-demo", None, available)
+        self.assertEqual(rename.call_count, 1)
+        self.assertEqual((target / "SKILL.md").read_bytes(), b"external content\n")
+        self.assertFalse((self.dest / installer.TRANSACTION).exists())
+
     def test_update_recovery(self):
         self.cli("--skill", "robot-demo")
         skill = self.dest / "robot-demo"

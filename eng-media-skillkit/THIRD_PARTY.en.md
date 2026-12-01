@@ -2,7 +2,7 @@
 
 [简体中文](THIRD_PARTY.md) · English
 
-The offline pack includes 68 third-party skills. The pinned revisions and applicable licenses are listed below. The manifests record the local adaptations. [Core manifest](catalog/bundled.json) · [Supplemental manifest](catalog/additional.json)
+The offline pack includes 69 third-party skills. The pinned revisions and applicable licenses are listed below. The manifests record the local adaptations. [Core manifest](catalog/bundled.json) · [Supplemental manifest](catalog/additional.json)
 
 The FFmpeg guides retain their AGPL-3.0 license and source text. The OpenMotion and GSAP guides require their respective runtime tools for the relevant tasks. The PCB guide's license includes its KiStack attribution.
 
@@ -14,6 +14,7 @@ The FFmpeg guides retain their AGPL-3.0 license and source text. The OpenMotion 
 | [cad](skills/cad/SKILL.md) | Create editable parts and assemblies, check geometry, and export STEP or STL. | text-to-cad and build123d. | [Upstream 1e3bd9fc](https://github.com/earthtojake/text-to-cad/tree/1e3bd9fc8b20724e40468c0da24d4a8ba14af366/skills/cad) · [MIT](skills/cad/LICENSE) |
 | [capcut-edit](skills/capcut-edit/SKILL.md) | Inspect, back up, and edit readable CapCut or Jianying drafts. | capcut-cli 0.33.1, a compatible editor version, Bash, and Node.js. | [Upstream 8c026576](https://github.com/renezander030/capcut-cli/tree/8c026576e9bf9d4a53d72f66564d10e217cc0684/skills/capcut-edit) · [MIT](skills/capcut-edit/LICENSE) |
 | [cpp-pro](skills/cpp-pro/SKILL.md) | Develop and debug C++20 and C++23 code, including templates and concurrency. | A C++ compiler. CMake where the project uses it. | [Upstream 078a25cc](https://github.com/Jeffallan/claude-skills/tree/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/cpp-pro) · [MIT](skills/cpp-pro/LICENSE) |
+| [drawio-skill](skills/drawio-skill/SKILL.md) | Create and validate editable lab workflows and engineering block diagrams. | Python 3 for validation. Draw.io or diagrams.net for preview and export. | [Upstream 8cc0921c](https://github.com/Agents365-ai/drawio-skill/tree/8cc0921caf00a9412b33cce6840c19dafae059bd/skills/drawio-skill) · [MIT](skills/drawio-skill/LICENSE) |
 | [easyeda-format-skill](skills/easyeda-format-skill/SKILL.md) | Generate EasyEDA Pro objects and validate them by document type. | Node.js. Run `npm ci --ignore-scripts` in the skill directory to install the locked AJV dependencies. | [Upstream 4fcab174](https://github.com/easyeda/easyeda-pro-format-skill/tree/4fcab1747d47b2ae01d7f93a485859970c5cf933) · [MIT](skills/easyeda-format-skill/LICENSE) |
 | [embedded-systems](skills/embedded-systems/SKILL.md) | Design firmware around hardware and timing constraints, including interrupts, DMA, and RTOS scheduling. | The target SDK and cross compiler. Hardware for on-board verification. | [Upstream 078a25cc](https://github.com/Jeffallan/claude-skills/tree/078a25cc5bfd8011459be7b91d004e900c1d02d3/skills/embedded-systems) · [MIT](skills/embedded-systems/LICENSE) |
 | [engineering-drawing](skills/engineering-drawing/SKILL.md) | Generate drawings with dimensions, hole annotations, and title blocks. | text-to-cad. | [Upstream 1e3bd9fc](https://github.com/earthtojake/text-to-cad/tree/1e3bd9fc8b20724e40468c0da24d4a8ba14af366/skills/engineering-drawing) · [MIT](skills/engineering-drawing/LICENSE) |
