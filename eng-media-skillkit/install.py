@@ -46,13 +46,30 @@ def check(value, message):
         raise PackError(message)
 
 
-def digest_tree(root, installed=False):
+def bundled_file_mode(path, mode):
+    if stat.S_ISREG(mode) and path.suffix == ".sh":
+        return stat.S_IMODE(mode) | stat.S_IXUSR
+    return stat.S_IMODE(mode)
+
+
+def copy_posix_file(source, target):
+    copied = Path(shutil.copy2(source, target))
+    if copied.suffix == ".sh":
+        mode = copied.stat().st_mode
+        if not mode & stat.S_IXUSR:
+            copied.chmod(bundled_file_mode(copied, mode))
+    return str(copied)
+
+
+def digest_tree(root, installed=False, *, bundled=False):
     result = hashlib.sha256()
     check(kind(root) == "dir", f"expected regular directory: {root}")
 
     def record_mode(path):
         if os.name != "nt":
-            result.update(stat.S_IMODE(path.stat().st_mode).to_bytes(2, "big"))
+            mode = path.stat().st_mode
+            expected = bundled_file_mode(path, mode) if bundled else stat.S_IMODE(mode)
+            result.update(expected.to_bytes(2, "big"))
 
     def visit(parent):
         for entry in sorted(parent.iterdir(), key=lambda p: p.name):
@@ -142,15 +159,40 @@ def rename_staged(source, target):
             time.sleep(delay)
 
 
+def protect_source(path):
+    resolved = path.resolve()
+    source = SOURCE.resolve()
+    check(resolved != source and resolved not in source.parents,
+          f"destination would modify the bundled source: {path}")
+
+
 def finish_transaction(dest):
     txn = dest / TRANSACTION
     if kind(txn) == "missing":
         return
     check(kind(txn) == "dir", f"invalid transaction directory: {txn}")
-    if not any(txn.iterdir()):
+    protect_source(txn)
+    entries = {p.name for p in txn.iterdir()}
+    if entries == {"plan.tmp"} and kind(txn / "plan.tmp") == "file":
+        # No directory move can precede publication of the plan.
+        (txn / "plan.tmp").unlink()
         txn.rmdir()
         return
-    plan = read_json(txn / "plan.json")
+    if not entries:
+        txn.rmdir()
+        return
+    check(entries <= {"plan.json", "new", "old", "discard"},
+          f"unexpected transaction files; inspect {txn}")
+    try:
+        plan = read_json(txn / "plan.json")
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        # Older installers wrote directly to plan.json. A torn plan with no
+        # staged directories has no pending directory move to recover.
+        if entries != {"plan.json"}:
+            raise
+        (txn / "plan.json").unlink()
+        txn.rmdir()
+        return
     name = plan.get("name")
     check(isinstance(name, str) and NAME.fullmatch(name), f"invalid transaction name in {txn}")
     before, after = plan.get("before"), plan.get("after")
@@ -158,10 +200,9 @@ def finish_transaction(dest):
         check(digest is None or (isinstance(digest, str) and HASH.fullmatch(digest)),
               f"invalid transaction digest in {txn}")
     check(before or after, f"empty transaction in {txn}")
-    check(all(p.name in {"plan.json", "new", "old", "discard"} for p in txn.iterdir()),
-          f"unexpected transaction files; inspect {txn}")
     target, old, new, discard = dest / name, txn / "old", txn / "new", txn / "discard"
     if kind(old) != "missing":
+        protect_source(target)
         state, previous = installed_state(old, name)
         check(state == "managed" and previous == before,
               f"preserved previous copy for inspection: {old}")
@@ -185,14 +226,16 @@ def finish_transaction(dest):
 
 def replace(dest, name, before, after):
     txn = dest / TRANSACTION
-    txn.mkdir()
-    write_json(txn / "plan.json", dict(name=name, before=before, after=after))
     target, new, old = dest / name, txn / "new", txn / "old"
+    protect_source(target)
+    txn.mkdir()
     try:
+        write_json(txn / "plan.tmp", dict(name=name, before=before, after=after))
+        (txn / "plan.tmp").replace(txn / "plan.json")
         if after:
-            # Keep shell scripts executable on POSIX. On Windows a read-only
+            # ZIP extractors can drop executable bits on POSIX. On Windows a read-only
             # source attribute would interfere with future managed cleanups.
-            copier = shutil.copyfile if os.name == "nt" else shutil.copy2
+            copier = shutil.copyfile if os.name == "nt" else copy_posix_file
             shutil.copytree(SOURCE / name, new, symlinks=True, copy_function=copier)
             check(digest_tree(new) == after, f"source changed while copying {name}")
             write_json(new / RECEIPT, dict(name=name, sha256=after))
@@ -244,7 +287,9 @@ def process(action, dest, name, bundled):
         if action == "status":
             return state
         raise PackError(f"{state}; preserved")
-    available = digest_tree(SOURCE / name) if bundled else None
+    if action == "update" and state == "missing":
+        raise PackError("not installed; run install")
+    available = digest_tree(SOURCE / name, bundled=True) if bundled else None
     if action == "status":
         if state == "missing":
             return "missing"
@@ -274,10 +319,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         bundled = set(bundle_names())
-        dest = args.dest.expanduser().absolute()
-        check(kind(dest) in {"missing", "dir"}, f"invalid target directory: {dest}")
-        resolved = dest.resolve()
-        check(resolved != SOURCE and SOURCE not in resolved.parents, "choose a destination outside bundled skills")
         for name in args.skill or ():
             if not NAME.fullmatch(name):
                 parser.error(f"invalid skill name: {name}")
@@ -289,10 +330,21 @@ def main(argv=None):
                 print(name)
             return 0
 
+        dest = args.dest.expanduser().absolute()
+        check(kind(dest) in {"missing", "dir"}, f"invalid target directory: {dest}")
+        resolved = dest.resolve()
+        source = SOURCE.resolve()
+        check(resolved != source and source not in resolved.parents, "choose a destination outside bundled skills")
+
         def run():
-            managed = managed_names(dest) if args.action in {"status", "uninstall"} else set()
+            managed = managed_names(dest) if args.action in {"status", "update", "uninstall"} else set()
             known = bundled | managed
-            default = managed if args.action == "uninstall" else known
+            if args.action == "update":
+                default = managed & bundled
+            elif args.action == "uninstall":
+                default = managed
+            else:
+                default = known
             names = set(args.skill or default)
             if not names <= known:
                 parser.error("unknown skill: " + ", ".join(sorted(names - known)))
@@ -314,6 +366,8 @@ def main(argv=None):
         if args.action == "status":
             if kind(dest / TRANSACTION) != "missing":
                 raise PackError("interrupted operation; rerun install, update or uninstall for recovery")
+            return run()
+        if args.action == "update" and kind(dest) == "missing":
             return run()
         with locked(dest):
             finish_transaction(dest)

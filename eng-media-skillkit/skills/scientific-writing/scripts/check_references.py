@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import re
 import unicodedata
 from typing import Any
+
+# Running a bundled CLI should leave its managed skill directory unchanged.
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
 
 from _common import (
     InputError,

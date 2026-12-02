@@ -2,19 +2,27 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.1.1 · 2026-12-03
+
+- Running `update` refreshes only the skills you installed. The installer can recover if writing the transaction plan was interrupted.
+- The subtitle tool reports an unclosed quote in a shot list. The Chinese example now opens the bundled sample.
+- On macOS and Linux the installer makes the bundled shell scripts executable, including the CapCut fade-in and fade-out helpers, even when the ZIP extractor drops their executable permissions.
+- Running the `scientific-writing` command-line tools keeps the skill's status at `current`. If an older version shows `modified` after running these tools, move its `scripts/__pycache__` outside the skill directory for safekeeping. Run `status` again to check for other edits.
+- Download and checksum links work from the extracted guides. CI tests the published ZIP directly. [v1.1.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.1.zip)
+
 ## v1.1.0 · 2026-12-01
 
-Refreshed the installation snapshot and pinned revisions for five personal entries and six domain modules. The pack now installs 71 skills, including `drawio-skill` with a bilingual guide, an editable lab workflow, and offline validation. The plugin catalog includes Figma Weave workflows. [v1.0.1 ZIP](../downloads/eng-media-skillkit-v1.0.1.zip)
+Refreshed the installation snapshot and pinned revisions for five personal entries and six domain modules. The pack now installs 71 skills, including `drawio-skill` with a bilingual guide, an editable lab workflow, and offline validation. The plugin catalog includes Figma Weave workflows. [v1.1.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.0.zip)
 
 The installer now retries brief Windows rename failures. It reports an error if the destination is occupied or the failure persists, preserving existing content.
 
 ## v1.0.1 · 2026-11-24
 
-Added English installation, catalog, source, licensing, and maintenance pages, plus English guides and a subtitle sample for the original workflows. Both languages use the same offline package. [v1.0.0 ZIP](../downloads/eng-media-skillkit-v1.0.0.zip)
+Added English installation, catalog, source, licensing, and maintenance pages, plus English guides and a subtitle sample for the original workflows. Both languages use the same offline package. [v1.0.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.0.1.zip)
 
 ## v1.0.0 · 2026-11-24
 
-Initial release. Inventoried 98 personal skill entries along with system skills, plugins, and reference collections. Added offline installation and a shot-list tool for generating SRT subtitles.
+Initial release. Inventoried 98 personal skill entries along with system skills, plugins, and reference collections. Added offline installation and a shot-list tool for generating SRT subtitles. [v1.0.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.0.0.zip)
 
 ## Update a skill
 
@@ -28,10 +36,10 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.0 --output downloads
+python tools/build_release.py 1.1.1 --output downloads
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](../downloads/SHA256SUMS.txt).
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.1.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.1.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt).
 
 ## Resolve installation conflicts
 

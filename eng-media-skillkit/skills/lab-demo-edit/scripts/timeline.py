@@ -25,7 +25,7 @@ def timeline(path):
     shots, subtitles = [], []
     cursor = 0
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
+        reader = csv.DictReader(stream, strict=True)
         if reader.fieldnames != ["source", "in", "out", "caption"]:
             raise ValueError("expected CSV header: source,in,out,caption")
         for row in reader:

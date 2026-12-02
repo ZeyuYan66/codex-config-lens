@@ -359,7 +359,7 @@
       "category_zh": "研究与报告",
       "description_zh": "组织报告结构、论据来源和作者信息，检查引用与正文一致性。",
       "requires_zh": "Python；按任务选用引文数据库",
-      "packaging_zh": "收录完整技能目录及适用许可证。"
+      "packaging_zh": "收录完整技能目录及适用许可证。运行随包命令行脚本时禁用字节码写入，避免在安装目录生成缓存。"
     },
     {
       "name": "slack-gif-creator",

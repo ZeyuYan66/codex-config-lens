@@ -6,7 +6,7 @@
 
 ## 下载与安装
 
-1. 下载 [eng-media-skillkit-v1.1.0.zip](downloads/eng-media-skillkit-v1.1.0.zip)，解压后在 `eng-media-skillkit` 目录打开终端。
+1. 下载 [eng-media-skillkit-v1.1.1.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.1.zip)，解压后在 `eng-media-skillkit` 目录打开终端。
 2. 使用 Python 3.10 或更新版本运行 `python install.py`。Windows 也可用 `py install.py`，macOS 和 Linux 也可用 `python3 install.py`。
 3. 在 Codex 新会话中输入 `$engineering-media-studio` 或 `$lab-demo-edit`。如果技能菜单还没刷新，重启 Codex。
 
@@ -20,7 +20,7 @@ python install.py update
 python install.py uninstall
 ```
 
-下载新版本后，在新目录运行 `update`，使用与原安装相同的目标目录。安装程序会保留同名的已有技能和你修改过的文件，同时处理其他待安装项。`uninstall` 只移除由本包安装且文件仍完整匹配的技能。
+下载新版本后，在新目录运行 `python install.py update`，使用与原安装相同的目标目录。只装过一个技能，就只更新这一个。要增加技能，运行 `python install.py install --skill 技能名`。安装器会保留同名的其他技能和你修改过的文件。`uninstall` 只移除由本包安装且文件仍完整匹配的技能。
 
 ## 从任务开始
 
@@ -45,6 +45,6 @@ python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shot
 - 查看每个技能的中文用途、工作台入口及插件状态。[完整目录](docs/CATALOG.md)
 - 查找本机条目对应的上游固定版本或宿主。[来源索引](docs/SOURCES.md)
 - 查看随包技能的许可证、固定版本与工具依赖。[第三方技能](THIRD_PARTY.md) · [补充来源](docs/ADDITIONAL-SOURCES.md)
-- 校验下载、更新技能、重建 ZIP 并运行测试。[维护与版本](docs/MAINTAINING.md) · [SHA-256](downloads/SHA256SUMS.txt)
+- 校验下载、更新技能、重建 ZIP 并运行测试。[维护与版本](docs/MAINTAINING.md) · [SHA-256](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)
 
 原创脚本、工作流和包文档采用 MIT 许可。各上游技能的许可证附在相应技能目录中。第三方技能正文保留上游语言。[原创许可](LICENSE)

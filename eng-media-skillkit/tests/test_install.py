@@ -2,6 +2,7 @@ import importlib.util
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -74,6 +75,69 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(edited.read_bytes(), b"personal")
         self.assertEqual((occupied / "SKILL.md").read_bytes(), b"my existing skill\n")
 
+    def test_update_preserves_selected_subset_and_skips_empty_destination(self):
+        self.cli("update")
+        self.assertFalse(self.dest.exists())
+        self.assertIn("not installed", self.cli("update", "--skill", "robot-demo", code=1))
+        self.assertFalse(self.dest.exists())
+        self.cli("install", "--skill", "robot-demo")
+        (self.skills / "robot-demo" / "SKILL.md").write_bytes(b"v2\n")
+        self.assertIn("robot-demo: updated", self.cli("update"))
+        self.assertFalse((self.dest / "render-demo").exists())
+        self.assertEqual((self.dest / "robot-demo" / "SKILL.md").read_bytes(), b"v2\n")
+
+    @unittest.skipIf(os.name == "nt", "POSIX executable modes")
+    def test_shell_script_is_executable_and_permission_edits_are_preserved(self):
+        script = self.skills / "robot-demo" / "run.sh"
+        script.write_bytes(b"#!/bin/sh\nprintf 'ready\\n'\n")
+        script.chmod(0o644)
+        self.cli("install", "--skill", "robot-demo")
+        installed = self.dest / "robot-demo" / script.name
+        self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o744)
+        self.assertEqual(stat.S_IMODE(script.stat().st_mode), 0o644)
+        self.assertEqual(subprocess.check_output([str(installed)], text=True), "ready\n")
+        self.assertIn("robot-demo: current", self.cli("update"))
+
+        installed.chmod(0o644)
+        self.assertIn("robot-demo: modified", self.cli("status"))
+        self.assertIn("modified", self.cli("update", code=1))
+        self.assertIn("modified", self.cli("uninstall", code=1))
+        self.assertEqual(stat.S_IMODE(installed.stat().st_mode), 0o644)
+
+    @unittest.skipIf(os.name == "nt", "POSIX executable modes")
+    def test_legacy_receipt_upgrades_script_mode(self):
+        source = self.skills / "robot-demo"
+        script = source / "run.sh"
+        script.write_bytes(b"#!/bin/sh\nexit 0\n")
+        script.chmod(0o644)
+        target = self.dest / "robot-demo"
+        shutil.copytree(source, target)
+        # v1.1.0 stored the exact extracted modes, including a 0644 shell script.
+        installer.write_json(target / installer.RECEIPT,
+                             dict(name="robot-demo", sha256=installer.digest_tree(target)))
+        self.assertIn("robot-demo: update available", self.cli("status"))
+        self.assertIn("robot-demo: updated", self.cli("update"))
+        self.assertEqual(stat.S_IMODE((target / script.name).stat().st_mode), 0o744)
+        self.assertIn("robot-demo: current", self.cli("status"))
+
+    def test_list_does_not_depend_on_destination(self):
+        self.dest.parent.mkdir()
+        self.dest.write_bytes(b"existing file")
+        self.assertEqual(self.cli("list").splitlines(), ["render-demo", "robot-demo"])
+        self.assertEqual(self.dest.read_bytes(), b"existing file")
+
+    def test_nested_installer_cannot_remove_its_own_source(self):
+        embedded = self.skills / "robot-demo" / "embedded-package"
+        shutil.copytree(self.skills / "render-demo", embedded / "skills" / "render-demo")
+        shutil.copyfile(self.script, embedded / "install.py")
+        self.cli("install", "--skill", "robot-demo")
+        outer_script = self.script
+        self.script = self.dest / "robot-demo" / "embedded-package" / "install.py"
+        self.assertIn("would modify the bundled source", self.cli("uninstall", code=1))
+        self.assertTrue(self.script.is_file())
+        self.script = outer_script
+        self.assertIn("robot-demo: current", self.cli("status"))
+
     def test_damaged_receipt_and_invalid_name(self):
         self.cli("--skill", "render-demo")
         receipt = self.dest / "render-demo" / installer.RECEIPT
@@ -112,6 +176,41 @@ class InstallerTests(unittest.TestCase):
                 installer.replace(self.dest, "robot-demo", before, after)
         self.assertFalse((self.dest / installer.TRANSACTION).exists())
         self.assertEqual(installer.installed_state(target, "robot-demo"), ("managed", before))
+
+    def test_partial_plan_write_leaves_existing_skill_and_allows_retry(self):
+        self.cli("install", "--skill", "robot-demo")
+        target = self.dest / "robot-demo"
+        _, before = installer.installed_state(target, "robot-demo")
+
+        def fail_after_opening(path, values):
+            path.write_bytes(b'{"format":')
+            raise OSError("disk full")
+
+        with mock.patch.object(installer, "write_json", side_effect=fail_after_opening):
+            with self.assertRaisesRegex(OSError, "disk full"):
+                installer.replace(self.dest, "robot-demo", before, None)
+        self.assertFalse((self.dest / installer.TRANSACTION).exists())
+        self.assertEqual(installer.installed_state(target, "robot-demo"), ("managed", before))
+        self.assertIn("robot-demo: removed", self.cli("uninstall"))
+
+    def test_retry_recovers_lone_partial_plan_but_preserves_unresolved_data(self):
+        self.cli("install", "--skill", "robot-demo")
+        txn = self.dest / installer.TRANSACTION
+        for name in ("plan.tmp", "plan.json"):
+            with self.subTest(name=name):
+                txn.mkdir()
+                (txn / name).write_bytes(b'{"format":')
+                self.assertIn("robot-demo: current", self.cli("update"))
+                self.assertFalse(txn.exists())
+
+        txn.mkdir()
+        (txn / "plan.json").write_bytes(b'{"format":')
+        old = txn / "old"
+        old.mkdir()
+        (old / "my-notes").write_bytes(b"preserve")
+        self.cli("update", code=1)
+        self.assertEqual((old / "my-notes").read_bytes(), b"preserve")
+        self.assertTrue((self.dest / "robot-demo" / "SKILL.md").is_file())
 
     def test_transient_windows_rename_error_is_retried(self):
         self.dest.mkdir(parents=True)

@@ -6,7 +6,7 @@ An offline skill pack for engineering coursework, hardware prototypes, lab repor
 
 ## Download and install
 
-1. Download [eng-media-skillkit-v1.1.0.zip](downloads/eng-media-skillkit-v1.1.0.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
+1. Download [eng-media-skillkit-v1.1.1.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.1.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
 2. Run `python install.py` with Python 3.10 or newer. Use `py install.py` on Windows or `python3 install.py` on macOS and Linux if that is how Python is installed.
 3. In a new Codex chat, type `$engineering-media-studio` or `$lab-demo-edit`. Restart Codex if the skills menu has yet to refresh.
 
@@ -20,7 +20,7 @@ python install.py update
 python install.py uninstall
 ```
 
-After extracting a new version, run `update` from its folder and use the same destination as before. The installer preserves existing skills with matching names and locally edited files while processing the other entries. Uninstall removes unmodified copies installed by this pack.
+After extracting a new version, run `python install.py update` from its folder using the same destination as before. If you installed one skill, only that skill updates. To add another, run `python install.py install --skill NAME`. The installer preserves existing skills with matching names and locally edited files. Uninstall removes unmodified copies installed by this pack.
 
 ## Try a workflow
 
@@ -45,6 +45,6 @@ The download installs **71 skills**. The December 1, 2026 snapshot covers 98 per
 - Find a skill by purpose and see how it was available at the time of the snapshot. [Complete catalog](docs/CATALOG.en.md)
 - Find pinned upstream revisions and requirements for tools such as MATLAB and Simulink. [Source index](docs/SOURCES.en.md)
 - Check licenses, origins, and runtime requirements for the bundled skills. [Third-party skills](THIRD_PARTY.en.md)
-- Verify a download, update a skill, or rebuild the ZIP. [Maintenance and releases](docs/MAINTAINING.en.md) · [SHA-256 checksums](downloads/SHA256SUMS.txt)
+- Verify a download, update a skill, or rebuild the ZIP. [Maintenance and releases](docs/MAINTAINING.en.md) · [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)
 
 The original scripts, workflows, and package documentation use the MIT license. Third-party skills retain their upstream language and include their own licenses. [Original license](LICENSE)

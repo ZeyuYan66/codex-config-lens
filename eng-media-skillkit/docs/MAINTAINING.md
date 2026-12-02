@@ -2,19 +2,27 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.1.1 · 2026-12-03
+
+- 只升级已安装的技能。安装器写入事务记录时若被中断，下次运行可以安全重试。
+- 字幕工具现在会报告镜头表中未闭合的引号。中文示例命令可以直接读取随包素材。
+- 在 macOS 和 Linux 上，即使解压工具没保留执行权限，安装后也能调用剪映技能的淡入、淡出等 Shell 脚本。
+- 运行 `scientific-writing` 的命令行工具后，安装状态仍为 `current`。如果旧版曾因此显示 `modified`，先把该技能的 `scripts/__pycache__` 移到技能目录外保存，再运行 `status` 检查是否还有自己的改动。
+- 解压后的双语指南提供可用的下载和校验链接。持续集成直接测试发布 ZIP。[v1.1.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.1.zip)
+
 ## v1.1.0 · 2026-12-01
 
-更新技能盘点和固定上游版本。新增 `drawio-skill`，附双语用法、可编辑实验流程图和离线结构校验，安装包现含 71 个技能。来源索引同步了 5 个个人入口和 6 个领域模块的新版本，插件目录新增 Figma Weave 工作流。[v1.0.1 ZIP](../downloads/eng-media-skillkit-v1.0.1.zip)
+更新技能盘点和固定上游版本。新增 `drawio-skill`，附双语用法、可编辑实验流程图和离线结构校验，安装包现含 71 个技能。来源索引同步了 5 个个人入口和 6 个领域模块的新版本，插件目录新增 Figma Weave 工作流。[v1.1.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.0.zip)
 
 Windows 暂时拒绝重命名时，安装器会短暂重试。若目标已存在或错误持续出现，安装器仍报告错误并保护原有内容。
 
 ## v1.0.1 · 2026-11-24
 
-补齐英文安装指南、完整目录、来源、授权与维护说明。两个原创工作流增加英文指引和字幕示例，中英文共用一个安装包。可按原路径下载 [v1.0.0](../downloads/eng-media-skillkit-v1.0.0.zip)。
+补齐英文安装指南、完整目录、来源、授权与维护说明。两个原创工作流增加英文指引和字幕示例，中英文共用一个安装包。[v1.0.1 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.0.1.zip)
 
 ## v1.0.0 · 2026-11-24
 
-首次发布。整理 98 个个人技能入口及其插件和参考库目录，提供离线安装、检查、更新与卸载。新增中文工程演示入口和可复用的镜头时间线与 SRT 生成脚本。
+首次发布。整理 98 个个人技能入口及其插件和参考库目录，提供离线安装、检查、更新与卸载。新增中文工程演示入口和可复用的镜头时间线与 SRT 生成脚本。[v1.0.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.0.0.zip)
 
 ## 更新一个技能
 
@@ -28,10 +36,10 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.0 --output downloads
+python tools/build_release.py 1.1.1 --output downloads
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。要核对 SHA-256，在 Windows 可运行 `Get-FileHash eng-media-skillkit-v1.1.0.zip -Algorithm SHA256`，在 macOS 或 Linux 可运行 `shasum -a 256 eng-media-skillkit-v1.1.0.zip`，将结果对照下载页旁的校验文件。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.1.1.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.1.1.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)中该版本所在行对照。
 
 ## 处理安装冲突
 
