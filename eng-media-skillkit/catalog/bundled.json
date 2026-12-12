@@ -35,7 +35,7 @@
       "category_zh": "轻量视频",
       "description_zh": "检查、备份并修改可读取的剪映或 CapCut 草稿，调整字幕、片段与音量。",
       "requires_zh": "独立 capcut-cli 0.33.1；编辑器版本需支持可读草稿；配套脚本用 Bash、Node.js",
-      "packaging_zh": "全部文件与 v0.33.1 的 Git blob 校对。"
+      "packaging_zh": "基于 v0.33.1。修正短片文字越界、含引号的路径和标题、动画时长与片段选择校验。"
     },
     {
       "name": "cpp-pro",
@@ -95,7 +95,7 @@
       "category_zh": "机械设计",
       "description_zh": "从零件几何生成带尺寸、孔标注和标题栏的工程图。",
       "requires_zh": "text-to-cad",
-      "packaging_zh": "兼容性说明改为按项目选择环境，保留本机已有的工具版本。"
+      "packaging_zh": "按项目选择环境。随包 Python 工具增加预设类型、继承循环和多材料导出检查，写入失败时还原旧文件。"
     },
     {
       "name": "fea",
@@ -359,7 +359,7 @@
       "category_zh": "研究与报告",
       "description_zh": "组织报告结构、论据来源和作者信息，检查引用与正文一致性。",
       "requires_zh": "Python；按任务选用引文数据库",
-      "packaging_zh": "收录完整技能目录及适用许可证。运行随包命令行脚本时禁用字节码写入，避免在安装目录生成缓存。"
+      "packaging_zh": "命令行脚本禁用字节码写入。修正 UTF-8 BOM 输入、中文题名与 URL 查重、全角和半角百分号检查。"
     },
     {
       "name": "slack-gif-creator",
@@ -371,7 +371,7 @@
       "category_zh": "轻量视频",
       "description_zh": "用 Python 绘制并验证短 GIF 的帧率、尺寸和压缩。",
       "requires_zh": "Python；按 requirements.txt 安装 Pillow 等依赖",
-      "packaging_zh": "收录完整技能目录及适用许可证。"
+      "packaging_zh": "2026-12-13 使用 Pillow 和 NumPy 导出，按帧延迟统计时长；优化预览时保留原帧和停顿。"
     },
     {
       "name": "tf2-transforms",

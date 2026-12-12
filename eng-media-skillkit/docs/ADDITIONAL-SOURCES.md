@@ -7,7 +7,7 @@
 | 技能 | 用途 | 许可和来源 | 打包说明 |
 | --- | --- | --- | --- |
 | `brandkit` | 为项目整理视觉规范与图像资产。 | [MIT · beb16b0d](https://github.com/Leonxlnx/imagegen-skills/tree/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e/skills/brandkit) | 保留原文及随附资源。 |
-| `cadquery-llm` | 编写参数化实体、选择器和倒角，导出工程几何。 | [Apache-2.0 · 270c94be](https://github.com/jmwright/cadquery-llm-skill/tree/270c94be12897eea3fbfa450be43d1803a67cca7) | 2026-11-24：保留建模示例与概念文档；补充 Codex 元数据，将镜像的 CadQuery 手册替换为官方文档链接。 |
+| `cadquery-llm` | 编写参数化实体、选择器和倒角，导出工程几何。 | [Apache-2.0 · 270c94be](https://github.com/jmwright/cadquery-llm-skill/tree/270c94be12897eea3fbfa450be43d1803a67cca7) | 保留建模示例与概念文档，补充 Codex 元数据和官方文档链接。2026-12-13 按 CadQuery 2.8 实测修正直径、工作平面、选择器和双端开口 STEP 示例。 |
 | `code-review` | 对照项目约定和需求审查改动。 | [MIT · 5863806d](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/code-review) | 保留原文及随附资源。 |
 | `codebase-design` | 讨论模块接口与可测试性。 | [MIT · 5863806d](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/codebase-design) | 保留原文及随附资源。 |
 | `design-taste-frontend-v1` | 设计具有明确视觉方向的展示页。 | [MIT · 5e08c938](https://github.com/Leonxlnx/taste-skill-classics/tree/5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305/skills/taste-skill-v1) | 保留原文及随附资源。 |

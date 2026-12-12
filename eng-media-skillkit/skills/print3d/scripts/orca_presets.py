@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import sys
 
 KINDS = ("machine", "process", "filament")
@@ -47,11 +48,16 @@ def read_preset(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def index_presets(roots: list[Path]) -> tuple[dict[tuple[str, str], list[Path]], set[tuple[str, str]]]:
+def index_presets(roots: list[Path], output: Path | None = None) -> tuple[dict[tuple[str, str], list[Path]], set[tuple[str, str]]]:
     found: dict[tuple[str, str], list[Path]] = {}
     selectable: set[tuple[str, str]] = set()
     for root in roots:
         for path in sorted(root.rglob("*.json")):
+            # Generated children can shadow their own parents on a second run.
+            if output and path.parent.resolve() == output and (
+                path.name in {"printer.json", "process.json"} or path.match("filament-*.json")
+            ):
+                continue
             try:
                 data = read_preset(path)
             except (OSError, ValueError) as error:
@@ -61,7 +67,7 @@ def index_presets(roots: list[Path]) -> tuple[dict[tuple[str, str], list[Path]],
             if isinstance(data, dict) and data.get("type") in KINDS and isinstance(data.get("name"), str):
                 key = (data["type"], data["name"])
                 found.setdefault(key, []).append(path)
-                if data.get("instantiation") != "false":
+                if data.get("instantiation") not in ("false", False):
                     selectable.add(key)
     return found, selectable
 
@@ -97,19 +103,65 @@ def complete(index: dict[tuple[str, str], list[Path]], kind: str, ref: str,
     """The preset merged with every parent, and the selectable system preset it comes from."""
     path = locate(index, kind, ref, printer)
     chain = [read_preset(path)]
+    if not isinstance(chain[0], dict) or not isinstance(chain[0].get("name"), str):
+        sys.exit(f"Expected a named {kind} preset in {path}.")
+    if chain[0].get("type", kind) != kind:
+        sys.exit(f"Expected a {kind} preset in {path}, found {chain[0]['type']!r}.")
+    visited = {path.resolve()}
     while chain[-1].get("inherits"):
-        parents = index.get((kind, chain[-1]["inherits"]))
-        if not parents or len(chain) > 20:
+        parent_name = chain[-1]["inherits"]
+        if not isinstance(parent_name, str):
+            sys.exit(f"Invalid parent name in {path}.")
+        parents = index.get((kind, parent_name))
+        if not parents:
             sys.exit(f"Can't resolve parent {chain[-1]['inherits']!r} of {kind} preset {chain[0].get('name')!r}.")
         # A parent of the same name can exist under several vendors: take the one nearest the child.
         path = max(parents, key=lambda parent: shared_path_depth(parent, path))
+        if path.resolve() in visited:
+            sys.exit(f"Circular inheritance in {kind} preset {path}.")
+        visited.add(path.resolve())
         chain.append(read_preset(path))
     merged: dict = {}
     for layer in reversed(chain):
         merged.update(layer)
     system = next((layer["name"] for layer in chain
-                   if layer.get("from") == "system" and layer.get("instantiation") == "true"), chain[0]["name"])
+                   if layer.get("from") == "system" and layer.get("instantiation") in ("true", True)), chain[0]["name"])
     return merged, system
+
+
+def write_presets(out: Path, files: dict[Path, dict]) -> None:
+    """Stage a complete set before replacing any file from a previous export."""
+    out.mkdir(parents=True, exist_ok=True)
+    for target in files:
+        if target.is_symlink() or (target.exists() and not target.is_file()):
+            sys.exit(f"Expected a regular output file: {target}")
+    stage = out / ".orca-presets-staging"
+    try:
+        stage.mkdir()
+    except FileExistsError:
+        sys.exit(f"Export in progress or interrupted. Inspect {stage} before retrying.")
+    replaced = []
+    try:
+        for target, preset in files.items():
+            (stage / (target.name + ".new")).write_text(json.dumps(preset, indent=1), encoding="utf-8")
+        for target in files:
+            backup = stage / (target.name + ".previous")
+            if target.exists():
+                target.replace(backup)
+            replaced.append((target, backup))
+            (stage / (target.name + ".new")).replace(target)
+    except OSError:
+        try:
+            for target, backup in reversed(replaced):
+                if backup.exists():
+                    backup.replace(target)
+                else:
+                    target.unlink(missing_ok=True)
+        except OSError as error:
+            sys.exit(f"Could not restore all outputs. Inspect {stage}: {error}")
+        shutil.rmtree(stage)
+        raise
+    shutil.rmtree(stage)
 
 
 def main() -> int:
@@ -123,7 +175,8 @@ def main() -> int:
     parser.add_argument("--out", default="presets", help="folder for the complete presets")
     args = parser.parse_args()
 
-    index, selectable = index_presets(profile_roots(args.profiles))
+    out = Path(args.out).expanduser().resolve()
+    index, selectable = index_presets(profile_roots(args.profiles), None if args.list else out)
     if args.list:
         for kind, name in sorted(selectable):
             if kind == args.list and args.match.lower() in name.lower():
@@ -138,21 +191,26 @@ def main() -> int:
     made_for = (printer_system, printer_path)
     process, process_system = complete(index, "process", args.process, made_for)
     process.update({"from": "User", "inherits": process_system, "compatible_printers": [printer_system]})
-    out = Path(args.out).expanduser().resolve()
-    out.mkdir(parents=True, exist_ok=True)
     written = {"printer": out / "printer.json", "process": out / "process.json", "filaments": []}
-    written["printer"].write_text(json.dumps(printer, indent=1), encoding="utf-8")
-    written["process"].write_text(json.dumps(process, indent=1), encoding="utf-8")
+    files = {written["printer"]: printer, written["process"]: process}
     for number, ref in enumerate(args.filament, start=1):
         filament, filament_system = complete(index, "filament", ref, made_for)
         filament.update({"from": "User", "inherits": filament_system, "compatible_printers": [printer_system]})
         path = out / f"filament-{number}.json"
-        path.write_text(json.dumps(filament, indent=1), encoding="utf-8")
+        files[path] = filament
         written["filaments"].append(path)
+    for ref in (args.printer, args.process, *args.filament):
+        source = Path(ref).expanduser()
+        if source.is_file() and source.resolve() in files:
+            sys.exit(f"Choose an output directory separate from the source preset: {source}")
+    write_presets(out, files)
     print(json.dumps({key: [str(p) for p in value] if isinstance(value, list) else str(value)
                       for key, value in written.items()}, indent=1))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as error:
+        sys.exit(f"Preset export failed: {error}")

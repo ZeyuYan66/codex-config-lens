@@ -90,9 +90,9 @@ Typical presets:
 scripts/long-to-short.sh <project> <start> <end> <out-path> <title-text> <cta-text>
 ```
 
-Three calls under the hood: `capcut cut` to extract the range, then two
-`capcut add-text` calls — title at top for the first 3s, CTA at bottom for
-the last 3s. Source project is not modified; output lands at `<out-path>`.
+Use a new JSON output path. The helper stages the cut and text edits before
+publishing the file. A top title covers the first three seconds and a bottom
+CTA covers the final three seconds. Both are limited to the duration of the cut.
 
 ---
 

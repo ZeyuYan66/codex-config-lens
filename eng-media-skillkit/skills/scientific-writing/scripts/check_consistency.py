@@ -136,6 +136,8 @@ def validate_numeric_facts(data: dict[str, Any]) -> tuple[list[Issue], int]:
         concept = fact.get("concept")
         section = fact.get("section")
         unit = fact.get("unit")
+        if isinstance(unit, str) and unit.strip().casefold() in {"%", "％", "percent"}:
+            unit = "percent"
         analysis_set = fact.get("analysis_set")
         for key, value in {
             "concept": concept,

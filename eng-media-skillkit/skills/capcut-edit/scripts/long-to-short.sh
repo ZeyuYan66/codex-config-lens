@@ -77,24 +77,31 @@ if ! resolve_cli; then
   exit 1
 fi
 
-# 1. Cut the range
-"${cli_cmd[@]}" cut "$project" "$start" "$end" --out "$out" >/dev/null
+# Skill kit adaptation: keep interrupted edits private and protect existing files.
+if [[ -e "$out" || -L "$out" ]]; then
+  echo "Choose a new output path: $out" >&2
+  exit 1
+fi
+work=$(mktemp -d "${TMPDIR:-/tmp}/capcut-short.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+draft="$work/cut.json"
+"${cli_cmd[@]}" cut "$project" "$start" "$end" --out "$draft" >/dev/null
 
-# Compute total duration in seconds for positioning the CTA at the tail.
-# parseTimeInput accepts the same formats on both ends, so we trust capcut
-# to have placed the cut accurately and work in seconds here via the cli.
-total_us=$(node -e "
-const fs=require('fs');
-const d=JSON.parse(fs.readFileSync('$out','utf8'));
-console.log(d.duration);
-")
+# Keep the ends of both overlays inside the cut, including fractional milliseconds.
+timing=$(node -e '
+const fs = require("fs");
+const { duration } = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+if (!Number.isSafeInteger(duration) || duration <= 0) throw Error("Invalid cut duration");
+const overlay = Math.min(duration, 3000000);
+console.log(duration, overlay / 1000 + "ms", (duration - overlay) / 1000 + "ms");
+' -- "$draft")
+read -r total_us overlay cta_start <<< "$timing"
+"${cli_cmd[@]}" add-text "$draft" 0 "$overlay" "$title" --font-size 18 --y -0.6 >/dev/null
+"${cli_cmd[@]}" add-text "$draft" "$cta_start" "$overlay" "$cta" --font-size 18 --y 0.6 >/dev/null
 
-# 2. Title — first 3 seconds, upper-centre
-"${cli_cmd[@]}" add-text "$out" 0 3s "$title" --font-size 18 --y -0.6 >/dev/null
-
-# 3. CTA — last 3 seconds, lower-centre
-cta_start_ms=$(( (total_us - 3000000) / 1000 ))
-if (( cta_start_ms < 0 )); then cta_start_ms=0; fi
-"${cli_cmd[@]}" add-text "$out" "${cta_start_ms}ms" 3s "$cta" --font-size 18 --y 0.6 >/dev/null
-
-echo "{\"ok\":true,\"out\":\"$out\",\"duration_us\":$total_us,\"title\":\"$title\",\"cta\":\"$cta\"}"
+node -e '
+const fs = require("fs");
+const [, draft, out, duration, title, cta] = process.argv;
+fs.copyFileSync(draft, out, fs.constants.COPYFILE_EXCL);
+console.log(JSON.stringify({ok: true, out, duration_us: Number(duration), title, cta}));
+' -- "$draft" "$out" "$total_us" "$title" "$cta"

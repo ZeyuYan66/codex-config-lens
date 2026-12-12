@@ -2,6 +2,14 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.1.3 · 2026-12-13
+
+- Checked primitive dimensions, selectors, workplane origins and shell openings with CadQuery 2.8. Three modeling methods produce a 3 mm through-hole. The [sleeve STEP](examples/sleeve.step) imports as one solid with a volume of 2,760 mm³.
+- The OrcaSlicer helper checks preset types and inheritance cycles and resolves every material before writing. Synthetic JSON fixtures exercise the file handling.
+- Report checks now handle UTF-8 BOM files, Chinese reference titles, repeated URLs and common percentage symbols.
+- CapCut scripts keep overlays within the clip and handle quotes in paths and titles. A 1.5-second test draft exercises overlay timing, animation validation and source preservation.
+- Export previews and full-size GIFs from the same frames. Optimization preserves pauses and validation adds the individual frame delays. [Gauge GIF](examples/load-cell.gif) · [v1.1.3 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.3.zip)
+
 ## v1.1.2 · 2026-12-12
 
 - Plotting templates now create output folders, accept `Path` objects, and export both PDF and 300 DPI PNG files. [Calibration plot](examples/calibration.png)
@@ -43,11 +51,11 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.2 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.1.2.zip --skills 71
+python tools/build_release.py 1.1.3 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.1.3.zip --skills 71
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.2.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.2.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt).
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.3.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.3.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt).
 
 ## Resolve installation conflicts
 

@@ -36,7 +36,9 @@ wp6 = solid.faces(">Z").workplane(offset=5)
 ### `.workplane()` — attaches to selected geometry
 
 After selecting a face or edge, `.workplane()` creates a new plane on that entity.
-The origin defaults to the center of the selected entity (controlled by `centerOption`).
+<!-- Skill kit update, 2026-12-13. Corrected the default origin for offset faces. -->
+The default `ProjectedOrigin` projects the parent origin onto the selected plane.
+Use `centerOption="CenterOfBoundBox"` to center a feature on a translated rectangular face.
 
 ```python
 result = (

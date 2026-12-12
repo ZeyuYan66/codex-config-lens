@@ -1,5 +1,7 @@
 # Common Patterns
 
+<!-- Skill kit update, 2026-12-13. Corrected the revolution profile and the open-ended shell. -->
+
 Idiomatic CadQuery recipes for tasks that come up frequently.
 Each pattern shows the preferred approach and explains why.
 
@@ -60,16 +62,15 @@ result = (
 ### Revolve a profile
 
 Define the profile on a plane that includes the rotation axis, then revolve.
-The axis is always on the X axis of the workplane by default.
+The default axis follows local Y. On the XZ plane this is global Z.
 
 ```python
 result = (
     cq.Workplane("XZ")
-    .moveTo(5, 0)
+    .moveTo(5, 6)
     .lineTo(5, 10)
     .lineTo(8, 10)
     .lineTo(8, 6)
-    .lineTo(5, 6)
     .close()
     .revolve(angleDegrees=360, axisStart=(0, 0, 0), axisEnd=(0, 1, 0))
 )
@@ -118,7 +119,24 @@ Select the face(s) to open before calling `.shell()`. Negative thickness = inwar
 result = cq.Workplane("XY").box(30, 20, 15).faces(">Z").shell(-2)
 
 # Open on two opposite faces
-result = cq.Workplane("XY").box(30, 20, 15).faces(">Z").shell(-2)
+result = cq.Workplane("XY").box(30, 20, 15).faces(">Z or <Z").shell(-2)
+```
+
+### Rectangular sleeve for STEP export
+
+On CadQuery 2.8 the two-ended shell above can import back from STEP as ten
+faces with no solid. For this straight sleeve, extrude two nested loops
+and verify that the exported STEP contains one solid of 2,760 mm³.
+
+```python
+import cadquery as cq
+
+result = (
+    cq.Workplane("XY", origin=(0, 0, -7.5))
+    .rect(30, 20)
+    .rect(26, 16)
+    .extrude(15)
+)
 ```
 
 ### Reusable sketch profile with `.placeSketch()`

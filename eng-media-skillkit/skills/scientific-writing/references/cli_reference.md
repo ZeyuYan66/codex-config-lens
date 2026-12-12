@@ -2,7 +2,7 @@
 
 All bundled commands use only the Python standard library. They:
 
-- accept explicit UTF-8 JSON, CSV, or Markdown files;
+- accept UTF-8 JSON, CSV, or Markdown files with or without a leading byte order mark (BOM);
 - reject symbolic-link inputs;
 - cap file size, records, fields, JSON nodes, and nesting;
 - make no network calls;
@@ -79,6 +79,9 @@ The command checks duplicate concepts across sections, units, percentages agains
 numerators and denominators, sample sizes, evidence IDs, declared methods, outcome
 mappings, and confirmatory or exploratory status.
 
+For percentage values, `percent`, `%` and `％` use the same scale. For example,
+10 of 11 calibration points correspond to 90.9 percent. Store 90.9 in `value`.
+
 ## Reference identifiers and duplicates
 
 ```bash
@@ -88,6 +91,9 @@ python3 scripts/check_references.py source_manifest.json
 The command checks local syntax and duplicates for DOI, PMID, PMCID, ISBN, URL, and
 normalized title. It never resolves an identifier; a human must compare each value with
 the opened source.
+
+Title matching retains Unicode letters and digits, including Chinese characters.
+URL matching compares the complete address after trimming surrounding whitespace.
 
 ## Authorship and disclosure
 

@@ -2,6 +2,9 @@
 """
 Validators - Check if GIFs meet Slack's requirements.
 
+Modified for the Engineering and Media Skill Kit, 2026-12-13. Check the file
+format and sum the duration of each encoded frame.
+
 These validators help ensure your GIFs meet Slack's size and dimension constraints.
 """
 
@@ -37,25 +40,16 @@ def validate_gif(
     # Get dimensions and frame info
     try:
         with Image.open(gif_path) as img:
+            if img.format != "GIF":
+                return False, {"error": f"Expected GIF, found {img.format}"}
             width, height = img.size
-
-            # Count frames
-            frame_count = 0
-            try:
-                while True:
-                    img.seek(frame_count)
-                    frame_count += 1
-            except EOFError:
-                pass
-
-            # Get duration
-            try:
-                duration_ms = img.info.get("duration", 100)
-                total_duration = (duration_ms * frame_count) / 1000
-                fps = frame_count / total_duration if total_duration > 0 else 0
-            except:
-                total_duration = None
-                fps = None
+            frame_count = img.n_frames
+            duration_ms = 0
+            for index in range(frame_count):
+                img.seek(index)
+                duration_ms += img.info.get("duration", 0)
+            total_duration = duration_ms / 1000
+            fps = frame_count / total_duration if total_duration > 0 else 0
 
     except Exception as e:
         return False, {"error": f"Failed to read GIF: {e}"}

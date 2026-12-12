@@ -8,6 +8,11 @@ license: Complete terms in LICENSE.txt
 
 A toolkit providing utilities and knowledge for creating animated GIFs optimized for Slack.
 
+Skill kit revision, 2026-12-13. Emoji previews and duplicate removal keep
+the full playback time, rounded to GIF's 10 ms time unit. You can export a
+preview and a full-size animation from the same builder. The returned frame
+count and average fps describe the encoded file.
+
 ## Slack Requirements
 
 **Dimensions:**
@@ -21,6 +26,9 @@ A toolkit providing utilities and knowledge for creating animated GIFs optimized
 
 ## Core Workflow
 
+Copy the skill folder to a working directory and run the example there.
+This keeps generated files and Python caches outside the managed installation.
+
 ```python
 from core.gif_builder import GIFBuilder
 from PIL import Image, ImageDraw
@@ -33,8 +41,10 @@ for i in range(12):
     frame = Image.new('RGB', (128, 128), (240, 248, 255))
     draw = ImageDraw.Draw(frame)
 
-    # Draw your animation using PIL primitives
-    # (circles, polygons, lines, etc.)
+    # A moving dot with a short hold at the end of the measurement.
+    x = 16 + 12 * min(i, 8)
+    draw.line((16, 64, 112, 64), fill="#88aabb", width=4)
+    draw.ellipse((x-9, 55, x+9, 73), fill="#086880")
 
     builder.add_frame(frame)
 
@@ -250,5 +260,5 @@ Be creative! Combine concepts (bouncing + rotating, pulsing + sliding, etc.) and
 ## Dependencies
 
 ```bash
-pip install pillow imageio numpy
+python -m pip install -r requirements.txt
 ```

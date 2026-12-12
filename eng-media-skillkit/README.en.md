@@ -6,7 +6,7 @@ An offline skill pack for engineering coursework, hardware prototypes, lab repor
 
 ## Download and install
 
-1. Download [eng-media-skillkit-v1.1.2.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.2.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
+1. Download [eng-media-skillkit-v1.1.3.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.3.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
 2. Run `python install.py` with Python 3.10 or newer. Use `py install.py` on Windows or `python3 install.py` on macOS and Linux if that is how Python is installed.
 3. In a new Codex chat, type `$engineering-media-studio` or `$lab-demo-edit`. Restart Codex if the skills menu has yet to refresh.
 
@@ -33,6 +33,8 @@ After extracting a new version, run `python install.py update` from its folder u
 | Short demo videos | “Use `$lab-demo-edit` to pick the shots from setup through the final reading and create an SRT I can import into CapCut.” | `lab-demo-edit`, `ffmpeg`, `video-edit`, `capcut-edit`. Export with FFmpeg or a video editor. Draft editing requires a compatible editor version and the CapCut CLI. |
 
 **Sensor calibration example.** Eleven simulated readings between 0 and 20 N give a fitted slope of 0.500 mV/N. The silent demo leaves the screen free of captions from 2.50 to 3.75 seconds so viewers can follow the readings. [CSV data](docs/examples/calibration.csv) · [Plot](docs/examples/calibration.png) · [7.5-second video](docs/examples/calibration.mp4) · [Chinese SRT](docs/examples/calibration.srt)
+
+**Geometry and animation examples.** Inspect a 30 × 20 × 15 mm sleeve with two open ends, then check the timing of a 2.4-second simulated load gauge. The sleeve should import as one solid with 2 mm walls. [Modeling recipe](skills/cadquery-llm/patterns/common-patterns.md#rectangular-sleeve-for-step-export) · [STEP](docs/examples/sleeve.step) · [STL](docs/examples/sleeve.stl) · [Gauge GIF](docs/examples/load-cell.gif)
 
 For a separate English subtitle example, run this command from the extracted folder. The three sample shots total 7.5 seconds, with a 1.25-second gap between the two subtitles.
 

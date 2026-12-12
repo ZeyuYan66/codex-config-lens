@@ -2,16 +2,20 @@
 """
 GIF Builder - Core module for assembling frames into GIFs optimized for Slack.
 
+Modified for the Engineering and Media Skill Kit, 2026-12-13. Preserve frame
+timing and original images across exports and read back encoded GIF metadata.
+
 This module provides the main interface for creating GIFs from programmatically
 generated frames, with automatic optimization for Slack's requirements.
 """
 
+from itertools import accumulate
 from pathlib import Path
-from typing import Optional
 
-import imageio.v3 as imageio
 import numpy as np
 from PIL import Image
+
+from .validators import validate_gif
 
 
 class GIFBuilder:
@@ -30,6 +34,8 @@ class GIFBuilder:
         self.height = height
         self.fps = fps
         self.frames: list[np.ndarray] = []
+        # One hold unit is one original frame interval.
+        self._holds: list[int] = []
 
     def add_frame(self, frame: np.ndarray | Image.Image):
         """
@@ -50,6 +56,7 @@ class GIFBuilder:
             frame = np.array(pil_frame)
 
         self.frames.append(frame)
+        self._holds.append(1)
 
     def add_frames(self, frames: list[np.ndarray | Image.Image]):
         """Add multiple frames at once."""
@@ -136,6 +143,7 @@ class GIFBuilder:
             return 0
 
         deduplicated = [self.frames[0]]
+        holds = [self._holds[0]]
         removed_count = 0
 
         for i in range(1, len(self.frames)):
@@ -151,10 +159,13 @@ class GIFBuilder:
             # High threshold (0.9995+) means only remove nearly identical frames
             if similarity < threshold:
                 deduplicated.append(self.frames[i])
+                holds.append(self._holds[i])
             else:
+                holds[-1] += self._holds[i]
                 removed_count += 1
 
         self.frames = deduplicated
+        self._holds = holds
         return removed_count
 
     def save(
@@ -181,9 +192,15 @@ class GIFBuilder:
 
         output_path = Path(output_path)
 
-        # Remove duplicate frames to reduce file size
+        if not 0 < self.fps <= 100:
+            raise ValueError("GIF frame rate must be positive and at most 100 fps.")
+
+        # Exporting a preview must not change later full-resolution exports.
+        export = GIFBuilder(self.width, self.height, self.fps)
+        export.frames = self.frames.copy()
+        export._holds = self._holds.copy()
         if remove_duplicates:
-            removed = self.deduplicate_frames(threshold=0.9995)
+            removed = export.deduplicate_frames(threshold=0.9995)
             if removed > 0:
                 print(
                     f"  Removed {removed} nearly identical frames (preserved subtle animations)"
@@ -191,67 +208,60 @@ class GIFBuilder:
 
         # Optimize for emoji if requested
         if optimize_for_emoji:
+            if len(export.frames) > 12:
+                # Spread twelve samples over the full clip. Hold each sample
+                # until the next sample would have appeared.
+                edges = [i * len(export.frames) // 12 for i in range(13)]
+                export.frames = [export.frames[i] for i in edges[:-1]]
+                export._holds = [
+                    sum(export._holds[start:end])
+                    for start, end in zip(edges, edges[1:])
+                ]
             if self.width > 128 or self.height > 128:
                 print(
                     f"  Resizing from {self.width}x{self.height} to 128x128 for emoji"
                 )
-                self.width = 128
-                self.height = 128
-                # Resize all frames
-                resized_frames = []
-                for frame in self.frames:
-                    pil_frame = Image.fromarray(frame)
-                    pil_frame = pil_frame.resize((128, 128), Image.Resampling.LANCZOS)
-                    resized_frames.append(np.array(pil_frame))
-                self.frames = resized_frames
+                export.width = export.height = 128
+                export.frames = [
+                    np.array(Image.fromarray(frame).resize((128, 128), Image.Resampling.LANCZOS))
+                    for frame in export.frames
+                ]
             num_colors = min(num_colors, 48)  # More aggressive color limit for emoji
 
-            # More aggressive FPS reduction for emoji
-            if len(self.frames) > 12:
-                print(
-                    f"  Reducing frames from {len(self.frames)} to ~12 for emoji size"
-                )
-                # Keep every nth frame to get close to 12 frames
-                keep_every = max(1, len(self.frames) // 12)
-                self.frames = [
-                    self.frames[i] for i in range(0, len(self.frames), keep_every)
-                ]
-
-        # Optimize colors with global palette
-        optimized_frames = self.optimize_colors(num_colors, use_global_palette=True)
-
-        # Calculate frame duration in milliseconds
-        frame_duration = 1000 / self.fps
-
-        # Save GIF
-        imageio.imwrite(
-            output_path,
-            optimized_frames,
-            duration=frame_duration,
-            loop=0,  # Infinite loop
+        images = [Image.fromarray(frame) for frame in export.optimize_colors(num_colors)]
+        # GIF stores centiseconds. Round timestamps rather than individual
+        # delays so non-integral rates such as 15 fps don't accumulate drift.
+        ticks = [round(n * 100 / self.fps) for n in accumulate(export._holds, initial=0)]
+        delays = [10 * (end - start) for start, end in zip(ticks, ticks[1:])]
+        images[0].save(
+            output_path, format="GIF", save_all=True, append_images=images[1:],
+            duration=delays, loop=0,
         )
 
-        # Get file info
-        file_size_kb = output_path.stat().st_size / 1024
-        file_size_mb = file_size_kb / 1024
+        # The encoder can coalesce identical frames after palette reduction.
+        _, encoded = validate_gif(output_path, is_emoji=optimize_for_emoji, verbose=False)
+        if "error" in encoded:
+            raise OSError(encoded["error"])
+        file_size_kb = encoded["size_kb"]
+        file_size_mb = encoded["size_mb"]
 
         info = {
             "path": str(output_path),
             "size_kb": file_size_kb,
             "size_mb": file_size_mb,
-            "dimensions": f"{self.width}x{self.height}",
-            "frame_count": len(optimized_frames),
-            "fps": self.fps,
-            "duration_seconds": len(optimized_frames) / self.fps,
+            "dimensions": f"{encoded['width']}x{encoded['height']}",
+            "frame_count": encoded["frame_count"],
+            "fps": encoded["fps"],
+            "duration_seconds": encoded["duration_seconds"],
             "colors": num_colors,
         }
 
         # Print info
-        print(f"\n✓ GIF created successfully!")
+        print("\nGIF created successfully!")
         print(f"  Path: {output_path}")
         print(f"  Size: {file_size_kb:.1f} KB ({file_size_mb:.2f} MB)")
-        print(f"  Dimensions: {self.width}x{self.height}")
-        print(f"  Frames: {len(optimized_frames)} @ {self.fps} fps")
+        print(f"  Dimensions: {info['dimensions']}")
+        print(f"  Frames: {info['frame_count']} @ {info['fps']:.2f} fps")
         print(f"  Duration: {info['duration_seconds']:.1f}s")
         print(f"  Colors: {num_colors}")
 
@@ -267,3 +277,4 @@ class GIFBuilder:
     def clear(self):
         """Clear all frames (useful for creating multiple GIFs)."""
         self.frames = []
+        self._holds = []

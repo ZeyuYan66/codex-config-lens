@@ -1,5 +1,7 @@
 # Selectors
 
+<!-- Skill kit update, 2026-12-13. Corrected indexed levels and side-face selection. -->
+
 Selectors filter the topology of a shape - faces, edges, wires, or vertices - down to the
 subset you want to operate on. They work the same way in both the fluent API and the
 Free Function API (as methods on Shape objects).
@@ -23,14 +25,14 @@ Replace `X` with `Y` or `Z` as needed.
 
 ### Sorted index selectors
 
-`">>X[n]"` and `"<<X[n]"` sort entities by their centroid along an axis and pick by index (0-based).
+`">>X[n]"` selects the nth distinct centroid level in ascending order and `"<<X[n]"` in descending order. Indexing starts at zero. Multiple faces can share the same level.
 
 ```python
-# Face with the second-highest Z centroid
-solid.faces(">>Z[1]")
+# Faces with the second-highest Z centroid
+solid.faces("<<Z[1]")
 
-# Edge with the lowest X centroid
-solid.edges("<<X[0]")
+# Edges with the lowest X centroid
+solid.edges(">>X[0]")
 ```
 
 **Warning:** index selectors are fragile. Adding fillets, chamfers, or other features
@@ -109,7 +111,7 @@ b = box(20, 20, 10)
 
 top = b.faces(">Z")
 top_edges = b.faces(">Z").edges("%Circle")
-side_faces = b.faces("|Z")   # faces whose normal is parallel to Z i i.e. sides
+side_faces = b.faces("#Z")   # four side faces with horizontal normals
 ```
 
 The same selector strings work identically in both APIs.

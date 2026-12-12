@@ -33,6 +33,15 @@ https://github.com/earthtojake/text-to-cad/tree/main/docs/migrations
 
 ## Slice with OrcaSlicer
 
+For offline JSON inspection you can run the bundled Python helper in this
+skill directory. Use `python scripts/orca_presets.py --list machine --profiles PATH`
+to find presets. For a complete export, replace `cad orcaslicer complete` in
+step 2 with `python scripts/orca_presets.py` and use a separate output folder.
+The helper resolves every selected material before writing. If a previous
+export was interrupted, inspect the hidden `.orca-presets-staging` directory
+for saved originals. Verify the actual printer, process and material compatibility
+in your slicer before use.
+
 Slice with OrcaSlicer, headless (below) or by opening the model in the
 OrcaSlicer app for the person. The agent never contacts a printer: for a Bambu
 Lab printer, the result is sent through Bambu Connect ([below](#print-on-a-bambu-lab-printer));

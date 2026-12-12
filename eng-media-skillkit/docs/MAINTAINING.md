@@ -2,6 +2,14 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.1.3 · 2026-12-13
+
+- 在 CadQuery 2.8 中复测直径、选面、工作平面和开口方向。三种建模方法都能得到直径 3 mm 的通孔。[套筒 STEP](examples/sleeve.step) 回读为一个实体，体积 2,760 mm³。
+- OrcaSlicer 预设导出会检查类型与继承循环，所有材料解析完成后再写入。测试使用模拟 JSON 文件，只检查文件处理。
+- 实验报告工具能读取带 UTF-8 BOM 的 JSON、CSV 和 Markdown，修正中文题名、重复网址及百分数校验。
+- 剪映脚本按片长限制标题时长，支持路径和文案中的引号。用 1.5 秒测试草稿检查了文字范围、动画时长和原稿保护。
+- GIF 预览和常规版能从同一组帧分别导出。合并重复帧后保留原有停顿，校验器按每帧延迟计算总时长。[表盘 GIF](examples/load-cell.gif) · [v1.1.3 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.3.zip)
+
 ## v1.1.2 · 2026-12-12
 
 - 实验绘图示例会创建所需目录，接受 `Path` 路径，并同时导出 PDF 和 300 DPI PNG。[标定示例](examples/calibration.png)
@@ -43,11 +51,11 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.2 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.1.2.zip --skills 71
+python tools/build_release.py 1.1.3 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.1.3.zip --skills 71
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.1.2.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.1.2.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)中该版本所在行对照。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.1.3.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.1.3.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)中该版本所在行对照。
 
 ## 处理安装冲突
 

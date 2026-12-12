@@ -1,5 +1,7 @@
 # Free Function API
 
+<!-- Skill kit update, 2026-12-13. Primitive dimensions verified with CadQuery 2.8. -->
+
 ## Overview
 
 The Free Function API provides an alternative to the fluent Workplane API.
@@ -31,10 +33,14 @@ c = circle(1)                    # circular edge
 r = rect(2, 1)                   # rectangular wire
 f = plane(1, 1.5)                # flat face
 b = box(1, 1, 1)                 # solid box
-cy = cylinder(1, 2)              # solid cylinder (radius, height)
-sp = sphere(1)                   # solid sphere
-co = cone(1, 1.5)                # solid cone (r1, r2)
+cy = cylinder(1, 2)              # diameter 1, height 2
+sp = sphere(1)                   # diameter 1
+co = cone(1, 1.5)                # base diameter 1, height 1.5
+frustum = cone(2, 1, 3)          # diameters 2 and 1, height 3
 ```
+
+In `cadquery.func`, `circle(r)` takes a radius. The solid primitives above take diameters.
+For the fluent API use `Workplane.cylinder(height, radius)`.
 
 Combine unrelated shapes into a compound for display or export:
 

@@ -53,7 +53,8 @@ def _checked_file(path_value: str | Path, suffixes: Iterable[str]) -> Path:
 def read_text(path_value: str | Path, suffixes: Iterable[str]) -> str:
     path = _checked_file(path_value, suffixes)
     try:
-        return path.read_text(encoding="utf-8")
+        # Spreadsheet exports and Windows editors can prefix UTF-8 with a BOM.
+        return path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError as exc:
         raise InputError("input must be UTF-8 text") from exc
 

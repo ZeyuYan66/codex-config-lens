@@ -7,6 +7,10 @@ description: Edit CapCut / JianYing video projects — read and write subtitles,
 
 CLI for editing CapCut / JianYing drafts through a version-aware store. v0.11 detects and synchronizes readable timelines across `draft_content.json`, `draft_info.json`, `draft_meta_info.json`, and `template-2.tmp`.
 
+Skill kit updates, 2026-12-13. The short-clip helper limits both text overlays to the cut, accepts quoted paths and titles, and writes a new file after both edits succeed. The animation script rejects invalid durations and ambiguous segment IDs before creating a backup.
+
+短片标题和结尾文字最多显示 3 秒，短于 3 秒时按片长缩短。动画脚本只修改选中的一个 JSON 文件。涉及多份时间线的项目，优先使用 CLI 的 `image-anim` 和 `diagnose` 命令检查并同步。
+
 ## Project locations
 
 - **macOS**: `~/Movies/CapCut/User Data/Projects/com.lveditor.draft/<project>/`
@@ -53,7 +57,7 @@ Batch is transactional: one failing operation writes nothing. Use `--continue-on
 ## Where to look
 
 - **`references/api-reference.md`** — every command, every flag, every value format (time, percentages, degrees), the ID-prefix rule, the `.bak` invariant.
-- **`../../docs/command-reference.md`** — generated command-contract v2 with typed positionals/options, mutability, prerequisites, output form, and exit codes.
+- **`capcut describe --command <name>`** — inspect the command contract in your installed CLI.
 - **`references/workflows.md`** — recipes = which `scripts/X.sh` to run and why.
 - **`references/pitfalls.md`** — close-project-first, `.bak`, `clip=null` on audio, `source_timerange` math with `speed`, alpha-keyframes-don't-render-use-animation-materials, etc.
 - **Enum discovery** — call `capcut enums --<category>` (or `-H` for a table) to list every CapCut slug. Categories: `--transitions`, `--masks`, `--image-intros`, `--image-outros`, `--image-combos`, `--text-intros`, `--text-outros`, `--text-loop-anims`, `--scene-effects`, `--character-effects`, `--audio-effects`, `--fonts`. Add `--jianying` to switch namespace. The `enums.json` bundle is generated once via `python3 scripts/extract-enums.py`; runtime is Python-free.
@@ -62,7 +66,7 @@ Batch is transactional: one failing operation writes nothing. Use `--continue-on
   - `ken-burns.sh` — scale + pan keyframes via `capcut keyframe --batch` (motion properties render; alpha does not — use `anim.sh fade-in` instead).
   - `long-to-short.sh` — cut a range, stamp title + CTA text.
   - `stamp-cta.sh` — apply a saved text template (see `assets/examples/subscribe-cta.json`).
-  - `_test.sh` — run every wrapper against the fixture; run after any change here.
+  - `_test.sh` — upstream development suite requiring the CLI source checkout, built CLI and test fixture. The offline kit provides separate regression tests in `tests/test_capcut_edit.py`.
 - **`assets/examples/`** — raw JSON snippets for hand-editing.
 
 Scripts resolve the `capcut` entry point themselves, so the skill also works when it is installed outside a `capcut-cli` checkout: `$CAPCUT_CLI` (explicit path to `dist/index.js` or a launcher) wins, then the repo build, then an installed `node_modules/capcut-cli`, then `capcut-cli`/`capcut` on `PATH`. A `.js` entry runs under `node`; a launcher (from `PATH`, or `$CAPCUT_CLI` pointing at one) runs directly. `anim.sh` resolves the CapCut effect-cache directory per platform; `$CAPCUT_EFFECT_CACHE` overrides it.
@@ -70,7 +74,7 @@ Scripts resolve the `capcut` entry point themselves, so the skill also works whe
 ## Invariants
 
 - Close the project in CapCut before editing; reopen after.
-- Every write is conflict-checked, prepared atomically, and synchronized to every readable timeline target. Every target receives `.bak` and rolling history snapshots.
+- CLI-managed updates use the version-aware store. The standalone `anim.sh`, `fade-in.sh` and `fade-out.sh` helpers edit one JSON file with a `.bak` backup. Use the CLI's `image-anim` command for multi-file projects.
 - Never pass `--force-write` unless the user explicitly accepts overwriting changed-on-disk state or an open editor.
 - `clip` is `null` on audio segments (no opacity/scale).
 - `capcut cut` writes to `--out`, never modifies the source.

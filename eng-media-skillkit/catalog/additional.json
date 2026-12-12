@@ -17,7 +17,7 @@
       "source": "https://github.com/jmwright/cadquery-llm-skill/tree/270c94be12897eea3fbfa450be43d1803a67cca7",
       "revision": "270c94be12897eea3fbfa450be43d1803a67cca7",
       "description_zh": "编写参数化实体、选择器和倒角，导出工程几何。",
-      "notes": "2026-11-24：保留建模示例与概念文档；补充 Codex 元数据，将镜像的 CadQuery 手册替换为官方文档链接。"
+      "notes": "保留建模示例与概念文档，补充 Codex 元数据和官方文档链接。2026-12-13 按 CadQuery 2.8 实测修正直径、工作平面、选择器和双端开口 STEP 示例。"
     },
     {
       "name": "code-review",

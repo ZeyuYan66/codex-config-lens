@@ -8,6 +8,7 @@ license: Apache-2.0
 ---
 
 <!-- Modified 2026-11-24 for Codex discovery; the mirrored API manual is replaced by its official website. -->
+<!-- Modified 2026-12-13 to correct dimensions, placement and hole construction against CadQuery 2.8. -->
 # CadQuery LLM Skill
 
 This skill helps LLMs write correct, idiomatic CadQuery code.
@@ -32,7 +33,7 @@ result = cq.Workplane("XY").box(10, 10, 10).faces(">Z").hole(3)
 ```python
 from cadquery.func import *
 b = box(10, 10, 10)
-result = b - cylinder(1.5, 10)
+result = b - cylinder(3, 10)  # same 3 mm through-hole as the Workplane example
 ```
 - No hidden state — all operations are explicit free functions
 - Selectors still work as methods on Shape objects
@@ -96,7 +97,6 @@ wp5 = cube.faces(">Z").workplane().transformed(offset=(1, 2, 3), rotate=(0, 0, 4
 ```
 
 **Rules:**
-- `.workplane()` resets the 2D origin to the center of the selected face/edge by default.
 - `centerOption` controls what "center" means — the default `"ProjectedOrigin"` projects the parent workplane origin onto the new face, which is often not the face center. Always set it explicitly when position matters.
 - After `.workplane()`, coordinates are **local** to that plane, not global.
 - `.transformed()` is cumulative within the current workplane context.
@@ -114,8 +114,8 @@ Selectors filter faces, edges, wires, or vertices from the current stack.
 | `"\|X"` | Faces whose normal is parallel to X axis |
 | `"#Z"` | Faces/edges whose normal or direction is orthogonal to Z |
 | `"+Z"` | Faces whose normal points in +Z direction |
-| `">>Z[1]"` | Second item when sorted ascending by Z (0-indexed) |
-| `"<<Z[0]"` | First item when sorted descending by Z |
+| `">>Z[1]"` | All entities at the second-lowest centroid Z level |
+| `"<<Z[0]"` | All entities at the highest centroid Z level |
 | `"%Plane"` | Faces of type Plane (vs Cylinder, Cone, etc.) |
 | `"not >Z"` | Inverts the selector |
 | `">Z and \|X"` | Combines selectors (AND) |
@@ -186,12 +186,13 @@ Import: `from cadquery.func import *`
 **Primitives:**
 ```python
 box(w, h, d)
-cylinder(r, h)
-sphere(r)
-cone(r1, r2)
+cylinder(diameter, height)
+sphere(diameter)
+cone(diameter, height)
+cone(bottom_diameter, top_diameter, height)
 plane(w, h)          # flat face
 circle(r)            # edge
-rect(w, h)           # edge
+rect(w, h)           # wire
 segment((x1,y1,z1), (x2,y2,z2))
 ```
 
@@ -228,12 +229,19 @@ a * b      # intersect
 a / plane  # split
 ```
 
-**Adding features without booleans (preferred for performance):**
+**Through-hole constructed from faces**
 ```python
-top = solid.faces(">Z")
-inner = extrude(circle(r), (0, 0, h))
-top_with_hole = top.addHole(inner.edges("<Z"))
-result = solid(solid.remove(top).faces(), inner, top_with_hole)
+from cadquery.func import box, circle, extrude, solid
+
+base = box(10, 10, 10)
+bottom, top = base.faces("<Z"), base.faces(">Z")
+inner = extrude(circle(1.5), (0, 0, 10))  # circle takes a radius
+result = solid(
+    base.remove(bottom, top).faces(),
+    bottom.addHole(inner.edges("<Z")),
+    inner,
+    top.addHole(inner.edges(">Z")),
+)
 ```
 
 **Selectors work the same way** — they are methods on Shape objects, not tied to either API.

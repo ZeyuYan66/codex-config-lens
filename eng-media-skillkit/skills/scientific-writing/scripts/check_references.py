@@ -43,8 +43,8 @@ def normalize_doi(value: str) -> str:
 
 
 def normalize_title(value: str) -> str:
-    decomposed = unicodedata.normalize("NFKD", value).casefold()
-    return " ".join(re.findall(r"[a-z0-9]+", decomposed))
+    normalized = unicodedata.normalize("NFKC", value).casefold()
+    return " ".join(re.findall(r"[^\W_]+", normalized))
 
 
 def normalize_isbn(value: str) -> str:
@@ -101,6 +101,7 @@ def check_sources(data: dict[str, Any]) -> tuple[list[Issue], int]:
     seen_pmids: dict[str, str] = {}
     seen_pmcids: dict[str, str] = {}
     seen_isbns: dict[str, str] = {}
+    seen_urls: dict[str, str] = {}
     seen_titles: dict[str, str] = {}
 
     for index, raw_source in enumerate(sources):
@@ -188,8 +189,12 @@ def check_sources(data: dict[str, Any]) -> tuple[list[Issue], int]:
                 )
 
         url = identifiers.get("url")
-        if is_nonempty_string(url) and not URL_RE.fullmatch(str(url).strip()):
-            issues.append(issue("error", "MALFORMED_URL", item_id=evidence_id))
+        if is_nonempty_string(url):
+            address = url.strip()
+            if not URL_RE.fullmatch(address):
+                issues.append(issue("error", "MALFORMED_URL", item_id=evidence_id))
+            else:
+                _record_duplicate(seen_urls, address, evidence_id, "DUPLICATE_URL", issues)
 
         if not any(is_nonempty_string(value) for value in identifiers.values()):
             issues.append(

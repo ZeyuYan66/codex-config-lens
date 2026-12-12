@@ -75,20 +75,11 @@ function defaultEffectCacheBase() {
 const EFFECT_CACHE_BASE = defaultEffectCacheBase();
 
 function parseTime(input) {
-  const neg = input.startsWith("-");
-  const clean = input.replace(/^[+-]/, "");
-  if (clean.endsWith("ms")) return (neg ? -1 : 1) * Math.round(parseFloat(clean.slice(0, -2)) * 1000);
-  if (clean.endsWith("s"))  return (neg ? -1 : 1) * Math.round(parseFloat(clean.slice(0, -1)) * 1e6);
-  if (clean.includes(":")) {
-    const parts = clean.split(":");
-    const sec = parts.length === 3
-      ? parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseFloat(parts[2])
-      : parseInt(parts[0]) * 60 + parseFloat(parts[1]);
-    return (neg ? -1 : 1) * Math.round(sec * 1e6);
-  }
-  const n = parseFloat(clean);
-  if (isNaN(n)) throw new Error("invalid time: " + input);
-  return (neg ? -1 : 1) * Math.round(n * 1e6);
+  const scalar = /^\+?(\d+(?:\.\d*)?|\.\d+)(ms|s)?$/.exec(input);
+  if (scalar) return Math.round(Number(scalar[1]) * (scalar[2] === "ms" ? 1000 : 1e6));
+  if (!/^\+?(?:\d+:){1,2}\d+(?:\.\d*)?$/.test(input)) return NaN;
+  const seconds = input.split(":").reduce((sum, part) => sum * 60 + Number(part), 0);
+  return Math.round(seconds * 1e6);
 }
 
 function findDraft(p) {
@@ -118,16 +109,24 @@ if (!spec) {
 }
 
 const durUs = durOverride ? parseTime(durOverride) : spec.default_duration_us;
-if (durUs <= 0) { console.error("duration must be > 0"); process.exit(2); }
+if (!Number.isSafeInteger(durUs) || durUs <= 0) {
+  console.error("Expected a positive duration, e.g. 500ms, 0.5s or 0:00.5");
+  process.exit(2);
+}
 
 const file = findDraft(projectArg);
 const raw = fs.readFileSync(file, "utf8");
-fs.writeFileSync(file + ".bak", raw, "utf8");
 const d = JSON.parse(raw);
 
+if (segPrefix.length < 6) {
+  console.error("Use at least six characters of the segment ID");
+  process.exit(2);
+}
 let targetSeg = null;
 for (const t of d.tracks || []) for (const s of t.segments || []) {
-  if (s.id && s.id.startsWith(segPrefix)) targetSeg = s;
+  if (!s.id || !s.id.toLowerCase().startsWith(segPrefix.toLowerCase())) continue;
+  if (targetSeg) { console.error("Ambiguous segment prefix: " + segPrefix); process.exit(1); }
+  targetSeg = s;
 }
 if (!targetSeg) { console.error("segment not found: " + segPrefix); process.exit(1); }
 
@@ -144,8 +143,8 @@ for (const ref of targetSeg.extra_material_refs || []) {
   }
 }
 
-const targetDur = targetSeg.target_timerange.duration;
-if (durUs > targetDur) {
+const targetDur = targetSeg.target_timerange?.duration;
+if (!Number.isSafeInteger(targetDur) || durUs > targetDur) {
   console.error("duration (" + durUs + "us) exceeds segment duration (" + targetDur + "us)");
   process.exit(1);
 }
@@ -184,7 +183,16 @@ d.materials.material_animations.push(animMat);
 targetSeg.extra_material_refs = targetSeg.extra_material_refs || [];
 targetSeg.extra_material_refs.push(newId);
 
-fs.writeFileSync(file, JSON.stringify(d), "utf8");
+// Skill kit adaptation: rejected edits must leave the last good backup intact.
+const staged = file + "." + newId + ".tmp";
+fs.writeFileSync(staged, JSON.stringify(d), {flag:"wx", mode:fs.statSync(file).mode});
+try {
+  if (fs.readFileSync(file, "utf8") !== raw) throw Error("Draft changed during edit");
+  fs.writeFileSync(file + ".bak", raw, "utf8");
+  fs.renameSync(staged, file);
+} finally {
+  fs.rmSync(staged, {force:true});
+}
 
 console.log(JSON.stringify({
   ok: true,
