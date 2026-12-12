@@ -42,6 +42,7 @@ Usage: python3 validate.py <file.drawio> [--strict] [--json]
 """
 import argparse
 import json
+import math
 import sys
 import xml.etree.ElementTree as ET
 
@@ -89,6 +90,18 @@ def is_decision(cell):
     """True for rhombus-shaped vertices (flowchart decision diamonds)."""
     st = cell.get("style") or ""
     return st.startswith("rhombus") or "shape=rhombus" in st
+
+
+def has_free_endpoint(edge, end):
+    """A connector may end at a fixed point instead of another cell."""
+    point = edge.find(f"mxGeometry/mxPoint[@as='{end}Point']")
+    if point is None:
+        return False
+    try:
+        # draw.io omits zero coordinates when serializing a point.
+        return all(math.isfinite(float(point.get(axis, "0"))) for axis in ("x", "y"))
+    except ValueError:
+        return False
 
 
 def overlap(a, b):
@@ -302,11 +315,15 @@ def check_page(diagram):
                      f"page {name!r}: no <mxGraphModel>",
                      "regenerate the file with this skill's writers")], []
     root = model.find("root")
+    if root is None or not len(root):
+        return [diag("E-GRAPH-ROOT", "error", name,
+                     "graph model has no root cells",
+                     "restore the <root> with its graph and layer cells")], []
     # Normalize UserObject/object wrappers (used for links & metadata): the id
     # lives on the wrapper, geometry/style on the inner mxCell — fold the two
     # into one cell so edges referencing the wrapper id resolve.
     cells = []
-    for child in (root if root is not None else []):
+    for child in root:
         if child.tag == "mxCell":
             cells.append(child)
         elif child.tag in ("UserObject", "object"):
@@ -334,11 +351,16 @@ def check_page(diagram):
                 "add the parent container or repoint parent= at an existing cell"))
         for end in ("source", "target"):
             ref = c.get(end)
-            if ref and ref not in ids:
+            if is_e and not ref and not has_free_endpoint(c, end):
+                errors.append(diag(
+                    "E-DANGLING-END", "error", cid,
+                    f"edge {cid!r} has no {end} cell or valid {end}Point",
+                    f"connect the {end} to a cell or set an explicit {end}Point"))
+            elif ref and ref not in ids:
                 errors.append(diag(
                     "E-DANGLING-END", "error", cid,
                     f"edge {cid!r} {end} {ref!r} does not exist",
-                    "add the referenced cell or correct/remove the edge endpoint"))
+                    "add the referenced cell or correct the edge endpoint"))
         if (is_v or is_e) and cid in RESERVED:
             errors.append(diag(
                 "E-RESERVED-ID", "error", cid,
@@ -412,7 +434,8 @@ def check_page(diagram):
 
 def render(d, severity):
     """One finding -> the prose line format."""
-    return f"{severity}: [{d['code']}] {d['message']} (fix: {d['fix']})"
+    page = f"page {d['page_number']} {d['page_name']!r}: " if "page_number" in d else ""
+    return f"{severity}: [{d['code']}] {page}{d['message']} (fix: {d['fix']})"
 
 
 def main():
@@ -431,28 +454,32 @@ def main():
         sys.exit(f"error: cannot parse {args.file}: {exc}")
     pages = tree.getroot().findall("diagram") or [tree.getroot()]
     errors, warns = [], []
-    for page in pages:
+    for number, page in enumerate(pages, start=1):
         e, w = check_page(page)
+        if len(pages) > 1:
+            for finding in e + w:
+                finding.update(page_number=number, page_name=page.get("name", ""))
         errors += e
         warns += w
+    report = {"errors": len(errors), "warnings": len(warns), "findings": errors + warns}
+    if args.score:
+        # Keep scoring independent of page names and user-defined cell IDs.
+        codes = [item["code"] for item in warns]
+        through = codes.count("W-EDGE-THROUGH-VERTEX")
+        cross = codes.count("W-EDGE-CROSS")
+        olap = codes.count("W-OVERLAP")
+        report["score"] = 20 * through + 10 * cross + 5 * olap
     if args.json:
-        print(json.dumps({"errors": len(errors), "warnings": len(warns),
-                          "findings": errors + warns}, indent=2))
+        print(json.dumps(report, indent=2))
     else:
         for w in warns:
             print(render(w, "warning"))
         for e in errors:
             print(render(e, "error"))
         print(f"{len(errors)} error(s), {len(warns)} warning(s)")
-    if args.score:
-        lines = [d["message"] for d in errors + warns]
-        # Weighted by how badly each defect hurts readability. Comparable only
-        # across variants of the SAME graph (same nodes/edges).
-        through = sum(1 for m in lines if "routes through" in m)
-        cross = sum(1 for m in lines if " cross" in m)
-        olap = sum(1 for m in lines if " overlap" in m)
-        print(f"score: {20 * through + 10 * cross + 5 * olap} "
-              f"({through} through-vertex, {cross} crossings, {olap} overlaps)")
+        if args.score:
+            print(f"score: {report['score']} "
+                  f"({through} through-vertex, {cross} crossings, {olap} overlaps)")
     if errors or (args.strict and warns):
         sys.exit(1)
 

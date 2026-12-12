@@ -3,6 +3,7 @@
 import argparse
 import csv
 import re
+import sys
 from pathlib import Path
 
 
@@ -55,6 +56,9 @@ def main():
     parser.add_argument("csv", type=Path)
     parser.add_argument("--srt", type=Path, required=True, help="new subtitle file to create")
     args = parser.parse_args()
+    # Redirected Windows output can use a legacy code page that loses filenames.
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         shots, subtitles = timeline(args.csv)
         with args.srt.open("x", encoding="utf-8", newline="\n") as output:

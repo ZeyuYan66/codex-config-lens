@@ -2,6 +2,13 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.1.2 · 2026-12-12
+
+- Plotting templates now create output folders, accept `Path` objects, and export both PDF and 300 DPI PNG files. [Calibration plot](examples/calibration.png)
+- The draw.io validator identifies the page containing an incomplete connector or missing graph root. Combining `--json` and `--score` returns one valid JSON report.
+- The EasyEDA validator handles literal `||` in silkscreen text, record endings, and conflicting object types. The three traces of a 3.3 V divider exercise the record format. Check connectivity and clearances separately in your EDA software.
+- Redirected timeline output preserves Chinese filenames on Windows. Updated FFmpeg recipes keep portrait dimensions even and preserve duration when combining clips with different frame rates and audio layouts. [Sample video](examples/calibration.mp4) · [v1.1.2 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.2.zip)
+
 ## v1.1.1 · 2026-12-03
 
 - Running `update` refreshes only the skills you installed. The installer can recover if writing the transaction plan was interrupted.
@@ -36,10 +43,11 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.1 --output downloads
+python tools/build_release.py 1.1.2 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.1.2.zip --skills 71
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.1.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.1.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt).
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.2.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.2.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt).
 
 ## Resolve installation conflicts
 

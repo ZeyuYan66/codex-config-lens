@@ -6,7 +6,7 @@
 
 ## 下载与安装
 
-1. 下载 [eng-media-skillkit-v1.1.1.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.1.zip)，解压后在 `eng-media-skillkit` 目录打开终端。
+1. 下载 [eng-media-skillkit-v1.1.2.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.2.zip)，解压后在 `eng-media-skillkit` 目录打开终端。
 2. 使用 Python 3.10 或更新版本运行 `python install.py`。Windows 也可用 `py install.py`，macOS 和 Linux 也可用 `python3 install.py`。
 3. 在 Codex 新会话中输入 `$engineering-media-studio` 或 `$lab-demo-edit`。如果技能菜单还没刷新，重启 Codex。
 
@@ -32,7 +32,9 @@ python install.py uninstall
 | 实验图表与答辩报告 | 「用 `$academic-plotting` 把实测 CSV 画成论文图，给出单位、样本数和复现脚本。」 | `academic-plotting`、`literature-review`、`scientific-critical-thinking`、`presenting-conference-talks`。 |
 | 演示短视频 | 「用 `$lab-demo-edit` 选出从操作到稳定读数的镜头，生成剪映可导入的 SRT。」 | `lab-demo-edit`、`ffmpeg`、`video-edit`、`capcut-edit`。本地导出需 FFmpeg 或视频编辑器，编辑剪映草稿需兼容版本和另装的 CLI。 |
 
-试跑字幕示例时，在解压目录执行下方命令。三条示例镜头合计 7.5 秒，其中保留 1.25 秒无字幕画面。
+**传感器标定示例**用 11 组模拟数据展示从实验记录到答辩短片的过程。载荷从 0 增至 20 N，拟合斜率为 0.500 mV/N。短片为无声演示，在 2.50–3.75 秒留空字幕，方便观察读数。[数据 CSV](docs/examples/calibration.csv) · [标定图](docs/examples/calibration.png) · [7.5 秒成片](docs/examples/calibration.mp4) · [字幕 SRT](docs/examples/calibration.srt)
+
+另一个示例演示如何把镜头表转换为字幕。在解压目录运行以下命令，三条镜头合计 7.5 秒，其中保留 1.25 秒无字幕画面。
 
 ```sh
 python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shots.csv --srt demo.srt

@@ -4,11 +4,13 @@ Complete pattern library for generating polished, distinctive figures.
 
 ## Setup and Imports
 
+Copy this setup, the Ocean Dusk palette, and the figure sizes into your script before adding a chart function. Only the Seaborn examples require Seaborn. Pass a string or a `Path` for the output. The helper creates the directory and writes a PDF and a 300 DPI PNG.
+
 ```python
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 import numpy as np
-import seaborn as sns
+from pathlib import Path
 from matplotlib.ticker import MaxNLocator, FuncFormatter
 
 # --- Publication defaults (polished, not generic) ---
@@ -42,6 +44,20 @@ plt.rcParams.update({
     "patch.edgecolor": "white",  # White borders between bars (cleaner look)
     "patch.linewidth": 0.5,
 })
+
+
+def save_figure(fig, save_path):
+    path = Path(save_path)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.suffix and path.suffix.lower() not in {".pdf", ".png"}:
+            fig.savefig(path)
+        pdf = path if path.suffix.lower() == ".pdf" else path.with_suffix(".pdf")
+        png = path if path.suffix.lower() == ".png" else path.with_suffix(".png")
+        fig.savefig(pdf)
+        fig.savefig(png, dpi=300)
+    finally:
+        plt.close(fig)
 ```
 
 ## Color Palettes
@@ -77,6 +93,8 @@ OKABE_ITO = ["#E69F00", "#56B4E9", "#009E73", "#F0E442",
 ### Sequential Palettes (for heatmaps)
 
 ```python
+import seaborn as sns
+
 # Warm sequential (more interesting than plain Blues)
 cmap_warm = sns.color_palette("YlOrRd", as_cmap=True)
 
@@ -153,9 +171,7 @@ def plot_training_curves(data, metric="Loss", save_path="figures/fig_training.pd
     if "loss" in metric.lower():
         ax.set_yscale("log")
 
-    fig.savefig(save_path)
-    fig.savefig(save_path.replace(".pdf", ".png"), dpi=300)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ### Shaded Confidence Intervals
@@ -197,8 +213,7 @@ def plot_ablation(categories, methods_data, ylabel="Accuracy (%)",
     ax.legend(frameon=False, ncol=min(n_methods, 4), loc="upper right")
     ax.set_ylim(bottom=0)
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ## Chart Type 3: Heatmap (Attention / Confusion Matrix)
@@ -209,6 +224,8 @@ def plot_heatmap(matrix, xlabels, ylabels, title="",
     """
     matrix: 2D numpy array
     """
+    import seaborn as sns
+
     fig, ax = plt.subplots(figsize=(max(4, len(xlabels) * 0.6), max(3, len(ylabels) * 0.5)))
 
     sns.heatmap(matrix, annot=True, fmt=fmt, cmap=cmap, ax=ax,
@@ -220,13 +237,14 @@ def plot_heatmap(matrix, xlabels, ylabels, title="",
     if title:
         ax.set_title(title, pad=12)
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ### Diverging Heatmap (correlation)
 
 ```python
+import seaborn as sns
+
 sns.heatmap(corr_matrix, annot=True, fmt=".2f", cmap="RdBu_r",
             center=0, vmin=-1, vmax=1, ax=ax)
 ```
@@ -248,8 +266,7 @@ def plot_scatter(x, y, labels=None, xlabel="", ylabel="",
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ### Scatter with regression line
@@ -286,8 +303,7 @@ def plot_leaderboard(models, scores, highlight_idx=-1, xlabel="Score",
         ax.text(bar.get_width() + 0.3, bar.get_y() + bar.get_height() / 2,
                 f"{score:.1f}", va="center", fontsize=8)
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ## Chart Type 6: Multi-Panel Figure
@@ -310,8 +326,7 @@ def plot_multi_panel(data_per_panel, panel_titles, save_path="figures/fig_panels
     # Shared x-label
     fig.supxlabel("Training Steps", fontsize=11)
     fig.tight_layout()
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ### Subplot label convention (a, b, c)
@@ -342,8 +357,7 @@ def plot_distributions(data_dict, ylabel="Score",
     ax.set_xticklabels(list(data_dict.keys()))
     ax.set_ylabel(ylabel)
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ## Chart Type 8: Stacked Horizontal Bar
@@ -378,8 +392,7 @@ def plot_stacked_bar(categories, segments, segment_labels, colors=None,
     ax.legend(frameon=False, loc="upper right", ncol=2)
     ax.invert_yaxis()
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ## Chart Type 9: Scaling Law Plot (Log-Log)
@@ -409,8 +422,7 @@ def plot_scaling(sizes, metrics, fit_line=True, xlabel="Parameters",
     if fit_line:
         ax.legend(frameon=False)
 
-    fig.savefig(save_path)
-    plt.close(fig)
+    save_figure(fig, save_path)
 ```
 
 ## Export Best Practices
@@ -418,11 +430,8 @@ def plot_scaling(sizes, metrics, fit_line=True, xlabel="Parameters",
 ### Always Export Both Formats
 
 ```python
-# PDF for LaTeX (vector, crisp at any zoom)
-fig.savefig("figures/fig_name.pdf", bbox_inches="tight", pad_inches=0.05)
-
-# PNG as backup (raster, for README/slides)
-fig.savefig("figures/fig_name.png", dpi=300, bbox_inches="tight", pad_inches=0.05)
+# Use the helper from Setup and Imports once the plot is complete.
+save_figure(fig, "figures/fig_name.pdf")
 ```
 
 ### LaTeX Font Matching
@@ -459,6 +468,8 @@ ax.set_xlabel(r"$\alpha$ (learning rate)")  # Still works for simple math
 Seaborn is built on matplotlib and useful for statistical plots:
 
 ```python
+import seaborn as sns
+
 # Use seaborn styling with matplotlib control
 sns.set_theme(style="whitegrid", font_scale=0.9, rc={
     "axes.spines.top": False,

@@ -8,6 +8,8 @@ description: |
 
 # Video Edit
 
+Skill kit revision, 2026-12-12. Updated the mixed-source editing guidance.
+
 Edit videos locally by running ffmpeg/ffprobe directly. No wrapper scripts needed.
 
 ## Prerequisites
@@ -40,6 +42,8 @@ ffmpeg -n -ss 00:00:30 -to 00:01:45 -i video.mp4 -c copy trimmed.mp4
 ```
 
 ### Concatenate clips
+
+Use stream copy for inputs with matching codecs, time bases, stream layouts and dimensions. For a landscape recording plus a silent phone clip, follow the [mixed-source example](references/operations.md#concat).
 
 ```bash
 # 1. Create a file list
@@ -114,6 +118,6 @@ Use the filter with: `ffmpeg -n -i input.mp4 -vf "<filter>" -c:a copy output.mp4
 ## Tips
 
 - Use a fresh output filename. `-n` preserves existing output files.
-- Use `-c copy` when you only need to cut/join (no re-encoding, very fast).
+- Use `-c copy` for compatible clips and cuts on keyframes. Re-encode for frame-accurate edits.
 - Lower CRF = better quality, larger file. Range 18-28 is typical; 23 is the default.
 - For detailed recipes and flag explanations, see `references/operations.md`.

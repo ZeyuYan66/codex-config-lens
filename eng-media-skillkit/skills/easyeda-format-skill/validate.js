@@ -9,13 +9,13 @@
  *   node validate.js LINE '{"netName":"+5V",...}' --doc PCB
  */
 
-// 检查依赖（ajv 随产物一起提供，见同目录 node_modules/）
+// 检查用户安装的校验依赖。
 let Ajv, addFormats;
 try {
   Ajv = require("ajv");
 } catch (error) {
   console.error("错误: 缺少依赖 ajv");
-  console.error("该依赖不随产物分发，请在产物目录下执行: npm install ajv ajv-formats");
+  console.error("请将技能目录复制到工作区，在副本内运行 npm ci --ignore-scripts，再从副本运行验证器。");
   process.exit(1);
 }
 try {
@@ -1312,6 +1312,21 @@ function compileSchema(schemaKey, schema) {
   return validate;
 }
 
+// JSON 字符串中也可以出现 ||，例如丝印 "R1 || R2"。
+function recordSeparator(input) {
+  let quoted = false;
+  for (let i = 0; i < input.length; i++) {
+    if (quoted && input[i] === "\\") {
+      i++; // 跳过 JSON 转义字符，包括引号和反斜杠。
+    } else if (input[i] === '"') {
+      quoted = !quoted;
+    } else if (!quoted && input.startsWith("||", i)) {
+      return i;
+    }
+  }
+  return -1;
+}
+
 // 命令行接口
 if (require.main === module) {
   const argv = process.argv.slice(2);
@@ -1351,8 +1366,8 @@ if (require.main === module) {
   }
 
   // 行尾的 | 是行分隔符，不属于 JSON
-  const input = raw.replace(/\|+$/, "");
-  const sepIndex = input.indexOf("||");
+  const input = raw.replace(/\|\n?$/, "");
+  const sepIndex = recordSeparator(input);
   let outer = null;
   let data;
   try {
@@ -1387,7 +1402,18 @@ if (require.main === module) {
   }
 
   const result = validateFormat(type, data, docType);
-  const outerResult = outer ? validateOuter(outer) : null;
+  const outerResult = sepIndex >= 0 ? validateOuter(outer) : null;
+  if (outerResult && outerResult.valid) {
+    // 显式写 PCB_LINE 时，外层仍用裸名 LINE。
+    const schema = resolveSchemaKey(type, docType);
+    const matchingScope = !docType && Object.keys(DOC_TYPES).some(doc =>
+      DOC_TYPE_MAP[doc.toLowerCase() + "_" + outer.type.toLowerCase()] === schema
+    );
+    if (!matchingScope && resolveSchemaKey(outer.type, docType) !== schema) {
+      outerResult.valid = false;
+      outerResult.errors.push({ field: "type", message: "外层图元类型与指定类型不符", severity: "ERROR" });
+    }
+  }
 
   const output = {
     valid: result.valid && (outerResult ? outerResult.valid : true),

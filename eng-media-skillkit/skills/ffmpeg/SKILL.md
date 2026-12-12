@@ -5,6 +5,8 @@ description: Video and audio processing with FFmpeg. Use for format conversion, 
 
 # FFmpeg for Video Production
 
+Skill kit revision, 2026-12-12. Updated mixed-clip joins and portrait export examples.
+
 FFmpeg is the essential tool for video/audio processing. This skill covers common operations for Remotion video projects.
 
 ## Quick Reference
@@ -110,17 +112,23 @@ echo "file 'clip1.mp4'" > list.txt
 echo "file 'clip2.mp4'" >> list.txt
 echo "file 'clip3.mp4'" >> list.txt
 
-# Concatenate (same codec/resolution)
+# Stream copy requires matching codecs, time bases, stream layouts and dimensions.
 ffmpeg -f concat -safe 0 -i list.txt -c copy output.mp4
+```
 
-# Concatenate with re-encoding (different sources)
-ffmpeg -f concat -safe 0 -i list.txt -c:v libx264 -c:a aac output.mp4
+For mixed sources, open each clip separately. This example joins a landscape clip with audio to a one-second silent portrait clip. It centers both clips on a 1280 × 720 canvas and keeps the original audio. Read the silent clip's video duration with FFprobe and replace `d=1` with that many seconds. If the second clip has audio, replace `anullsrc=r=48000:cl=stereo:d=1[a1]` with `[1:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a1]`.
+
+```bash
+ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 phone.mp4
+ffmpeg -n -i wide.mp4 -i phone.mp4 \
+  -filter_complex "[0:v]setpts=PTS-STARTPTS,scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v0];[1:v]setpts=PTS-STARTPTS,scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v1];[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a0];anullsrc=r=48000:cl=stereo:d=1[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -pix_fmt yuv420p -c:a aac joined.mp4
 ```
 
 ### Add Fade In/Out
 
 ```bash
-# Fade in first 1 second, fade out last 1 second (30fps video)
+# For a 10-second clip. For other lengths, set the second st to duration minus 1.
 ffmpeg -i input.mp4 -vf "fade=t=in:st=0:d=1,fade=t=out:st=9:d=1" -c:a copy output.mp4
 
 # Audio fade
@@ -284,14 +292,13 @@ ffmpeg -i out/video.mp4 \
 Twitter has strict limits: max 140s, 512MB, 1920x1200:
 
 ```bash
-# Twitter optimized (under 15MB target for fast upload)
+# Fit inside 1280 × 720 with even dimensions for H.264. Check size after encoding.
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 24 \
-  -profile:v main -level 3.1 \
-  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease" \
+  -profile:v main -pix_fmt yuv420p \
+  -vf "scale='min(1280,iw)':'min(720,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:a aac -b:a 128k -ar 44100 \
   -movflags +faststart \
-  -fs 15M \
   out/video-twitter.mp4
 
 # Check file size and duration
@@ -307,7 +314,7 @@ LinkedIn prefers MP4 with AAC audio, max 10 minutes:
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 22 \
   -profile:v main \
-  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease" \
+  -vf "scale='min(1920,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" \
   -c:a aac -b:a 192k -ar 48000 \
   -movflags +faststart \
   out/video-linkedin.mp4
@@ -319,8 +326,8 @@ ffmpeg -i out/video.mp4 \
 # Web-optimized MP4 (small file, progressive loading)
 ffmpeg -i out/video.mp4 \
   -c:v libx264 -preset medium -crf 26 \
-  -profile:v baseline -level 3.0 \
-  -vf "scale=1280:720" \
+  -profile:v baseline -pix_fmt yuv420p \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1" \
   -c:a aac -b:a 128k \
   -movflags +faststart \
   out/video-web.mp4
@@ -328,7 +335,7 @@ ffmpeg -i out/video.mp4 \
 # WebM alternative (better compression, wider browser support)
 ffmpeg -i out/video.mp4 \
   -c:v libvpx-vp9 -crf 30 -b:v 0 \
-  -vf "scale=1280:720" \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1" \
   -c:a libopus -b:a 128k \
   -deadline good \
   out/video-web.webm
@@ -384,7 +391,7 @@ ffmpeg -i "$INPUT" -c:v libx264 -crf 22 \
 
 # Web embed (small)
 ffmpeg -i "$INPUT" -c:v libx264 -crf 26 \
-  -vf "scale=1280:720" \
+  -vf "scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1" \
   -c:a aac -b:a 128k -movflags +faststart \
   out/video-web.mp4
 

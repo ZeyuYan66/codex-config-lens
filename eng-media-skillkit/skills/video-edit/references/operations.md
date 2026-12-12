@@ -1,5 +1,7 @@
 # Operations Reference
 
+Skill kit revision, 2026-12-12. Updated the example for mismatched clips.
+
 Detailed ffmpeg recipes for every operation. Each section shows the command, explains key flags, and lists common variations.
 
 ---
@@ -72,10 +74,13 @@ ffmpeg -n -f concat -safe 0 -i list.txt -c copy joined.mp4
 - `-safe 0` — allow absolute paths in the file list.
 - `-c copy` — copy streams without re-encoding. Requires all inputs to share the same codec, resolution, and frame rate.
 
-**Variations:**
+For different frame rates, sizes or audio layouts, normalize each input before joining. Here `wide.mp4` has audio and `phone.mp4` is silent for its entire one-second duration. Check the duration and set `d=1` accordingly. To keep audio from both clips, replace `anullsrc=r=48000:cl=stereo:d=1[a1]` with `[1:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a1]`.
+
 ```bash
-# Re-encode to normalize mismatched clips (slower)
-ffmpeg -n -f concat -safe 0 -i list.txt -c:v libx264 -c:a aac joined.mp4
+ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 phone.mp4
+ffmpeg -n -i wide.mp4 -i phone.mp4 \
+  -filter_complex "[0:v]setpts=PTS-STARTPTS,scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v0];[1:v]setpts=PTS-STARTPTS,scale=1280:720:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30[v1];[0:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a0];anullsrc=r=48000:cl=stereo:d=1[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -pix_fmt yuv420p -c:a aac joined.mp4
 
 # Inline concat without a file (only for same-format files)
 ffmpeg -n -i "concat:part1.ts|part2.ts" -c copy joined.ts

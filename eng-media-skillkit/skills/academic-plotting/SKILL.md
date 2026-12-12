@@ -325,9 +325,14 @@ For any figure with numerical data, axes, or quantitative comparisons.
 
 ### Publication Styling Template
 
+Run the setup below once before the chart snippets. Paths are relative to the working directory.
+
 ```python
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
+
+Path("figures").mkdir(parents=True, exist_ok=True)
 
 # --- Publication defaults (polished, not generic) ---
 plt.rcParams.update({
@@ -388,6 +393,7 @@ ax.set_xticklabels(categories)
 ax.set_ylabel("Score")
 ax.legend(ncol=min(n, 4))
 fig.savefig("figures/fig_ablation.pdf")
+fig.savefig("figures/fig_ablation.png", dpi=300)
 ```
 
 **Heatmap** — with diverging colormap and clean borders:
@@ -402,6 +408,7 @@ sns.heatmap(matrix, annot=True, fmt=".2f", cmap="YlOrRd", ax=ax,
 ax.set_xlabel("Predicted")
 ax.set_ylabel("Actual")
 fig.savefig("figures/fig_confusion.pdf")
+fig.savefig("figures/fig_confusion.png", dpi=300)
 ```
 
 **Horizontal bar (leaderboard)** — with "our method" highlight:
@@ -421,6 +428,7 @@ for bar, s in zip(bars, scores):
     ax.text(bar.get_width() + 0.3, bar.get_y() + bar.get_height()/2,
             f"{s:.1f}", va="center", fontsize=8, color="#444")
 fig.savefig("figures/fig_leaderboard.pdf")
+fig.savefig("figures/fig_leaderboard.png", dpi=300)
 ```
 
 **Full pattern library** (scaling laws, violin plots, multi-panel, radar): See [references/data-visualization.md](references/data-visualization.md)

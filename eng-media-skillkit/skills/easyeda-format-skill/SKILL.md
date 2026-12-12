@@ -307,14 +307,18 @@ CANVAS 是每个文档的第二行，定义画布的原点和配置信息。根�
 
 ### 🔍 验证步骤（核心流程）
 
-生成格式后**必须立即执行验证**：
+生成格式后**必须立即执行验证**。验证器按图元检查数据格式。电路连通性和间距还需要在 EDA 软件中检查。
+
+使用 Node.js 和 Ajv。首次使用时，将此技能目录复制到项目工作区，在副本内执行 `npm ci --ignore-scripts` 安装锁定的依赖。后续命令在副本内运行，保留原安装目录供技能更新使用。
+
+For the first run, copy this skill to your workspace and run `npm ci --ignore-scripts` in that copy. The validator checks each record's format. Use your EDA software for connectivity and clearance checks.
 
 **步骤 1**：调用验证脚本
 ```bash
-# 用「文档类型_图元名」前缀名（推荐，跨文档类型的同名图元必须这样写）
-node ./validate.js PCB_LINE '{"netName":"+5V",...}'
-# 或用 --doc 指定文档类型
-node ./validate.js LINE '{"netName":"+5V",...}' --doc PCB
+# 3.3 V 分压器的中点走线，顶层，长度 100 mil，线宽 10 mil
+node ./validate.js PCB_LINE '{"groupId":"0","netName":"ADC_MID","layerId":1,"startX":200,"startY":0,"endX":300,"endY":0,"width":10,"locked":false,"zIndex":4}'
+# 同一条走线，直接验证原始记录
+node ./validate.js --doc PCB '{"type":"LINE","ticket":4,"id":"0000000000000004"}||{"groupId":"0","netName":"ADC_MID","layerId":1,"startX":200,"startY":0,"endX":300,"endY":0,"width":10,"locked":false,"zIndex":4}|'
 ```
 
 **步骤 2**：检查验证结果

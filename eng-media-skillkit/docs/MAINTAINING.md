@@ -2,6 +2,13 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.1.2 · 2026-12-12
+
+- 实验绘图示例会创建所需目录，接受 `Path` 路径，并同时导出 PDF 和 300 DPI PNG。[标定示例](examples/calibration.png)
+- draw.io 校验器能定位多页流程图中的断线和缺失图根节点。`--json --score` 现在输出一份可解析的 JSON。
+- EasyEDA 图元校验能区分丝印中的 `||` 与记录分界，识别规范行尾和类型冲突。用 3.3 V 分压电路的三段走线做了格式测试。连通性和间距请在 EDA 软件中核验。
+- 修复 Windows 重定向剪辑清单时中文文件名引起的报错。修正 FFmpeg 竖屏导出奇数宽度、不同帧率与音轨混剪后片长缩短的问题。[示例短片](examples/calibration.mp4) · [v1.1.2 ZIP](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.2.zip)
+
 ## v1.1.1 · 2026-12-03
 
 - 只升级已安装的技能。安装器写入事务记录时若被中断，下次运行可以安全重试。
@@ -36,10 +43,11 @@ python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.1 --output downloads
+python tools/build_release.py 1.1.2 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.1.2.zip --skills 71
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.1.1.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.1.1.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)中该版本所在行对照。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.1.2.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.1.2.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)中该版本所在行对照。
 
 ## 处理安装冲突
 

@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,6 +18,19 @@ def run_timeline(source, output):
 
 
 class TimelineTests(unittest.TestCase):
+    def test_redirected_timeline_keeps_non_ascii_filenames(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source, output = Path(folder) / "shots.csv", Path(folder) / "demo.srt"
+            source.write_text("source,in,out,caption\n采样①.mp4,0,1.2,读数稳定\n",
+                              encoding="utf-8-sig")
+            run = subprocess.run(
+                [sys.executable, "scripts/timeline.py", str(source), "--srt", str(output)],
+                cwd=SKILL, env={**os.environ, "PYTHONIOENCODING": "cp1252"}, capture_output=True,
+            )
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn("采样①.mp4", run.stdout.decode("utf-8"))
+            self.assertIn("读数稳定", output.read_text(encoding="utf-8"))
+
     def test_documented_examples_keep_the_silent_shot(self):
         for guide in (SKILL / "SKILL.md", SKILL / "references" / "guide.en.md"):
             with self.subTest(guide=guide.name), tempfile.TemporaryDirectory() as folder:
