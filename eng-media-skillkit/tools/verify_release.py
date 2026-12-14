@@ -31,6 +31,10 @@ def verify(archive, expected_skills):
     checksums = [line for line in manifest if line.endswith(f"  {archive.name}")]
     if checksums != [f"{digest}  {archive.name}"]:
         raise ValueError(f"incorrect or missing published checksum for {archive.name}")
+    for guide in ("README.md", "README.en.md"):
+        text = (build_release.ROOT / guide).read_text(encoding="utf-8")
+        if f"/downloads/{archive.name})" not in text:
+            raise ValueError(f"{guide} does not link to {archive.name}")
 
     count = build_release.check_skills()
     if count != expected_skills:

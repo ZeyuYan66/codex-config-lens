@@ -1,0 +1,8 @@
+{
+  "fastapi-expert": "references/fastapi-expert/guide.md",
+  "rust-engineer": "references/rust-engineer/guide.md",
+  "feature-forge": "references/feature-forge/guide.md",
+  "fullstack-guardian": "references/fullstack-guardian/guide.md",
+  "architecture-designer": "references/architecture-designer/guide.md",
+  "devops-engineer": "references/devops-engineer/guide.md"
+}

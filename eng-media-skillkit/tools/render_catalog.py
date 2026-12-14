@@ -60,7 +60,7 @@ def render(data):
         "简体中文 · [English](CATALOG.en.md)",
         "",
         f"本目录整理自 {data['snapshot_date']} 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。"
-        "安装包实际提供的内容、命令和外部软件要求见[安装说明](../README.md)。",
+        "下载包提供的技能见[双语清单](SKILLS.md)，使用方法见[安装说明](../README.md)。",
         "",
         "| 来源 | 盘点结果 | 如何理解 |",
         "| --- | --- | --- |",
@@ -136,20 +136,43 @@ def render(data):
     return "\n".join(lines)
 
 
+def render_credits(rows):
+    lines = [
+        "# 随包分发的第三方技能", "", "简体中文 · [English](THIRD_PARTY.en.md)", "",
+        f"此表列出本包从上游收录的 {len(rows)} 个核心技能。每个技能目录都附有适用许可证。"
+        "补充收录的来源和许可证见[补充来源](docs/ADDITIONAL-SOURCES.md)。"
+        "机器可读清单记录每个版本、依赖和适配说明。[bundled.json](catalog/bundled.json)", "",
+        "FFmpeg 两个指南以 AGPL-3.0 原始文本源文件随包提供，具体条款见各自 LICENSE。"
+        "OpenMotion 指南使用 Apache-2.0，配套的 OpenMotion 工具单独配置。"
+        "GSAP 条目分发动画编写指南，运行代码时需另行配置 GSAP。"
+        "KiCad PCB 指南的 LICENSE 同时保留 KiStack 的归属说明。", "",
+        "| 技能 | 用途 | 使用条件 | 来源与许可证 |", "| --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        lines.append(
+            f"| [{row['name']}]({row['path']}/SKILL.md) | {row['description_zh']} | {row['requires_zh']} "
+            f"| [上游 {row['revision'][:8]}]({row['source']}) · [{row['license']}]({row['license_file']}) |"
+        )
+    lines.extend(["", "上游副本保留其原始语言。涉及本机路径、安装命令或覆盖已有文件的调整均记录在清单的 "
+                  "`packaging_zh` 字段中。保留作者署名、许可证以及文件内已有的第三方声明。"
+                  "独立工具、示例媒体和账户服务依各自发行条件获取。", ""])
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check that the committed page is current")
     args = parser.parse_args()
     data = json.loads(INVENTORY.read_text(encoding="utf-8"))
-    page = render(data)
-    if args.check:
-        if not DOC.is_file() or DOC.read_text(encoding="utf-8") != page:
-            parser.exit(1, "Catalog page is stale. Run tools/render_catalog.py.\n")
-        print("Catalog page matches inventory.json.")
-        return
-    DOC.parent.mkdir(parents=True, exist_ok=True)
-    with DOC.open("w", encoding="utf-8", newline="\n") as output:
-        output.write(page)
+    rows = json.loads((ROOT / "catalog/bundled.json").read_text(encoding="utf-8"))["skills"]
+    for path, page in ((DOC, render(data)), (ROOT / "THIRD_PARTY.md", render_credits(rows))):
+        if args.check:
+            if not path.is_file() or path.read_text(encoding="utf-8") != page:
+                parser.exit(1, f"{path.name} is stale. Run tools/render_catalog.py.\n")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("w", encoding="utf-8", newline="\n") as output:
+                output.write(page)
 
 
 if __name__ == "__main__":

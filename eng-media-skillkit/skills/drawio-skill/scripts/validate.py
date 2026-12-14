@@ -2,7 +2,7 @@
 """Deterministic structural linter for .drawio files.
 
 Catches the class of mistakes a vision self-check is slow and unreliable at:
-dangling edge endpoints, duplicate or reserved ids, broken parent references,
+dangling edge endpoints, missing, duplicate or reserved ids, broken parent references,
 and (as warnings) off-grid geometry, overlapping sibling nodes, and edge
 routing defects. Runs without launching draw.io, so it is a fast pre-check
 before the visual review step.
@@ -67,8 +67,9 @@ def rect(cell):
     if g is None:
         return None
     try:
-        return (float(g.get("x", "0")), float(g.get("y", "0")),
-                float(g.get("width", "nan")), float(g.get("height", "nan")))
+        box = (float(g.get("x", "0")), float(g.get("y", "0")),
+               float(g.get("width", "nan")), float(g.get("height", "nan")))
+        return box if all(map(math.isfinite, box)) else None
     except ValueError:
         return None
 
@@ -142,7 +143,7 @@ def origin(cell, by_id):
         p = by_id[parent]
         if p.get("vertex") == "1":
             pr = rect(p)
-            if pr and not any(v != v for v in pr):
+            if pr is not None:
                 dx += pr[0]
                 dy += pr[1]
         parent = p.get("parent")
@@ -156,7 +157,7 @@ def abs_rect(cell, by_id):
     an edge spanning containers needs absolute positions to be compared.
     """
     r = rect(cell)
-    if r is None or any(v != v for v in r):
+    if r is None:
         return None
     x, y, w, h = r
     dx, dy = origin(cell, by_id)
@@ -329,12 +330,18 @@ def check_page(diagram):
         elif child.tag in ("UserObject", "object"):
             inner = child.find("mxCell")
             if inner is not None:
-                inner.set("id", child.get("id", ""))
+                if "id" in child.attrib:
+                    inner.set("id", child.get("id"))
                 cells.append(inner)
     errors, warns = [], []
     ids = {}
-    for c in cells:
+    for position, c in enumerate(cells, 1):
         cid = c.get("id")
+        if not cid or not cid.strip():
+            errors.append(diag("E-MISSING-ID", "error", f"cell {position}",
+                               f"cell {position} has no id",
+                               "give the cell a unique non-empty id"))
+            continue
         if cid in ids:
             errors.append(diag("E-DUP-ID", "error", cid,
                                f"duplicate id {cid!r}",
@@ -368,11 +375,11 @@ def check_page(diagram):
                 "use any other id (draw.io reserves 0/1 for the graph root)"))
         if is_v and not is_edge_label(c):
             r = rect(c)
-            if r is None or any(v != v for v in r):       # None or NaN
+            if r is None:
                 errors.append(diag(
                     "E-GEOMETRY", "error", cid,
                     f"vertex {cid!r} has missing/invalid geometry",
-                    "add an <mxGeometry> with numeric x, y, width, height"))
+                    "add an <mxGeometry> with finite x, y, width, height"))
             else:
                 x, y, w, h = r
                 if w <= 0 or h <= 0:
@@ -387,9 +394,12 @@ def check_page(diagram):
                         "shift the vertex into the positive quadrant "
                         "(the draw.io canvas starts at 0,0)"))
     # Sibling overlap: only leaf vertices (containers legitimately wrap children).
-    boxes = [(c.get("id"), c.get("parent"), rect(c)) for c in cells
-             if c.get("vertex") == "1" and c.get("id") not in parents and rect(c)
-             and not any(v != v for v in rect(c))]
+    boxes = []
+    for cell in cells:
+        if cell.get("vertex") == "1" and cell.get("id") not in parents:
+            box = rect(cell)
+            if box is not None:
+                boxes.append((cell.get("id"), cell.get("parent"), box))
     for i in range(len(boxes)):
         for j in range(i + 1, len(boxes)):
             (ia, pa, ra), (ib, pb, rb) = boxes[i], boxes[j]
@@ -485,4 +495,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Page names and IDs can be outside the code page of a Windows pipe.
+    for stream in (sys.stdout, sys.stderr):
+        if stream is not None and not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
     main()

@@ -14,6 +14,18 @@
       "packaging_zh": "调整绘图示例以创建输出目录，支持 Path 路径和 PDF、PNG 双格式导出。"
     },
     {
+      "name": "baoyu-format-markdown",
+      "path": "skills/baoyu-format-markdown",
+      "license": "MIT",
+      "license_file": "skills/baoyu-format-markdown/LICENSE",
+      "source": "https://github.com/JimLiu/baoyu-skills/tree/bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c/skills/baoyu-format-markdown",
+      "revision": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "category_zh": "研究与报告",
+      "description_zh": "检查中英文混排空格与部分加粗标点，另存 Markdown 副本。",
+      "requires_zh": "Python 3.10+ 标准库，UTF-8 文本",
+      "packaging_zh": "保留原许可和标题参考，提供本地 Python 排版子集，不含上游 Bun 工具链。重定向输出改用 UTF-8，保留中文标签与文件名。"
+    },
+    {
       "name": "cad",
       "path": "skills/cad",
       "license": "MIT",
@@ -59,7 +71,7 @@
       "category_zh": "课程设计",
       "description_zh": "制作和校验可编辑的实验流程图与工程框图。",
       "requires_zh": "结构校验使用 Python 3。预览或导出使用 draw.io 或 diagrams.net。",
-      "packaging_zh": "收录 MIT 许可、双语工作流和示例图。校验器增加多页错误定位、缺失端点检查及 JSON 评分输出。"
+      "packaging_zh": "收录 MIT 许可、双语工作流和示例图。校验器增加多页错误定位、缺失端点与空白 ID 检查、非有限坐标检查和 JSON 评分。重定向诊断使用 UTF-8。"
     },
     {
       "name": "easyeda-format-skill",
@@ -96,6 +108,18 @@
       "description_zh": "从零件几何生成带尺寸、孔标注和标题栏的工程图。",
       "requires_zh": "text-to-cad",
       "packaging_zh": "按项目选择环境。随包 Python 工具增加预设类型、继承循环和多材料导出检查，写入失败时还原旧文件。"
+    },
+    {
+      "name": "experimental-design",
+      "path": "skills/experimental-design",
+      "license": "MIT",
+      "license_file": "skills/experimental-design/LICENSE.txt",
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/06ce43d059369d7e1d7c3dad9f9df57c120f9368/skills/experimental-design",
+      "revision": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+      "category_zh": "实验与测量",
+      "description_zh": "安排多因素实验、独立重复、随机顺序和分组，生成试验表。",
+      "requires_zh": "Python、NumPy、pandas、pydoe",
+      "packaging_zh": "保留本地工程示例与检查，改用技能目录相对路径和用户的 Python 环境，移除专用启动器路径。"
     },
     {
       "name": "fea",
@@ -242,6 +266,18 @@
       "packaging_zh": "收录完整技能目录及适用许可证。"
     },
     {
+      "name": "pandas-pro",
+      "path": "skills/pandas-pro",
+      "license": "MIT",
+      "license_file": "skills/pandas-pro/LICENSE.txt",
+      "source": "https://github.com/Jeffallan/claude-skills/tree/06f89ecb6b66044e720cc2d8c082546ee1c1e038/plugin/skills/pandas-pro",
+      "revision": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "category_zh": "实验与测量",
+      "description_zh": "清洗传感器日志，合并 CSV 和 Excel 表，核对键值、缺失与时间序列。",
+      "requires_zh": "Python、pandas，读写 Excel 需相应引擎",
+      "packaging_zh": "保留本地工程示例与检查，改用技能目录相对路径和用户的 Python 环境，移除专用启动器路径。"
+    },
+    {
       "name": "pcb",
       "path": "skills/pcb",
       "license": "MIT",
@@ -374,6 +410,74 @@
       "packaging_zh": "2026-12-13 使用 Pillow 和 NumPy 导出，按帧延迟统计时长；优化预览时保留原帧和停顿。"
     },
     {
+      "name": "software-engineering-guides",
+      "path": "skills/software-engineering-guides",
+      "license": "MIT",
+      "license_file": "skills/software-engineering-guides/LICENSE.txt",
+      "source": "https://github.com/Jeffallan/claude-skills/tree/06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "revision": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "category_zh": "课程编程",
+      "description_zh": "查阅 FastAPI、Rust、需求、接口联调、架构选择和部署指南。",
+      "requires_zh": "按项目选择相应开发工具",
+      "packaging_zh": "本机整合工作流，保留各模块的相对引用和许可。涉及的上游目录参见 source_paths。",
+      "source_paths": [
+        "plugin/skills/fastapi-expert",
+        "plugin/skills/rust-engineer",
+        "plugin/skills/feature-forge",
+        "plugin/skills/fullstack-guardian",
+        "plugin/skills/architecture-designer",
+        "plugin/skills/devops-engineer"
+      ]
+    },
+    {
+      "name": "spec-miner",
+      "path": "skills/spec-miner",
+      "license": "MIT",
+      "license_file": "skills/spec-miner/LICENSE.txt",
+      "source": "https://github.com/Jeffallan/claude-skills/tree/06f89ecb6b66044e720cc2d8c082546ee1c1e038/plugin/skills/spec-miner",
+      "revision": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "category_zh": "课程编程",
+      "description_zh": "从现有代码和测试提取功能、业务规则和边界条件，附文件与行号。",
+      "requires_zh": "可读取的项目源码和测试",
+      "packaging_zh": "依据本机适配版与文件校验记录收录，保留原许可。"
+    },
+    {
+      "name": "sql-pro",
+      "path": "skills/sql-pro",
+      "license": "MIT",
+      "license_file": "skills/sql-pro/LICENSE.txt",
+      "source": "https://github.com/Jeffallan/claude-skills/tree/06f89ecb6b66044e720cc2d8c082546ee1c1e038/plugin/skills/sql-pro",
+      "revision": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "category_zh": "课程编程",
+      "description_zh": "编写报表查询，核对表连接、窗口函数、索引和执行计划。",
+      "requires_zh": "兼容目标 SQL 方言的数据库或测试环境",
+      "packaging_zh": "依据本机适配版与文件校验记录收录，保留原许可。"
+    },
+    {
+      "name": "statistical-analysis",
+      "path": "skills/statistical-analysis",
+      "license": "MIT",
+      "license_file": "skills/statistical-analysis/LICENSE.txt",
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/06ce43d059369d7e1d7c3dad9f9df57c120f9368/skills/statistical-analysis",
+      "revision": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+      "category_zh": "实验与测量",
+      "description_zh": "检查实验数据的缺失值、分组和检验前提，解释效应量与置信区间。",
+      "requires_zh": "Python、NumPy、pandas、SciPy、statsmodels、Matplotlib",
+      "packaging_zh": "保留本地工程示例与检查，改用技能目录相对路径和用户的 Python 环境，移除专用启动器路径。重定向输出改用 UTF-8，保留中文标签与文件名。"
+    },
+    {
+      "name": "statistical-power",
+      "path": "skills/statistical-power",
+      "license": "MIT",
+      "license_file": "skills/statistical-power/LICENSE.txt",
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/06ce43d059369d7e1d7c3dad9f9df57c120f9368/skills/statistical-power",
+      "revision": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+      "category_zh": "实验与测量",
+      "description_zh": "按预期效应估算样本量、统计功效或最小可检测差异。",
+      "requires_zh": "Python、NumPy、SciPy、statsmodels，仿真和绘图另需 pandas、Matplotlib",
+      "packaging_zh": "保留本地工程示例与检查，改用技能目录相对路径和用户的 Python 环境，移除专用启动器路径。"
+    },
+    {
       "name": "tf2-transforms",
       "path": "skills/tf2-transforms",
       "license": "Apache-2.0",
@@ -386,6 +490,18 @@
       "packaging_zh": "采用本机已安装文本及其记录的上游版本。 保留署名与 Codex 元数据适配，省略重复的第二份正文。"
     },
     {
+      "name": "uncertainty-and-units",
+      "path": "skills/uncertainty-and-units",
+      "license": "MIT",
+      "license_file": "skills/uncertainty-and-units/LICENSE.txt",
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills/tree/06ce43d059369d7e1d7c3dad9f9df57c120f9368/skills/uncertainty-and-units",
+      "revision": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+      "category_zh": "实验与测量",
+      "description_zh": "换算工程单位，检查量纲，传播测量不确定度并整理误差预算。",
+      "requires_zh": "Python、Pint、uncertainties、NumPy、SciPy，取决于所用脚本",
+      "packaging_zh": "保留本地工程示例与检查，改用技能目录相对路径和用户的 Python 环境，移除专用启动器路径。"
+    },
+    {
       "name": "video-edit",
       "path": "skills/video-edit",
       "license": "AGPL-3.0-only",
@@ -396,6 +512,22 @@
       "description_zh": "用本地 FFmpeg 完成裁剪、拼接、变速、音轨替换和交付导出。",
       "requires_zh": "FFmpeg、ffprobe",
       "packaging_zh": "示例默认保留已有输出。2026-12-12 增加横竖屏混剪和缺少音轨时补静音的示例。"
+    },
+    {
+      "name": "web-performance",
+      "path": "skills/web-performance",
+      "license": "MIT",
+      "license_file": "skills/web-performance/LICENSE.txt",
+      "source": "https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "category_zh": "课程编程",
+      "description_zh": "测量网页加载、交互响应和布局稳定性，定位性能瓶颈。",
+      "requires_zh": "浏览器开发者工具，性能测试可用 Lighthouse",
+      "packaging_zh": "本机整合工作流，保留各模块的相对引用和许可。涉及的上游目录参见 source_paths。",
+      "source_paths": [
+        "skills/core-web-vitals",
+        "skills/performance"
+      ]
     },
     {
       "name": "webapp-testing",

@@ -4,6 +4,10 @@
 
 [![Windows 检查](https://github.com/ZeyuYan66/codex-config-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/ZeyuYan66/codex-config-lens/actions/workflows/ci.yml)
 
+> **工科生与轻量剪辑技能包**
+>
+> 技能包已在独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 维护。[直接下载 v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip) · [查看 81 个技能](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/docs/SKILLS.md) · [English](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/README.en.md)
+
 Codex Config Lens 是一个在 Windows 本机运行的 Codex 配置检查工具。它并排显示用户和项目的设置，检查 TOML 语法、项目信任记录，以及简单 MCP 启动命令中的本地脚本是否存在。
 
 界面和导出支持中文与 English，也可以通过 CLI 或配套 Codex skill 使用。工具只读取配置，修改需要你自己完成。
@@ -120,6 +124,4 @@ npm test
 
 采用 MIT 许可证。第三方项目，与 OpenAI 无隶属关系，未获得其背书。报告问题时，请附上能复现问题的模拟配置。不要提交凭证或个人原始诊断输出。
 
-## 工科生与轻量剪辑技能包
-
-技能包提供课程设计、建模、实验报告和演示视频工作流，附离线安装器和中英文目录。[简体中文](eng-media-skillkit/README.md) · [English](eng-media-skillkit/README.en.md)
+原有技能包链接继续可用。本仓库保留 [v1.2.0 副本](eng-media-skillkit/README.md)和[历史下载](eng-media-skillkit/downloads)。

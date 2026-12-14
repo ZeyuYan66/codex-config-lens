@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -35,6 +36,22 @@ class DrawioSampleTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         findings = json.loads(result.stdout)["findings"]
         self.assertIn("E-DANGLING-END", {item["code"] for item in findings})
+
+    def test_redirected_diagnostics_keep_chinese_page_name(self):
+        document, page = self.calibration_workflow()
+        page.set("name", "传感器标定")
+        page.find(".//mxCell[@id='record-to-plot']").set("target", "丢失的图表")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "实验.drawio"
+            document.write(path, encoding="utf-8")
+            result = subprocess.run([sys.executable, str(VALIDATOR), str(path), "--strict"],
+                                    capture_output=True, env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(result.returncode, 1)
+        self.assertFalse(result.stderr, result.stderr)
+        message = result.stdout.decode("utf-8")
+        self.assertIn("传感器标定", message)
+        self.assertIn("丢失的图表", message)
+        self.assertIn("E-DANGLING-END", message)
 
     def calibration_workflow(self):
         document = ET.parse(SAMPLE)
@@ -76,6 +93,27 @@ class DrawioSampleTests(unittest.TestCase):
         finding, = self.check_document(document, 1)["findings"]
         self.assertEqual(finding["code"], "E-GRAPH-ROOT")
         self.assertEqual(finding["page_number"], 2)
+
+    def test_nonfinite_box_coordinates_are_rejected(self):
+        document, page = self.calibration_workflow()
+        box = page.find(".//mxCell[@id='plot']/mxGeometry")
+        for value in ("Infinity", "-inf", "1e400", "NaN"):
+            with self.subTest(value=value):
+                box.set("x", value)
+                report = self.check_document(document, 1)
+                self.assertEqual([f["code"] for f in report["findings"]], ["E-GEOMETRY"])
+
+    def test_connection_needs_a_stable_id(self):
+        document, page = self.calibration_workflow()
+        edge = page.find(".//mxCell[@id='record-to-plot']")
+        del edge.attrib["id"]
+        for value in (None, "  "):
+            with self.subTest(value=value):
+                if value is not None:
+                    edge.set("id", value)
+                finding, = self.check_document(document, 1)["findings"]
+                self.assertEqual(finding["code"], "E-MISSING-ID")
+                self.assertEqual(finding["page_number"], 2)
 
     def test_json_score_for_overlapping_calibration_boxes(self):
         document, page = self.calibration_workflow()

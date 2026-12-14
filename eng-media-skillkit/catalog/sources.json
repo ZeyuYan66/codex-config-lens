@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "snapshot_date": "2026-12-01",
+  "snapshot_date": "2026-12-14",
   "personal": [
     {
       "id": "3d-printing",
@@ -51,6 +51,18 @@
       }
     },
     {
+      "id": "apple-design",
+      "name": "apple-design",
+      "status": "pinned",
+      "source": {
+        "repository": "gotired/apple-design-skills",
+        "commit": "5156d3496c5b2feed19ba3e425ef25e08800daf6",
+        "path": ".",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
       "id": "baoyu-cover-image",
       "name": "baoyu-cover-image",
       "status": "pinned",
@@ -58,6 +70,18 @@
         "repository": "JimLiu/baoyu-skills",
         "commit": "5792c7dc8d09a28d6969e8970166c5eb090ce6ad",
         "path": "skills/baoyu-cover-image",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
+      "id": "baoyu-format-markdown",
+      "name": "baoyu-format-markdown",
+      "status": "pinned",
+      "source": {
+        "repository": "JimLiu/baoyu-skills",
+        "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+        "path": "skills/baoyu-format-markdown",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
@@ -114,8 +138,8 @@
       "status": "pinned",
       "source": {
         "repository": "matlab/simulink-agentic-toolkit",
-        "commit": "441926593b33547ecc43d09c21dbff73eefda7cb",
-        "path": "skills-catalog/model-based-design-core/building-simulink-models",
+        "commit": "1609648559838b997680a278e5a082042cde4d1d",
+        "path": "skills-catalog/model-based-design-core/simulink-build-model",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
@@ -126,7 +150,7 @@
       "status": "pinned",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/cad",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -257,7 +281,7 @@
       "status": "pinned",
       "source": {
         "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-        "commit": "9ff0c99108b36d3b886defd825d8ac1f47dba374",
+        "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
         "path": "skills/context-compression",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -269,7 +293,7 @@
       "status": "pinned",
       "source": {
         "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-        "commit": "9ff0c99108b36d3b886defd825d8ac1f47dba374",
+        "commit": "9f062cad10b9d2d46c0aa4206b025be6bb5a85b1",
         "path": "skills/context-optimization",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -281,8 +305,8 @@
       "status": "pinned",
       "source": {
         "repository": "Jeffallan/claude-skills",
-        "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
-        "path": "skills/cpp-pro",
+        "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+        "path": "plugin/skills/cpp-pro",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
@@ -299,7 +323,7 @@
       "status": "pinned",
       "source": {
         "repository": "cathrynlavery/diagram-design",
-        "commit": "0eeda75a708f419560d5e032693618bb9954f17b",
+        "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
         "path": "skills/diagram-design",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -335,7 +359,7 @@
       "status": "pinned",
       "source": {
         "repository": "easyeda/easyeda-eprj3-skill",
-        "commit": "8ff62c549c81e1d373f4cb274871ad1ff42b61e4",
+        "commit": "acb1ed3a8c25cd4365cff95198885e46902b054d",
         "path": ".",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -383,8 +407,8 @@
       "status": "pinned",
       "source": {
         "repository": "Jeffallan/claude-skills",
-        "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
-        "path": "skills/embedded-systems",
+        "commit": "111c923e6f2dd4ce293265af55662f1c36deb823",
+        "path": "plugin/skills/embedded-systems",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
@@ -395,7 +419,7 @@
       "status": "pinned",
       "source": {
         "repository": "emilkowalski/skills",
-        "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+        "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
         "path": "skills/emil-design-eng",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -419,6 +443,18 @@
         "handoff"
       ],
       "note": "本机整合入口；模块版本见对应个人条目。"
+    },
+    {
+      "id": "experimental-design",
+      "name": "experimental-design",
+      "status": "pinned",
+      "source": {
+        "repository": "K-Dense-AI/scientific-agent-skills",
+        "commit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+        "path": "skills/experimental-design",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
     },
     {
       "id": "find-skills",
@@ -481,7 +517,7 @@
       "status": "pinned",
       "source": {
         "repository": "Graphify-Labs/graphify",
-        "commit": "d249de367088771edfe9acbc9613583899cafc89",
+        "commit": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
         "path": "graphify",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -589,7 +625,7 @@
       "status": "pinned",
       "source": {
         "repository": "pbakaus/impeccable",
-        "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+        "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
         "path": ".agents/skills/impeccable",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -716,6 +752,18 @@
       "note": "本机整合入口；具体上游与固定版本见领域模块表。"
     },
     {
+      "id": "pandas-pro",
+      "name": "pandas-pro",
+      "status": "pinned",
+      "source": {
+        "repository": "Jeffallan/claude-skills",
+        "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+        "path": "plugin/skills/pandas-pro",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
       "id": "pixelfx",
       "name": "pixelfx",
       "status": "pinned",
@@ -745,7 +793,7 @@
       "status": "pinned",
       "source": {
         "repository": "OthmanAdi/planning-with-files",
-        "commit": "51bf62def62d1cb317d37936929b4ef97cf862c3",
+        "commit": "0873f1d4c7d64894ecf8cccf1e62b37af69a689d",
         "path": "skills/planning-with-files",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -764,13 +812,31 @@
       }
     },
     {
+      "id": "prc-legal-review",
+      "name": "prc-legal-review",
+      "status": "catalog_only",
+      "note": "用途见技能目录；此处只保留入口名称。"
+    },
+    {
+      "id": "pstack",
+      "name": "pstack",
+      "status": "pinned",
+      "source": {
+        "repository": "cursor/plugins",
+        "commit": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+        "path": "pstack",
+        "kind": "entry",
+        "evidence": "参考库安装收据"
+      }
+    },
+    {
       "id": "python-pro",
       "name": "python-pro",
       "status": "pinned",
       "source": {
         "repository": "Jeffallan/claude-skills",
-        "commit": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
-        "path": "skills/python-pro",
+        "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+        "path": "plugin/skills/python-pro",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
@@ -863,8 +929,20 @@
       "status": "pinned",
       "source": {
         "repository": "matlab/simulink-agentic-toolkit",
-        "commit": "f7330c565877a2bce42eb029baa988398e0dc415",
-        "path": "skills-catalog/model-based-design-core/simulating-simulink-models",
+        "commit": "1609648559838b997680a278e5a082042cde4d1d",
+        "path": "skills-catalog/model-based-design-core/simulink-simulate-model",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
+      "id": "simulink-arrange-model-layout",
+      "name": "simulink-arrange-model-layout",
+      "status": "pinned",
+      "source": {
+        "repository": "matlab/simulink-agentic-toolkit",
+        "commit": "1609648559838b997680a278e5a082042cde4d1d",
+        "path": "skills-catalog/model-based-design-core/simulink-arrange-model-layout",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
@@ -888,6 +966,30 @@
       }
     },
     {
+      "id": "software-engineering-guides",
+      "name": "software-engineering-guides",
+      "status": "pinned",
+      "source": {
+        "repository": "Jeffallan/claude-skills",
+        "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+        "path": "plugin/skills/fastapi-expert",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
+      "id": "spec-miner",
+      "name": "spec-miner",
+      "status": "pinned",
+      "source": {
+        "repository": "Jeffallan/claude-skills",
+        "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+        "path": "plugin/skills/spec-miner",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
       "id": "sprite-gen",
       "name": "sprite-gen",
       "status": "pinned",
@@ -897,6 +999,42 @@
         "path": ".",
         "kind": "collection",
         "evidence": "专用入口安装收据"
+      }
+    },
+    {
+      "id": "sql-pro",
+      "name": "sql-pro",
+      "status": "pinned",
+      "source": {
+        "repository": "Jeffallan/claude-skills",
+        "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+        "path": "plugin/skills/sql-pro",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
+      "id": "statistical-analysis",
+      "name": "statistical-analysis",
+      "status": "pinned",
+      "source": {
+        "repository": "K-Dense-AI/scientific-agent-skills",
+        "commit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+        "path": "skills/statistical-analysis",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
+      "id": "statistical-power",
+      "name": "statistical-power",
+      "status": "pinned",
+      "source": {
+        "repository": "K-Dense-AI/scientific-agent-skills",
+        "commit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+        "path": "skills/statistical-power",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
       }
     },
     {
@@ -959,9 +1097,9 @@
       "status": "pinned",
       "source": {
         "repository": "tradermonty/claude-trading-skills",
-        "commit": "34b848b41f5741435bb4791692a6c0c7a66c0597",
+        "commit": "9d83e780186940c9e2fff093c8eb5aa9a76ad2c2",
         "path": "skills",
-        "kind": "collection",
+        "kind": "entry",
         "evidence": "入口的上游版本收据"
       }
     },
@@ -1002,6 +1140,18 @@
       }
     },
     {
+      "id": "uncertainty-and-units",
+      "name": "uncertainty-and-units",
+      "status": "pinned",
+      "source": {
+        "repository": "K-Dense-AI/scientific-agent-skills",
+        "commit": "06ce43d059369d7e1d7c3dad9f9df57c120f9368",
+        "path": "skills/uncertainty-and-units",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
+    },
+    {
       "id": "understand-anything",
       "name": "understand-anything",
       "status": "pinned",
@@ -1031,7 +1181,7 @@
       "status": "pinned",
       "source": {
         "repository": "vercel-labs/agent-skills",
-        "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+        "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
         "path": "skills/composition-patterns",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -1043,7 +1193,7 @@
       "status": "pinned",
       "source": {
         "repository": "vercel-labs/agent-skills",
-        "commit": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+        "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
         "path": "skills/react-best-practices",
         "kind": "entry",
         "evidence": "入口的上游版本收据"
@@ -1060,6 +1210,18 @@
       "name": "video-production-workbench",
       "status": "local_collection",
       "note": "本机整合入口；具体上游与固定版本见领域模块表。"
+    },
+    {
+      "id": "web-performance",
+      "name": "web-performance",
+      "status": "pinned",
+      "source": {
+        "repository": "addyosmani/web-quality-skills",
+        "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "path": "skills/performance",
+        "kind": "entry",
+        "evidence": "入口的上游版本收据"
+      }
     },
     {
       "id": "webapp-testing",
@@ -1092,72 +1254,72 @@
       "name": "robot-simulation",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/robot-simulation/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "102b67ec59fae15385e7fadb6d5be7dcdcd54545690c0b991f02e92fb4ebba69"
+      "upstream_receipt_sha256": "5d5e5824bf0cdade8f3398c00c114712fc8e0d9bf5ff1ff9c7115fc57fb84605"
     },
     {
       "workbench": "engineering-domain-workbench",
       "name": "engineering-drawing",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/engineering-drawing/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "bd721d38b490ecc7b0b2c7acfbc996ad997dc121d938edc206e60c9c6751e04f"
+      "upstream_receipt_sha256": "85d9b2e8b85474065d3af9efcff1e7c080a7112f0df66ef16908892542b08c1b"
     },
     {
       "workbench": "engineering-domain-workbench",
       "name": "fea",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/fea/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "0cb68bf1fc23631046b31d3789f061b1f1bb8c1144119058ad63758d2f9882df"
+      "upstream_receipt_sha256": "e45da3cc6bbc5349df7e36e085ad347a3a7554e542e99a224c93d94ba074323c"
     },
     {
       "workbench": "engineering-domain-workbench",
       "name": "pcb",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/pcb/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "36dc0bccf83fca0c4bfb25322fa5fdbead6cabc68ccb293d9bc157de6102ab26"
+      "upstream_receipt_sha256": "f3db710ef0247b566796feb97766a09966f9eba63ccda10432741e0bbc84aff7"
     },
     {
       "workbench": "engineering-domain-workbench",
       "name": "render",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/render/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "8147f5ef88e2f21481cde1c113bb8882a2d6377035d5226b885046e43a5dc3e6"
+      "upstream_receipt_sha256": "1d3a4114783195506a629055bd56cebc582033a2d0ce840e7aa21855f2598843"
     },
     {
       "workbench": "engineering-domain-workbench",
       "name": "print3d",
       "source": {
         "repository": "earthtojake/text-to-cad",
-        "commit": "1e3bd9fc8b20724e40468c0da24d4a8ba14af366",
+        "commit": "5b6f37afd5619b95b931b6967fa02f90900dc17b",
         "path": "skills/print3d/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "d63deffd8ec546e7dcc59640220acd188f961bc823058db69f8ff1666e589635"
+      "upstream_receipt_sha256": "74fd7a8942a69abf012fc0c38ac51f3d082403a0e9ea0db943c31cc9a035e3d7"
     },
     {
       "workbench": "engineering-domain-workbench",
@@ -1224,7 +1386,7 @@
       "name": "drawio-skill",
       "source": {
         "repository": "Agents365-ai/drawio-skill",
-        "commit": "8cc0921caf00a9412b33cce6840c19dafae059bd",
+        "commit": "454053ef6a72222c4b8de77047d214bea9df5620",
         "path": "skills/drawio-skill/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1236,12 +1398,12 @@
       "name": "visual-explainer",
       "source": {
         "repository": "nicobailon/visual-explainer",
-        "commit": "9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad",
+        "commit": "916b21212eac7ed002d00ef5dd12695099775521",
         "path": "plugins/visual-explainer/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "44b9097facd21a313ef1f6f0e3b3fa788613cbdce51e06e65633da767693a438"
+      "upstream_receipt_sha256": "d579ef812e6306c43cc3a660aa2426936588fac2765a4ef652323b2e98e4ad28"
     },
     {
       "workbench": "engineering-domain-workbench",
@@ -1500,7 +1662,7 @@
       "name": "academic-paper-reviewer",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
+        "commit": "97ae9e7961b6efd1faf6b3b9161c8460fa3dccd0",
         "path": "academic-paper-reviewer/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1512,7 +1674,7 @@
       "name": "academic-paper",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
+        "commit": "97ae9e7961b6efd1faf6b3b9161c8460fa3dccd0",
         "path": "academic-paper/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1524,7 +1686,7 @@
       "name": "academic-pipeline",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
+        "commit": "97ae9e7961b6efd1faf6b3b9161c8460fa3dccd0",
         "path": "academic-pipeline/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1536,7 +1698,7 @@
       "name": "deep-research",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
+        "commit": "97ae9e7961b6efd1faf6b3b9161c8460fa3dccd0",
         "path": "deep-research/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1548,7 +1710,7 @@
       "name": "sr-screener",
       "source": {
         "repository": "Imbad0202/academic-research-skills",
-        "commit": "e1d4c5b9a1c6f793180cd5418bbe9632b9150f15",
+        "commit": "97ae9e7961b6efd1faf6b3b9161c8460fa3dccd0",
         "path": "sr-screener/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1560,24 +1722,24 @@
       "name": "academic-research-suite",
       "source": {
         "repository": "Imbad0202/academic-research-skills-codex",
-        "commit": "82725acb393c4410ac6f47634a7f51b40a162fa4",
+        "commit": "d300ddcccb3d0de6ea76c27b41b1c3da775e3d4b",
         "path": "skills/academic-research-suite/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "44fe00bcd78d82e68fb048cf48ca5d9a1cf4450bb303c65c96d0680ab913a8a9"
+      "upstream_receipt_sha256": "b711290ba4a05a53564c86a206594745563fd496f807bcdaba5a7b9f485efe81"
     },
     {
       "workbench": "study-research-workbench",
       "name": "book-to-skill",
       "source": {
         "repository": "virgiliojr94/book-to-skill",
-        "commit": "57f3db51ff338edfd940a255b885c60ac90e40fa",
+        "commit": "b4af10bce50fdbcc996e02a7e86c6b3c39e0a6d2",
         "path": "SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "a9abc901cbe5b557bb5dc54ec442a85664a532a7c072d76259dbef92b45435e2"
+      "upstream_receipt_sha256": "ba61865129ceeecd870e5993ba89d4522a92d82549f8ef4927beccfad630f970"
     },
     {
       "workbench": "study-research-workbench",
@@ -1685,14 +1847,14 @@
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "e15e7a0a48ada895120e046fd36b5961f304a24356e3ad2988c87740e3ae7bf9"
+      "upstream_receipt_sha256": "bc786805d9f4cad366dfdae3696d0be4dd9dfb2e4fdfff1bbf4cb5634c4794f0"
     },
     {
       "workbench": "study-research-workbench",
       "name": "lesson-plan",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/lesson-plan/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1704,7 +1866,7 @@
       "name": "study-plan",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/study-plan/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1716,7 +1878,7 @@
       "name": "course-slides",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/course-slides/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1764,19 +1926,19 @@
       "name": "genoffice",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/genoffice/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "b73459f45d938d78a26d2d2c604830f989bdc3159e6bde8237670bf941460f1b"
+      "upstream_receipt_sha256": "772ce306a336330c1fcae260037623b17a165b8f5983305174253932f019e6be"
     },
     {
       "workbench": "office-workflow-workbench",
       "name": "business-report",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/business-report/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1788,7 +1950,7 @@
       "name": "expense-report",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/expense-report/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1800,7 +1962,7 @@
       "name": "meeting-minutes",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/meeting-minutes/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1812,7 +1974,7 @@
       "name": "slide-planner",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/slide-planner/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1824,7 +1986,7 @@
       "name": "weekly-report",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/weekly-report/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1836,7 +1998,7 @@
       "name": "budget-planner",
       "source": {
         "repository": "genspark-ai/genoffice",
-        "commit": "b90e7989d170b47b4cedbd02591c4b98595067a6",
+        "commit": "91a9ae18403d4763a5da0053018743962d55ba61",
         "path": "skills/recommended/budget-planner/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
@@ -1944,12 +2106,12 @@
       "name": "kami",
       "source": {
         "repository": "tw93/Kami",
-        "commit": "381db257079980c138700d89b7565afaa792fa6b",
+        "commit": "74aed12e28b2ab9cf8e5ceb74338979432a6be2d",
         "path": "skills/kami/SKILL.md",
         "kind": "file",
         "evidence": "领域模块收据及本地入口 SHA-256"
       },
-      "upstream_receipt_sha256": "795d78b8953621d64490db4e75782054c9c4bcfb3d8ac57f4504dcaa4ea071d5"
+      "upstream_receipt_sha256": "856fc63fc02e6d6858bfb043ab021b5789e5a5c0a99e404a2fe260e2bc1276d6"
     },
     {
       "workbench": "office-workflow-workbench",
@@ -2160,6 +2322,7 @@
     "matlab-analyze-spectrum": "MATLAB R2024b 或更新，Signal Processing Toolbox。",
     "matlab-identify-linear-system": "MATLAB R2021a 或更新，System Identification Toolbox。",
     "building-simulink-models": "MATLAB R2023a 或更新，Simulink；特定模型还需 Stateflow、System Composer 或 Simscape。",
-    "simulating-simulink-models": "MATLAB R2023a 或更新，Simulink。"
+    "simulating-simulink-models": "MATLAB R2023a 或更新，Simulink。",
+    "simulink-arrange-model-layout": "MATLAB R2023a 或更新、Simulink 和相应工具包的 model_edit 布局工具。"
   }
 }

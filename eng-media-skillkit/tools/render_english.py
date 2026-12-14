@@ -43,6 +43,7 @@ MATHWORKS = {
     "matlab-identify-linear-system": "MATLAB R2021a or newer and System Identification Toolbox.",
     "building-simulink-models": "MATLAB R2023a or newer and Simulink. Some models also use Stateflow, System Composer, or Simscape.",
     "simulating-simulink-models": "MATLAB R2023a or newer and Simulink.",
+    "simulink-arrange-model-layout": "MATLAB R2023a or newer, Simulink and the toolkit's model_edit layout tool.",
 }
 
 
@@ -98,7 +99,7 @@ def render_catalog(data, tr):
     lines = heading("Skill catalog", "CATALOG.md")
     lines.extend([
         f"Snapshot from {data['snapshot_date']}. Browse personal skills by task and extensions by plugin. "
-        "See the [installation guide](../README.en.md) for the contents of the downloadable pack.",
+        "See the [installable skill index](SKILLS.md) for the contents of the downloadable pack.",
         "",
     ])
     table(lines, ["Source", "Count", "Scope"], [

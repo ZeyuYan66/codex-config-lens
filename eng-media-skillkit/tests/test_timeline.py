@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -32,16 +33,27 @@ class TimelineTests(unittest.TestCase):
             self.assertIn("读数稳定", output.read_text(encoding="utf-8"))
 
     def test_documented_examples_keep_the_silent_shot(self):
-        for guide in (SKILL / "SKILL.md", SKILL / "references" / "guide.en.md"):
-            with self.subTest(guide=guide.name), tempfile.TemporaryDirectory() as folder:
+        for guide in ("SKILL.md", "references/guide.en.md"):
+            with self.subTest(guide=guide), tempfile.TemporaryDirectory() as folder:
+                project = Path(folder) / "实验 demo"
+                project.mkdir()
+                dest = Path(folder) / "skills"
+                installed = dest / SKILL.name
+                installer = [sys.executable, str(SKILL.parents[1] / "install.py"),
+                             "--dest", str(dest), "--skill", SKILL.name]
+                subprocess.run([*installer, "install"], check=True, capture_output=True)
                 command = re.search(
-                    r"`python scripts/timeline\.py (\S+) --srt demo\.srt`",
-                    guide.read_text(encoding="utf-8"),
+                    r"`python (scripts/timeline\.py [^`]+)`",
+                    (installed / guide).read_text(encoding="utf-8"),
                 )
                 self.assertIsNotNone(command)
-                output = Path(folder) / "demo.srt"
-                run = run_timeline(command.group(1), output)
+                args = [arg.replace("<project-dir>", str(project))
+                        for arg in shlex.split(command.group(1))]
+                output = project / "demo.srt"
+                run = subprocess.run([sys.executable, *args], cwd=installed, capture_output=True)
                 self.assertEqual(run.returncode, 0, run.stderr)
+                status = subprocess.run([*installer, "status"], capture_output=True, check=True)
+                self.assertIn(b"lab-demo-edit: current", status.stdout)
                 self.assertEqual(len(run.stdout.splitlines()), 3)
                 cues = output.read_text(encoding="utf-8").strip().split("\n\n")
                 self.assertEqual([cue.splitlines()[:2] for cue in cues], [

@@ -4,3 +4,4 @@
 4c79df66435f2361ef11f29af4d8def42dcda1f302b1438b3e311f13e2eca35d  eng-media-skillkit-v1.1.1.zip
 8d7b70d421547b6cec4a6ba96ebdaa0ecbc15048feaa1a8bf4578ec94b174173  eng-media-skillkit-v1.1.2.zip
 ae8eb9caa83c7ccde4492e60a997e8d25996f9e4235360dc83eaea181a17d543  eng-media-skillkit-v1.1.3.zip
+dd407ea41b6d75a477fcb162c3e3133a500c9fbec189d4fc5e479d1f95634c1d  eng-media-skillkit-v1.2.0.zip

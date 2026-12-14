@@ -34,9 +34,19 @@ class InstallerTests(unittest.TestCase):
 
     def cli(self, *args, code=0):
         result = subprocess.run([sys.executable, str(self.script), "--dest", str(self.dest), *args],
-                                capture_output=True, text=True)
+                                capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         return result.stdout + result.stderr
+
+    def test_redirected_output_preserves_unicode_destination(self):
+        dest = self.root / "实验 🎬" / "skills"
+        command = [sys.executable, str(self.script), "install", "--dest", str(dest),
+                   "--skill", "render-demo"]
+        run = subprocess.run(command, capture_output=True,
+                             env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn(str(dest), run.stdout.decode("utf-8"))
+        self.assertTrue((dest / "render-demo" / "SKILL.md").is_file())
 
     def test_install_status_update_and_uninstall(self):
         self.assertEqual(self.cli("list").splitlines(), ["render-demo", "robot-demo"])
@@ -76,7 +86,10 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual((occupied / "SKILL.md").read_bytes(), b"my existing skill\n")
 
     def test_update_preserves_selected_subset_and_skips_empty_destination(self):
-        self.cli("update")
+        report = self.cli("update")
+        self.assertIn("No installed skills from this bundle", report)
+        self.assertIn("--dest", report)
+        self.assertIn("install", report)
         self.assertFalse(self.dest.exists())
         self.assertIn("not installed", self.cli("update", "--skill", "robot-demo", code=1))
         self.assertFalse(self.dest.exists())
@@ -125,6 +138,30 @@ class InstallerTests(unittest.TestCase):
         self.dest.write_bytes(b"existing file")
         self.assertEqual(self.cli("list").splitlines(), ["render-demo", "robot-demo"])
         self.assertEqual(self.dest.read_bytes(), b"existing file")
+
+    def test_unknown_install_does_not_create_destination(self):
+        self.assertIn("unknown skill", self.cli("install", "--skill", "absent", code=2))
+        self.assertFalse(self.dest.exists())
+
+    def test_source_bytecode_does_not_trigger_an_update_or_get_installed(self):
+        self.cli("--skill", "robot-demo")
+        refs = self.skills / "robot-demo" / "references"
+        (refs / "__pycache__").mkdir()
+        (refs / "__pycache__" / "helper.cpython-310.pyc").write_bytes(b"generated")
+        (refs / "other.pyc").write_bytes(b"generated")
+        (refs / ".DS_Store").write_bytes(b"generated")
+        (refs / "node_modules").mkdir()
+        self.assertIn("robot-demo: current", self.cli("status"))
+        (refs / "notes.txt").write_bytes(b"revised")
+        self.assertIn("robot-demo: updated", self.cli("update"))
+        target = self.dest / "robot-demo" / "references"
+        self.assertEqual([p.name for p in target.iterdir()], ["notes.txt"])
+        # Preserve any extra files in the user's installation, even under a cache path.
+        extra = target / "__pycache__" / "notes.txt"
+        extra.parent.mkdir()
+        extra.write_bytes(b"mine")
+        self.assertIn("modified", self.cli("uninstall", code=1))
+        self.assertEqual(extra.read_bytes(), b"mine")
 
     def test_nested_installer_cannot_remove_its_own_source(self):
         embedded = self.skills / "robot-demo" / "embedded-package"
@@ -286,12 +323,39 @@ class InstallerTests(unittest.TestCase):
 
 
 class ShippedBundleTests(unittest.TestCase):
+    def test_search_matches_bilingual_descriptions_and_keeps_list_read_only(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp) / "技能"
+            def search(*args, code=0):
+                command = [sys.executable, str(ROOT / "install.py"), "--dest", str(dest), *args]
+                result = subprocess.run(command, capture_output=True, encoding="utf-8",
+                                        env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+                self.assertEqual(result.returncode, code, result.stderr)
+                self.assertFalse(dest.exists())
+                return result.stdout
+
+            captions = search("list", "--search", "字幕")
+            self.assertIn("lab-demo-edit", captions)
+            self.assertIn("capcut-edit", captions)
+            self.assertNotIn("cadquery-llm", captions)
+            self.assertIn("academic-plotting", search("list", "--search", "CHART"))
+            self.assertIn("cadquery-llm", search("list", "--search", "参数化"))
+            models = search("list", "--search", "CAD")
+            self.assertIn("cadquery-llm", models)
+            self.assertNotIn("academic-plotting", models)
+            self.assertIn("engineering-media-studio", search("list", "--search", "课程设计"))
+            self.assertNotIn("capcut-edit", search("list", "--search", "字幕", "--skill", "lab-demo-edit"))
+            self.assertIn("No matches", search("list", "--search", "nosuchskill"))
+            search("list", "--search", "  ", code=2)
+            search("--search", "cad", code=2)
+            search("uninstall", "--search", "cad", code=2)
+
     def test_all_shipped_skills_roundtrip_offline(self):
         with tempfile.TemporaryDirectory() as temp:
             dest = Path(temp) / "skills"
             for args in (["list"], ["install"], ["update"], ["status"], ["uninstall"]):
                 command = [sys.executable, str(ROOT / "install.py"), *args, "--dest", str(dest)]
-                result = subprocess.run(command, capture_output=True, text=True)
+                result = subprocess.run(command, capture_output=True, encoding="utf-8")
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 if args == ["status"]:
                     for name in installer.bundle_names():

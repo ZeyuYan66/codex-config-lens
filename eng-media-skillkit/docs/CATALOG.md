@@ -2,15 +2,15 @@
 
 简体中文 · [English](CATALOG.en.md)
 
-本目录整理自 2026-12-01 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。安装包实际提供的内容、命令和外部软件要求见[安装说明](../README.md)。
+本目录整理自 2026-12-14 的一次 Codex 安装盘点。按任务查个人技能，按插件查扩展能力。下载包提供的技能见[双语清单](SKILLS.md)，使用方法见[安装说明](../README.md)。
 
 | 来源 | 盘点结果 | 如何理解 |
 | --- | --- | --- |
-| 个人技能目录 | 98 个顶层条目 | 74 个未关闭独立入口，24 个由 7 个工作台调用。发布时会话列出了其中 72 个入口。 |
-| 系统技能 | 6 个磁盘条目 | 当次会话列出 4 个，随 Codex 提供。 |
-| 会话中的插件技能 | 101 个 | 来自 21 个插件；启用状态、版本及账号条件由宿主管理。 |
+| 个人技能目录 | 112 个顶层条目 | 88 个未关闭独立入口，24 个由 7 个工作台调用。发布时会话列出了其中 86 个入口。 |
+| 系统技能 | 7 个磁盘条目 | 当次会话列出 4 个，随 Codex 提供。 |
+| 会话中的插件技能 | 107 个 | 来自 21 个插件；启用状态、版本及账号条件由宿主管理。 |
 | 其他插件缓存 | 53 条 | 当前会话未列出该来源与版本，其中可含同名技能。 |
-| 本地参考库 | 21 个集合 | 共 2,058 份 SKILL.md 文件，含源码副本和历史快照。 |
+| 本地参考库 | 22 个集合 | 共 2,827 份 SKILL.md 文件，含源码副本和历史快照。 |
 
 个人目录按每个顶层入口计一次，目录链接与它的目标只计一个入口。插件按来源、包、版本和技能目录计数。参考库统计排除了 Git 对象和目录链接，保留实际存在的副本。上述行各有用途，直接相加会重复计算。
 
@@ -37,13 +37,16 @@
 | `robot-perception` | 规划相机、深度传感器、激光雷达和 IMU 的机器人感知处理。 | 会话入口 |
 | `ros2` | 组织 ROS 2 节点、通信接口及运行配置。 | 会话入口 |
 | `simulating-simulink-models` | 使用 SimulationInput 为 Simulink 设置仿真条件并运行批次。 | 会话入口 |
+| `simulink-arrange-model-layout` | 整理 Simulink 子系统布局、重叠模块与连线。 | 会话入口 |
 | `tf2-transforms` | 检查 ROS 2 机器人坐标系关系与 TF2 变换。 | 会话入口 |
+| `uncertainty-and-units` | 换算工程单位，检查量纲，传播测量不确定度并整理误差预算。 | 会话入口 |
 
 ### 视频、图像与设计
 
 | 技能名 | 适用任务 | 调用方式 |
 | --- | --- | --- |
 | `anatomy` | 用交互式等距图展示装置结构和工作原理。 | 会话入口 |
+| `apple-design` | 参照苹果平台的界面规范审阅导航、控件和交互。 | 会话入口 |
 | `baoyu-cover-image` | 为文章封面选择版式、配色和绘制风格。 | 会话入口 |
 | `baoyu-infographic` | 把数据或文章组织成信息图，结合内容挑选结构与视觉风格。 | 会话入口 |
 | `canvas-design` | 制作可以导出 PNG 或 PDF 的海报与平面作品。 | 会话入口 |
@@ -87,9 +90,13 @@
 | `karpathy-guidelines` | 在代码变更中核对假设、范围和验证方法。 | 会话入口 |
 | `mattpocock-skills` | 汇集 Matt Pocock 的规格编写、调试、测试和审查流程。 | 经 `engineering-workflow` 调用 |
 | `ponytail` | 以尽量小且可验证的改动解决开发任务。 | 会话入口 |
+| `pstack` | 复述需求，梳理术语和验收步骤，精简协作说明。 | 会话入口 |
 | `python-pro` | 编写带类型标注、异步处理与错误管理的 Python 应用。 | 会话入口 |
 | `security-audit` | 审查代码和 API 的安全防护与修复建议。 | 会话入口 |
 | `setup-matt-pocock-skills` | 为该工程工作流配置仓库议题、标签和文档结构。 | 经 `engineering-workflow` 调用 |
+| `software-engineering-guides` | 查阅 FastAPI、Rust、需求、接口联调、架构选择和部署指南。 | 会话入口 |
+| `spec-miner` | 从现有代码和测试提取功能、业务规则和边界条件，附文件与行号。 | 会话入口 |
+| `sql-pro` | 编写报表查询，核对表连接、窗口函数、索引和执行计划。 | 会话入口 |
 | `tdd` | 从失败测试开始实现功能，再进行重构。 | 经 `engineering-workflow` 调用 |
 | `thinkrail-workbench` | 根据 Thinkrail 工作流组织新项目和规格文档。 | 会话入口 |
 | `triage` | 对仓库议题和外部贡献分类，整理后续处理所需信息。 | 经 `engineering-workflow` 调用 |
@@ -97,6 +104,7 @@
 | `understand-anything` | 用代码关系图探索架构、跟踪改动和了解现有项目。 | 经 `codebase-workbench` 调用 |
 | `vercel-composition-patterns` | 用组合方式组织可复用的 React 组件。 | 经 `frontend-workbench` 调用 |
 | `vercel-react-best-practices` | 根据 React 与 Next.js 项目特点检查性能。 | 经 `frontend-workbench` 调用 |
+| `web-performance` | 测量网页加载、交互响应和布局稳定性，定位性能瓶颈。 | 会话入口 |
 | `webapp-testing` | 使用 Playwright 检查本地网页行为并保存页面反馈。 | 经 `browser-workbench` 调用 |
 
 ### 学习、研究与办公
@@ -104,12 +112,14 @@
 | 技能名 | 适用任务 | 调用方式 |
 | --- | --- | --- |
 | `agent-reach` | 跨社交、视频和开发者平台查找公开资料。 | 经 `research-workbench` 调用 |
+| `baoyu-format-markdown` | 检查中英文混排空格与部分加粗标点，另存 Markdown 副本。 | 会话入口 |
 | `baoyu-markdown-to-html` | 将 Markdown 渲染为适合公众号等渠道的 HTML。 | 会话入口 |
 | `career-ops` | 提取岗位要求、调整简历并安排求职准备。 | 会话入口 |
 | `caveman` | 按要求使用极简的技术答复格式。 | 会话入口 |
 | `claude-seo` | 检查网站结构、索引、内容和搜索可见性。 | 会话入口 |
 | `context-compression` | 提炼长对话中的约束、进度和待办以便交接。 | 会话入口 |
 | `context-optimization` | 控制读取范围和上下文预算，减少重复材料。 | 会话入口 |
+| `experimental-design` | 安排多因素实验、独立重复、随机顺序和分组，生成试验表。 | 会话入口 |
 | `find-skills` | 根据任务需求查找可用的技能。 | 会话入口 |
 | `github-top-skills` | 按名称或类别查找已收录的 GitHub 工作流。 | 会话入口 |
 | `grill-me` | 通过连续提问检验计划中的假设。 | 经 `planning-coach` 调用 |
@@ -122,14 +132,18 @@
 | `last30days` | 汇总最近一个月各平台的公开讨论和趋势。 | 经 `research-workbench` 调用 |
 | `literature-review` | 为研究问题搜集、筛选并综合学术文献。 | 会话入口 |
 | `office-workflow-workbench` | 为纪要、表格、演示和协作文档选择制作流程。 | 会话入口 |
+| `pandas-pro` | 清洗传感器日志，合并 CSV 和 Excel 表，核对键值、缺失与时间序列。 | 会话入口 |
 | `planning-coach` | 通过方案问答或计划文件梳理复杂任务。 | 会话入口 |
 | `planning-with-files` | 用持久化的计划、发现和进度文件跟踪多步工作。 | 经 `planning-coach` 调用 |
+| `prc-legal-review` | 整理中国大陆合同和法律问题的检索与审阅要点。 | 会话入口 |
 | `quotation-generator` | 整理报价明细并生成可交付的 PDF 报价单。 | 会话入口 |
 | `research-workbench` | 为近期趋势或跨平台资料检索选择工作流。 | 会话入口 |
 | `scientific-brainstorming` | 基于现有证据提出和比较研究假设。 | 会话入口 |
 | `scientific-critical-thinking` | 检查实验设计、偏差、统计解释和证据强度。 | 会话入口 |
 | `skill-manager` | 盘点个人技能，核对合并关系和原始入口。 | 会话入口 |
 | `socratic-tutor` | 通过诊断提问、练习和反馈带领学习。 | 会话入口 |
+| `statistical-analysis` | 检查实验数据的缺失值、分组和检验前提，解释效应量与置信区间。 | 会话入口 |
+| `statistical-power` | 按预期效应估算样本量、统计功效或最小可检测差异。 | 会话入口 |
 | `study-research-workbench` | 安排课程学习、整理笔记，处理论文阅读与写作。 | 会话入口 |
 | `trading-research-workbench` | 组织历史数据回测、策略假设和研究复盘。 | 会话入口 |
 | `vibe-research` | 在实现前调查产品想法及技术可行性。 | 会话入口 |
@@ -142,6 +156,7 @@
 | --- | --- | --- |
 | `create-statusline` | 定制 Codex CLI 底部状态栏显示的信息。 | 仅磁盘 |
 | `imagegen` | 生成或编辑位图、封面与视觉素材。 | 会话入口 |
+| `match-settings-to-the-task` | 按用户明确要求调整与当前任务有关的 Codex 设置。 | 仅磁盘 |
 | `openai-docs` | 查找 OpenAI 官方产品或 API 文档。 | 会话入口 |
 | `review-agent` | 对给定代码变更进行只读审查并列出可执行意见。 | 仅磁盘 |
 | `skill-creator` | 创建或更新可被发现和复用的技能。 | 会话入口 |
@@ -165,18 +180,21 @@
 </details>
 
 <details>
-<summary>canva · 17.0.3（1 项）</summary>
+<summary>canva · 17.0.5（4 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
 | 技能名 | 适用任务 |
 | --- | --- |
+| `canva-apply-brand` | 按品牌规范调整 Canva 设计。 |
 | `canva-instagram-post` | 生成可编辑的社交媒体图文版式。 |
+| `canva-social-media-campaign` | 规划社交平台系列图文与发布素材。 |
+| `canva-thumbnail-maker` | 为视频和文章制作缩略图。 |
 
 </details>
 
 <details>
-<summary>codex-security · 0.1.33（20 项）</summary>
+<summary>codex-security · 0.1.34（20 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -206,7 +224,7 @@
 </details>
 
 <details>
-<summary>computer-use · 26.1120.50957（1 项）</summary>
+<summary>computer-use · 26.1209.41427（1 项）</summary>
 
 插件来源 `openai-bundled`。
 
@@ -217,7 +235,7 @@
 </details>
 
 <details>
-<summary>documents · 26.1130.11929（1 项）</summary>
+<summary>documents · 26.1213.12000（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -228,13 +246,14 @@
 </details>
 
 <details>
-<summary>figma · 22.0.0（18 项）</summary>
+<summary>figma · 26.0.0（19 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
 | 技能名 | 适用任务 |
 | --- | --- |
 | `figma-3d-transforms` | 在 Figma 中调整图层的三维变换效果。 |
+| `figma-add-prototyping` | 为 Figma 设计添加交互原型和跳转。 |
 | `figma-code-connect` | 对齐设计组件与代码组件的映射。 |
 | `figma-code-workflows` | 将本地页面或代码产物导入设计文件。 |
 | `figma-create-new-file` | 新建设计文件并整理起始结构。 |
@@ -256,7 +275,7 @@
 </details>
 
 <details>
-<summary>google-drive · 0.1.28（5 项）</summary>
+<summary>google-drive · 0.1.32（5 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -299,7 +318,7 @@
 </details>
 
 <details>
-<summary>pages · 0.1.26（4 项）</summary>
+<summary>pages · 0.1.47（5 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -308,12 +327,13 @@
 | `maintain-space` | 根据新资料更新已有 Pages 空间。 |
 | `manage-schedules` | 管理页面相关的计划任务。 |
 | `organize-space` | 整理空间的页面结构和导航。 |
+| `page-comments` | 查看和处理 Pages 页面评论。 |
 | `write-page` | 撰写和更新 Pages 内容。 |
 
 </details>
 
 <details>
-<summary>pdf · 26.1130.11929（1 项）</summary>
+<summary>pdf · 26.1213.12000（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -335,7 +355,7 @@
 </details>
 
 <details>
-<summary>presentations · 26.1130.11929（1 项）</summary>
+<summary>presentations · 26.1213.12000（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -346,7 +366,7 @@
 </details>
 
 <details>
-<summary>remotion · 4.0.534（12 项）</summary>
+<summary>remotion · 4.0.544（13 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -357,6 +377,7 @@
 | `remotion-create` | 创建基于 React 的 Remotion 视频。 |
 | `remotion-docs` | 查询 Remotion 的开发文档。 |
 | `remotion-interactivity` | 为视频相关页面安排交互。 |
+| `remotion-license` | 查阅 Remotion 的许可与适用条件。 |
 | `remotion-maps` | 制作地图元素及其动画。 |
 | `remotion-markup` | 编排画面、动效与转场。 |
 | `remotion-multimedia` | 通过 Mediabunny 读取或处理媒体。 |
@@ -380,7 +401,7 @@
 </details>
 
 <details>
-<summary>spreadsheets · 26.1130.11929（2 项）</summary>
+<summary>spreadsheets · 26.1213.12000（2 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -392,7 +413,7 @@
 </details>
 
 <details>
-<summary>superpowers · 7.0.1（15 项）</summary>
+<summary>superpowers · 7.1.0（15 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
@@ -417,7 +438,7 @@
 </details>
 
 <details>
-<summary>template-creator · 26.1130.11929（1 项）</summary>
+<summary>template-creator · 26.1213.12000（1 项）</summary>
 
 插件来源 `openai-primary-runtime`。
 
@@ -428,24 +449,24 @@
 </details>
 
 <details>
-<summary>visualize · 1.0.109（1 项）</summary>
+<summary>video-tool · 0.3.5（1 项）</summary>
+
+插件来源 `openai-curated-remote`。
+
+| 技能名 | 适用任务 |
+| --- | --- |
+| `video-understanding` | 查看视频画面和声音，按时间点整理内容。 |
+
+</details>
+
+<details>
+<summary>visualize · 1.0.131（1 项）</summary>
 
 插件来源 `openai-curated-remote`。
 
 | 技能名 | 适用任务 |
 | --- | --- |
 | `visualize` | 创建支持交互的可视化图表与讲解工具。 |
-
-</details>
-
-<details>
-<summary>wallet · 0.1.77（1 项）</summary>
-
-插件来源 `openai-curated-remote`。
-
-| 技能名 | 适用任务 |
-| --- | --- |
-| `checkout-with-wallet` | 在获得授权时通过 Wallet 处理结算。 |
 
 </details>
 
@@ -549,7 +570,7 @@
 </details>
 
 <details>
-<summary>visualize · 1.0.114（1 项）</summary>
+<summary>visualize · 1.0.132（1 项）</summary>
 
 插件来源 `openai-bundled`。
 
@@ -573,18 +594,19 @@
 | `egm-workbench` | 8 | EGM 设计规格和评审工作流。 |
 | `elaya-design` | 2 | 视觉与界面设计工作流。 |
 | `game-studio-workbench` | 78 | 游戏设计、制作与项目管理。 |
-| `github-top200-20261118` | 136 | GitHub 工作流选集；本地文件数与排名条目数口径不同。 |
+| `github-top200-20261118` | 268 | GitHub 工作流选集；本地文件数与排名条目数口径不同。 |
 | `humanizer` | 1 | 自然语言润色与写作。 |
 | `imagegen-skills` | 4 | 图像生成与设计工作流。 |
 | `last30days` | 1 | 近期跨平台研究。 |
-| `lemo-opuscar` | 0 | 代码短片制作与视觉风格素材。 |
+| `lemo-opuscar` | 3 | 代码短片制作与视觉风格素材。 |
 | `mattpocock-skills` | 39 | 软件工程、测试与代码审查。 |
 | `pixelfx` | 1 | 像素动画与特效。 |
-| `skill-management` | 786 | 历史管理快照和备份，含重复文件。 |
+| `pstack-codex-20261214` | 8 | 需求复述、验收方法和协作说明的原始参考。 |
+| `skill-management` | 1410 | 历史管理快照和备份，含重复文件。 |
 | `taste-skill` | 1 | 网页视觉设计。 |
 | `taste-skill-classics` | 7 | 视觉设计的扩展工作流。 |
-| `thinkrail-workbench` | 13 | 需求、规格及工程协作。 |
-| `ui-ux-pro-max` | 13 | 界面设计系统及多平台参考资料。 |
+| `thinkrail-workbench` | 14 | 需求、规格及工程协作。 |
+| `ui-ux-pro-max` | 14 | 界面设计系统及多平台参考资料。 |
 | `understand-anything` | 9 | 代码结构分析与可视化。 |
 
 ## 更新目录

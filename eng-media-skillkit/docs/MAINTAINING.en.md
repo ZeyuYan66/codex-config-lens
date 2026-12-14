@@ -2,6 +2,15 @@
 
 [简体中文](MAINTAINING.md) · English
 
+## v1.2.0 · 2026-12-14
+
+- The kit now lives in its own public repository, [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit). Existing links and earlier downloads remain available. [v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)
+- Browse the [81 installable skills](SKILLS.md) by task or run `python install.py list --search CAD` to search names, categories and bilingual descriptions offline.
+- Ten additions cover experiment design, statistical power, diagnostics, uncertainty and units, pandas, SQL, requirement discovery, software engineering, web performance and Markdown formatting. The [engineering examples](DATA-EXAMPLES.md) cover optional dependencies and reproducible checks.
+- Redirected installer output preserves Unicode paths. A mistyped skill name leaves the destination untouched. Empty updates suggest checking the path. Generated files and dependencies in the source no longer trigger updates. Local changes in installed skills remain protected.
+- The Chinese and English editing examples each produce a 7.5-second timeline and save subtitles in the project. The installed skill stays `current`. If an older example left `demo.srt` inside an installed skill, move it to your project and check the status again.
+- Tested the diagram checker with a two-page sensor calibration workflow. It detects blank IDs and infinite coordinates and preserves Chinese page names in redirected UTF-8 diagnostics.
+
 ## v1.1.3 · 2026-12-13
 
 - Checked primitive dimensions, selectors, workplane origins and shell openings with CadQuery 2.8. Three modeling methods produce a 3 mm through-hole. The [sleeve STEP](examples/sleeve.step) imports as one solid with a volume of 2,760 mm³.
@@ -44,18 +53,19 @@ Initial release. Inventoried 98 personal skill entries along with system skills,
 1. Find the currently pinned revision and license. Review changes to the entry point, scripts, and resources. Keep relative paths, license files, notices, and descriptions of local adaptations.
 2. Update `catalog/bundled.json` or `catalog/additional.json` along with the English descriptions in `catalog/english.json`. If the installation snapshot has changed, update `catalog/inventory.json` and `catalog/sources.json` as well.
 3. Regenerate the catalog and source pages, run the installer tests, and build the release ZIP. Run the relevant task example after making changes that affect an external application or runtime.
-4. Update both README download links and this version history. Commit the reviewed files, the new versioned ZIP, and its checksum. Keep previous archives available at their original paths.
+4. Update the groups in `tools/skill_index.py`, both READMEs, release notes and workflow version. Review the public files, ZIP and checksum. Once cross-platform checks pass, publish a GitHub Release for that commit in the standalone repository with the ZIP and checksum manifest. Keep older links available.
 
 ```sh
 python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
+python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.3 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.1.3.zip --skills 71
+python tools/build_release.py 1.2.0 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.2.0.zip --skills 81
 ```
 
-To verify a download, run `Get-FileHash eng-media-skillkit-v1.1.3.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.1.3.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt).
+To verify a download, run `Get-FileHash eng-media-skillkit-v1.2.0.zip -Algorithm SHA256` on Windows or `shasum -a 256 eng-media-skillkit-v1.2.0.zip` on macOS or Linux. Compare the result with the published [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt).
 
 ## Resolve installation conflicts
 

@@ -1,26 +1,33 @@
 # Codex Skills for Engineering Students and Light Video Editing
 
-[简体中文](README.md) · English
+[简体中文](README.md) · English · [81 installable skills](docs/SKILLS.md) · [GitHub repository](https://github.com/ZeyuYan66/eng-media-skillkit)
 
-An offline skill pack for engineering coursework, hardware prototypes, lab reports, and short demo videos. Turn a dimension sheet into a model, lab readings into a figure, or a shot list into a subtitle file.
+Turn a dimension sheet into a STEP model, lab readings into a figure, or a shot list into CapCut subtitles. Install all **81 skills** offline with one command or pick the ones you need. Modeling, slicing and video export require separate software.
 
 ## Download and install
 
-1. Download [eng-media-skillkit-v1.1.3.zip](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/eng-media-skillkit-v1.1.3.zip), extract it, and open a terminal in the `eng-media-skillkit` folder.
+1. Download **[eng-media-skillkit-v1.2.0.zip](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)**, extract it, and open a terminal in the `eng-media-skillkit` folder containing `install.py`.
 2. Run `python install.py` with Python 3.10 or newer. Use `py install.py` on Windows or `python3 install.py` on macOS and Linux if that is how Python is installed.
 3. In a new Codex chat, type `$engineering-media-studio` or `$lab-demo-edit`. Restart Codex if the skills menu has yet to refresh.
 
 The default destination is `~/.agents/skills`. If you set `CODEX_HOME`, the installer uses its `skills` directory. Pass `--dest "~/.codex/skills"` if your Codex installation uses that location. To install into a single project, run the installer using its absolute path from the project root with `--dest .agents/skills`.
 
-```sh
-python install.py list
-python install.py status
-python install.py --skill engineering-media-studio --skill lab-demo-edit
-python install.py update
-python install.py uninstall
-```
+### Find, select and update skills
 
-After extracting a new version, run `python install.py update` from its folder using the same destination as before. If you installed one skill, only that skill updates. To add another, run `python install.py install --skill NAME`. The installer preserves existing skills with matching names and locally edited files. Uninstall removes unmodified copies installed by this pack.
+Choose a name in the [bilingual index](docs/SKILLS.md) to read its guide. Search works offline by name, category or task in Chinese and English. Searching leaves the installation untouched.
+
+| Task | Run in the extracted folder |
+| --- | --- |
+| Find captioning or modeling tools | `python install.py list --search captions` or `python install.py list --search CAD` |
+| List all available names | `python install.py list` |
+| Install just plotting and lab video editing | `python install.py install --skill academic-plotting --skill lab-demo-edit` |
+| Check the installation path and status | `python install.py status` |
+| Update previously installed skills | `python install.py update` |
+| Remove just the lab editing skill | `python install.py uninstall --skill lab-demo-edit` |
+
+Run updates from the newly extracted folder using the same `--dest` as before. If the installer finds no managed skills, check the path with `status`. Updates preserve your selection, unrelated skills and locally edited files. Running `uninstall` without `--skill` removes all unmodified skills installed by this pack.
+
+**Upgrading from v1.1.3** and want all ten additions? Run `python install.py update` followed by `python install.py install`. To add just the unit conversion tools, use `python install.py install --skill uncertainty-and-units` for the second command.
 
 ## Try a workflow
 
@@ -29,6 +36,7 @@ After extracting a new version, run `python install.py update` from its folder u
 | CAD and 3D printing | “Use `$engineering-media-studio` to model an enclosure from this dimension sheet, export STEP and STL, and check the mounting holes.” | `cadquery-llm`, `cad`, `engineering-drawing`, `print3d`. Use CadQuery or build123d for modeling and a slicer profile for your printer. |
 | PCB, firmware, and robotics | “Use this I/O table to check the sensor wiring, sampling rate, and serial output.” | `embedded-systems`, `pcb`, `easyeda-format-skill`, `ros2`, `tf2-transforms`. Board verification needs the relevant software and hardware. |
 | Editable lab diagrams | “Use `$drawio-skill` to diagram the sensor setup, sampling, and data checks as an editable draw.io file.” | `drawio-skill` includes an [editable example](skills/drawio-skill/assets/lab-workflow.drawio) and an offline Python validator. |
+| Experiments and measurement | “Randomize a six-run test of three layer heights and two print speeds. Distinguish separate specimens from repeated readings of one specimen.” | `experimental-design`, `statistical-power`, `uncertainty-and-units`, `pandas-pro`, `statistical-analysis`. [Experiment and unit conversion examples](docs/DATA-EXAMPLES.md) |
 | Lab figures and presentations | “Use `$academic-plotting` to turn this CSV into a report figure with units, sample counts, and a script I can rerun.” | `academic-plotting`, `literature-review`, `scientific-critical-thinking`, `presenting-conference-talks`. |
 | Short demo videos | “Use `$lab-demo-edit` to pick the shots from setup through the final reading and create an SRT I can import into CapCut.” | `lab-demo-edit`, `ffmpeg`, `video-edit`, `capcut-edit`. Export with FFmpeg or a video editor. Draft editing requires a compatible editor version and the CapCut CLI. |
 
@@ -44,11 +52,11 @@ python skills/lab-demo-edit/scripts/timeline.py skills/lab-demo-edit/assets/shot
 
 ## Catalog, licenses, and maintenance
 
-The download installs **71 skills**. The December 1, 2026 snapshot covers 98 personal skill entries, six system entries, 101 skills listed by plugins in the session, 53 other cached plugin entries, and 21 reference collections. System skills and plugin features come through their respective hosts. MATLAB, Simulink, and similar tools use their own licenses.
+The download installs **81 skills**. The December 14, 2026 snapshot covers 112 personal skill entries, seven system entries, 107 skills listed by plugins in the session, 53 other cached plugin entries, and 22 reference collections. System skills and plugin features come through their respective hosts. MATLAB, Simulink, and similar tools use their own licenses.
 
-- Find a skill by purpose and see how it was available at the time of the snapshot. [Complete catalog](docs/CATALOG.en.md)
+- Check the original installation and host-provided plugins. [Environment inventory](docs/CATALOG.en.md)
 - Find pinned upstream revisions and requirements for tools such as MATLAB and Simulink. [Source index](docs/SOURCES.en.md)
 - Check licenses, origins, and runtime requirements for the bundled skills. [Third-party skills](THIRD_PARTY.en.md)
-- Verify a download, update a skill, or rebuild the ZIP. [Maintenance and releases](docs/MAINTAINING.en.md) · [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)
+- Verify a download, update a skill, or rebuild the ZIP. [Maintenance and releases](docs/MAINTAINING.en.md) · [SHA-256 checksums](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)
 
 The original scripts, workflows, and package documentation use the MIT license. Third-party skills retain their upstream language and include their own licenses. [Original license](LICENSE)

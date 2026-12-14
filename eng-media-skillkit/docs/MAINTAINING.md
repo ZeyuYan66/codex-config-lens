@@ -2,6 +2,15 @@
 
 简体中文 · [English](MAINTAINING.en.md)
 
+## v1.2.0 · 2026-12-14
+
+- 现在通过独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 发布。旧仓库中的文件和历史下载继续保留。[v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip)
+- [双语清单](SKILLS.md)按用途列出 81 个可安装技能。运行 `python install.py list --search 字幕` 可以离线搜索名称、类别和中英文说明。
+- 新增 10 个技能，覆盖实验设计、功效分析、统计检查、不确定度与单位、pandas、SQL、需求提取、软件工程、网页性能和 Markdown 排版。[工程示例](DATA-EXAMPLES.md)列出可复现的命令与选装依赖。
+- 安装器在重定向输出时保留中文路径。拼错技能名不会创建安装目录。更新目标为空时会提示检查路径。源目录中的缓存与本地依赖不再触发多余更新，已安装目录中的用户文件仍受保护。
+- 用中英文镜头表各生成一份 7.5 秒时间线，字幕写到项目目录，安装状态仍为 `current`。旧版示例生成的 `demo.srt` 若在已安装技能目录内，请先把它保存到项目目录，再检查状态。
+- 用两页传感器标定流程图验证了空白 ID、无穷大坐标和中文报错。校验器会指出出错页，并把诊断以 UTF-8 写入日志。
+
 ## v1.1.3 · 2026-12-13
 
 - 在 CadQuery 2.8 中复测直径、选面、工作平面和开口方向。三种建模方法都能得到直径 3 mm 的通孔。[套筒 STEP](examples/sleeve.step) 回读为一个实体，体积 2,760 mm³。
@@ -44,18 +53,19 @@ Windows 暂时拒绝重命名时，安装器会短暂重试。若目标已存在
 1. 找到当前固定提交以及相应许可证。比较新版的技能入口、脚本和资源，检查文件来源、运行依赖和作者声明。保留相对路径、许可证、NOTICE 和更新说明。
 2. 更新 `catalog/bundled.json` 或 `catalog/additional.json` 及 `catalog/english.json` 中的英文说明。更新本机盘点时也修改 `catalog/inventory.json` 和 `catalog/sources.json`，然后重新生成中英文目录。
 3. 跑安装测试和发布校验。涉及专业软件时，根据本次改动运行对应示例或项目测试。安装通过只能验证分发与装卸。
-4. 修改 README 下载链接和本页版本记录。构建新的带版本 ZIP 及 SHA-256，提交已核对的公开文件，保持此前版本的下载地址可用。
+4. 更新 `tools/skill_index.py` 中的任务分组、中英文 README、版本记录和工作流中的版本号。核对公开文件、ZIP 及 SHA-256。跨平台验证通过后，在独立仓库为同一提交发布带版本标签的 GitHub Release，附上 ZIP 和校验清单，保留历史下载地址。
 
 ```sh
 python tools/render_catalog.py
 python tools/render_sources.py
 python tools/render_english.py
+python tools/skill_index.py
 python -m unittest discover -s tests -v
-python tools/build_release.py 1.1.3 --output downloads
-python tools/verify_release.py downloads/eng-media-skillkit-v1.1.3.zip --skills 71
+python tools/build_release.py 1.2.0 --output downloads
+python tools/verify_release.py downloads/eng-media-skillkit-v1.2.0.zip --skills 81
 ```
 
-发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.1.3.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.1.3.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/codex-config-lens/main/eng-media-skillkit/downloads/SHA256SUMS.txt)中该版本所在行对照。
+发布 ZIP 包含安装技能所需的源码、资源、脚本和许可证。在 Windows 运行 `Get-FileHash eng-media-skillkit-v1.2.0.zip -Algorithm SHA256`，在 macOS 或 Linux 运行 `shasum -a 256 eng-media-skillkit-v1.2.0.zip`，将输出与[官方校验值](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/SHA256SUMS.txt)中该版本所在行对照。
 
 ## 处理安装冲突
 

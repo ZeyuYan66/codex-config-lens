@@ -4,6 +4,10 @@
 
 [![Windows checks](https://github.com/ZeyuYan66/codex-config-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/ZeyuYan66/codex-config-lens/actions/workflows/ci.yml)
 
+> **工科生与轻量剪辑技能包 · Engineering and Light Video Editing Skill Kit**
+>
+> Find updates in [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit), the kit’s own public repository. [Download v1.2.0 ZIP / 直接下载](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip) · [81 skills / 技能清单](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/docs/SKILLS.md) · [English guide](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/README.en.md)
+
 Codex Config Lens is a local tool for checking Codex configuration files on Windows. It puts user and project settings next to each other and checks TOML syntax, project trust records, and local script paths in simple MCP launch commands.
 
 The interface and exports support English and 简体中文. There is also a CLI and a companion Codex skill. The tool reads configuration files; you make any changes yourself.
@@ -120,6 +124,4 @@ Native Node tests cover parsing limits, Windows path comparisons, trust, MCP ref
 
 MIT licensed. Third-party project; not affiliated with or endorsed by OpenAI. When reporting a bug, include a sample configuration that reproduces it. Do not submit credentials or raw personal diagnostic output.
 
-## Related skill pack
-
-The Engineering and Light Video Editing Skill Kit brings together workflows for coursework, CAD, lab reports, and demo videos. It includes an offline installer and bilingual documentation. [English](eng-media-skillkit/README.en.md) · [简体中文](eng-media-skillkit/README.md)
+Earlier skill kit links still work. This repository retains a [v1.2.0 snapshot](eng-media-skillkit/README.en.md) and [previous downloads](eng-media-skillkit/downloads).

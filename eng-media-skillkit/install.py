@@ -20,6 +20,7 @@ LOCK = ".eng-media-skillkit.lock"
 FORMAT = "eng-media-skillkit/1"
 NAME = re.compile(r"[a-z0-9][a-z0-9_-]{0,127}\Z")
 HASH = re.compile(r"[a-f0-9]{64}\Z")
+SOURCE_IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", ".DS_Store", ".git", "node_modules")
 
 
 class PackError(Exception):
@@ -72,7 +73,13 @@ def digest_tree(root, installed=False, *, bundled=False):
             result.update(expected.to_bytes(2, "big"))
 
     def visit(parent):
-        for entry in sorted(parent.iterdir(), key=lambda p: p.name):
+        entries = sorted(parent.iterdir(), key=lambda p: p.name)
+        # Ignore build products in the distribution only. Extra files in an
+        # installed skill still count as local edits and prevent replacement.
+        ignored = SOURCE_IGNORE(parent, [p.name for p in entries]) if bundled else set()
+        for entry in entries:
+            if entry.name in ignored:
+                continue
             if entry.parent == root and entry.name.casefold() == RECEIPT:
                 check(installed and entry.name == RECEIPT, f"reserved filename: {entry}")
                 continue
@@ -236,7 +243,8 @@ def replace(dest, name, before, after):
             # ZIP extractors can drop executable bits on POSIX. On Windows a read-only
             # source attribute would interfere with future managed cleanups.
             copier = shutil.copyfile if os.name == "nt" else copy_posix_file
-            shutil.copytree(SOURCE / name, new, symlinks=True, copy_function=copier)
+            shutil.copytree(SOURCE / name, new, symlinks=True, copy_function=copier,
+                            ignore=SOURCE_IGNORE)
             check(digest_tree(new) == after, f"source changed while copying {name}")
             write_json(new / RECEIPT, dict(name=name, sha256=after))
         if before:
@@ -316,18 +324,38 @@ def main(argv=None):
                         choices=["install", "list", "status", "update", "uninstall"])
     parser.add_argument("--dest", type=Path, default=default_dest(), help="target skills directory")
     parser.add_argument("--skill", action="append", metavar="NAME", help="limit to a skill (repeatable)")
+    parser.add_argument("--search", metavar="TEXT", help="list only: find a skill by name or purpose in Chinese or English")
     args = parser.parse_args(argv)
+    if args.search is not None and (args.action != "list" or not args.search.strip()):
+        parser.error("use list --search with a non-empty keyword")
     try:
         bundled = set(bundle_names())
         for name in args.skill or ():
             if not NAME.fullmatch(name):
                 parser.error(f"invalid skill name: {name}")
+        requested = set(args.skill or ())
+        if args.action in {"install", "list"} and not requested <= bundled:
+            parser.error("unknown skill: " + ", ".join(sorted(requested - bundled)))
         if args.action == "list":
-            names = set(args.skill or bundled)
-            if not names <= bundled:
-                parser.error("unknown skill: " + ", ".join(sorted(names - bundled)))
-            for name in sorted(names):
-                print(name)
+            names = sorted(requested or bundled)
+            if args.search is None:
+                for name in names:
+                    print(name)
+                return 0
+            from tools.skill_index import entries
+            index = entries()
+            check(index.keys() == bundled, "skill index differs from this bundle")
+            term = args.search.strip().casefold()
+            # "CAD" should find CADQuery without matching the middle of "academic".
+            boundary = r"(?<![a-z0-9])" if term[0].isascii() and term[0].isalnum() else ""
+            query = re.compile(boundary + re.escape(term))
+            matches = [name for name in names
+                       if any(query.search(part.casefold()) for part in (name, *index[name]))]
+            for name in matches:
+                _, chinese, english = index[name]
+                print(f"{name}  {chinese} {english}")
+            if not matches:
+                print("No matches. Try another keyword or run: python install.py list")
             return 0
 
         dest = args.dest.expanduser().absolute()
@@ -345,10 +373,14 @@ def main(argv=None):
                 default = managed
             else:
                 default = known
-            names = set(args.skill or default)
+            names = requested or default
             if not names <= known:
                 parser.error("unknown skill: " + ", ".join(sorted(names - known)))
             print(f"Skills directory: {dest}")
+            if args.action == "update" and not names:
+                print("No installed skills from this bundle to update. "
+                      "Check --dest or run install for a new installation.")
+                return 0
             problems = 0
             for name in sorted(names):
                 try:
@@ -378,4 +410,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # Windows pipes and log files may otherwise use a legacy code page.
+    for stream in (sys.stdout, sys.stderr):
+        if stream is not None and not stream.isatty():
+            stream.reconfigure(encoding="utf-8")
     sys.exit(main())
