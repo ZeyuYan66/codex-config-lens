@@ -6,7 +6,7 @@
 
 > **工科生与轻量剪辑技能包**
 >
-> 技能包已在独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 维护。[直接下载 v1.2.0 ZIP](https://raw.githubusercontent.com/ZeyuYan66/eng-media-skillkit/main/downloads/eng-media-skillkit-v1.2.0.zip) · [查看 81 个技能](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/docs/SKILLS.md) · [English](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/README.en.md)
+> 技能包在独立公开仓库 [eng-media-skillkit](https://github.com/ZeyuYan66/eng-media-skillkit) 维护。[下载最新版本](https://github.com/ZeyuYan66/eng-media-skillkit/releases/latest) · [查看双语技能清单](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/docs/SKILLS.md) · [English](https://github.com/ZeyuYan66/eng-media-skillkit/blob/main/README.en.md)
 
 Codex Config Lens 是一个在 Windows 本机运行的 Codex 配置检查工具。它并排显示用户和项目的设置，检查 TOML 语法、项目信任记录，以及简单 MCP 启动命令中的本地脚本是否存在。
 
