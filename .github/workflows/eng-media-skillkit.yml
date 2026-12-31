@@ -1,50 +1,32 @@
-name: Verify offline installer
+name: Verify skill kit links
 on:
   push:
     paths:
       - 'eng-media-skillkit/**'
+      - 'tests/skill-kit.test.mjs'
       - '.github/workflows/eng-media-skillkit.yml'
   pull_request:
     paths:
       - 'eng-media-skillkit/**'
+      - 'tests/skill-kit.test.mjs'
       - '.github/workflows/eng-media-skillkit.yml'
   workflow_dispatch:
 permissions:
   contents: read
 
 jobs:
-  install:
-    defaults:
-      run:
-        working-directory: eng-media-skillkit
-    strategy:
-      fail-fast: false
-      matrix:
-        # Check this snapshot on both macOS 15 architectures. The standalone kit also tests macos-latest.
-        os: [ubuntu-latest, windows-latest, macos-15, macos-15-intel]
-    runs-on: ${{ matrix.os }}
+  archive:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.10'
-      - run: python tools/render_catalog.py --check
-      - run: python tools/render_sources.py --check
-      - run: python tools/render_english.py --check
-      - run: python tools/skill_index.py --check
-      - name: Build a release from the checkout
-        run: python tools/build_release.py 1.2.0 --output build-check
-      - name: Prepare FFmpeg, GIF and EasyEDA example dependencies
-        if: runner.os == 'Linux'
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check archive links and exercise real symlink handling on Linux
+        run: node --test tests/skill-kit.test.mjs tests/read.test.mjs
+      - name: Check the last mirrored ZIP against its preserved digest
         run: |
-          python -m pip install --only-binary=:all: -r skills/slack-gif-creator/requirements.txt
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          mkdir -p "$RUNNER_TEMP/eda"
-          cp skills/easyeda-format-skill/package*.json "$RUNNER_TEMP/eda/"
-          npm ci --prefix "$RUNNER_TEMP/eda" --ignore-scripts --no-audit --no-fund --replace-registry-host=always
-          echo "NODE_PATH=$RUNNER_TEMP/eda/node_modules" >> "$GITHUB_ENV"
-      - name: Verify and test the published ZIP
-        run: python tools/verify_release.py downloads/eng-media-skillkit-v1.2.0.zip --skills 81
+          name=eng-media-skillkit-v1.2.0.zip
+          curl -fLsS --retry 3 --max-time 120 "https://github.com/ZeyuYan66/eng-media-skillkit/releases/download/v1.2.0/$name" -o "$name"
+          grep -F "  $name" eng-media-skillkit/downloads/SHA256SUMS.txt | sha256sum --check -

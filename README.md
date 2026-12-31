@@ -124,4 +124,4 @@ Native Node tests cover parsing limits, Windows path comparisons, trust, MCP ref
 
 MIT licensed. Third-party project; not affiliated with or endorsed by OpenAI. When reporting a bug, include a sample configuration that reproduces it. Do not submit credentials or raw personal diagnostic output.
 
-Earlier skill kit links still work. This repository retains a [v1.2.0 snapshot](eng-media-skillkit/README.en.md) and [previous downloads](eng-media-skillkit/downloads).
+For earlier versions of the engineering kit, see the [archive guide](eng-media-skillkit/README.en.md) and [downloads and checksums](eng-media-skillkit/downloads/README.md).

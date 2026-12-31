@@ -124,4 +124,4 @@ npm test
 
 采用 MIT 许可证。第三方项目，与 OpenAI 无隶属关系，未获得其背书。报告问题时，请附上能复现问题的模拟配置。不要提交凭证或个人原始诊断输出。
 
-原有技能包链接继续可用。本仓库保留 [v1.2.0 副本](eng-media-skillkit/README.md)和[历史下载](eng-media-skillkit/downloads)。
+需要旧版技能包时，请查看[历史版本说明](eng-media-skillkit/README.md)和[下载及校验清单](eng-media-skillkit/downloads/README.md)。
